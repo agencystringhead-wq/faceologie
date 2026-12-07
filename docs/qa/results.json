@@ -4,8 +4,7 @@
       "C:\\Program Files\\nodejs\\node.exe",
       "E:\\code\\Faceologie\\node_modules\\@playwright\\test\\cli.js",
       "test",
-      "--project=chrome",
-      "tests/old-urls.spec.ts"
+      "--project=chrome"
     ],
     "configFile": "E:\\code\\Faceologie\\playwright.config.ts",
     "rootDir": "E:/code/Faceologie/tests",
@@ -19,7 +18,7 @@
     "grepInvert": null,
     "maxFailures": 0,
     "metadata": {
-      "actualWorkers": 3
+      "actualWorkers": 4
     },
     "preserveOutput": "always",
     "projects": [
@@ -28,7 +27,7 @@
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
-          "actualWorkers": 3
+          "actualWorkers": 4
         },
         "id": "chrome",
         "name": "chrome",
@@ -44,7 +43,7 @@
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
-          "actualWorkers": 3
+          "actualWorkers": 4
         },
         "id": "edge",
         "name": "edge",
@@ -60,7 +59,7 @@
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
-          "actualWorkers": 3
+          "actualWorkers": 4
         },
         "id": "firefox",
         "name": "firefox",
@@ -76,7 +75,7 @@
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
-          "actualWorkers": 3
+          "actualWorkers": 4
         },
         "id": "safari",
         "name": "safari",
@@ -92,7 +91,7 @@
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
-          "actualWorkers": 3
+          "actualWorkers": 4
         },
         "id": "ios-safari",
         "name": "ios-safari",
@@ -108,7 +107,7 @@
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
-          "actualWorkers": 3
+          "actualWorkers": 4
         },
         "id": "android-chrome",
         "name": "android-chrome",
@@ -128,7 +127,7 @@
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
-          "actualWorkers": 3
+          "actualWorkers": 4
         },
         "name": "chrome",
         "testDir": "E:\\code\\Faceologie\\tests",
@@ -137,7 +136,7 @@
         "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
         "timeout": 60000,
         "use": {
-          "baseURL": "http://127.0.0.1:8788",
+          "baseURL": "https://faceologie.pages.dev",
           "trace": "retain-on-failure",
           "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
           "viewport": {
@@ -188,14 +187,405 @@
     "updateSourceMethod": "patch",
     "version": "1.65.2",
     "workers": 4,
-    "webServer": {
-      "command": "npx wrangler pages dev dist --port 8788 --ip 127.0.0.1",
-      "url": "http://127.0.0.1:8788/",
-      "reuseExistingServer": true,
-      "timeout": 120000
-    }
+    "webServer": null
   },
   "suites": [
+    {
+      "title": "interactions.spec.ts",
+      "file": "interactions.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "desktop mega-menu opens with keyboard and closes with Escape",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chrome",
+              "projectName": "chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4700,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T15:29:06.376Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e3a1181bd00640addebc-8c89f84bea5e474d7255",
+          "file": "interactions.spec.ts",
+          "line": 6,
+          "column": 1
+        },
+        {
+          "title": "mobile menu opens as a dialog and closes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "mobile nav",
+                  "location": {
+                    "file": "E:\\code\\Faceologie\\tests\\interactions.spec.ts",
+                    "line": 20,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chrome",
+              "projectName": "chrome",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "skipped",
+                  "duration": 474,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T15:29:06.398Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "mobile nav",
+                      "location": {
+                        "file": "E:\\code\\Faceologie\\tests\\interactions.spec.ts",
+                        "line": 20,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "e3a1181bd00640addebc-1c51872d56b4d99fc2f6",
+          "file": "interactions.spec.ts",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "title": "mobile Call / Book bar is present on phones",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "mobile only",
+                  "location": {
+                    "file": "E:\\code\\Faceologie\\tests\\interactions.spec.ts",
+                    "line": 31,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chrome",
+              "projectName": "chrome",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "skipped",
+                  "duration": 478,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T15:29:06.356Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "mobile only",
+                      "location": {
+                        "file": "E:\\code\\Faceologie\\tests\\interactions.spec.ts",
+                        "line": 31,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "e3a1181bd00640addebc-2591e3b764c5d903a7a4",
+          "file": "interactions.spec.ts",
+          "line": 30,
+          "column": 1
+        },
+        {
+          "title": "FAQ accordion toggles",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chrome",
+              "projectName": "chrome",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 4150,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T15:29:06.384Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e3a1181bd00640addebc-ddc027dba9fd17039cee",
+          "file": "interactions.spec.ts",
+          "line": 37,
+          "column": 1
+        },
+        {
+          "title": "concern chooser supports arrow keys",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chrome",
+              "projectName": "chrome",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4258,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T15:29:07.657Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e3a1181bd00640addebc-891ab277a6a455dd927d",
+          "file": "interactions.spec.ts",
+          "line": 44,
+          "column": 1
+        },
+        {
+          "title": "Book Now loads the booking form only on interaction",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chrome",
+              "projectName": "chrome",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 3844,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T15:29:07.659Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e3a1181bd00640addebc-99a1a41b7af77e2f0f71",
+          "file": "interactions.spec.ts",
+          "line": 53,
+          "column": 1
+        },
+        {
+          "title": "contact page uses the contact form, new patient page uses the intake form",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chrome",
+              "projectName": "chrome",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 1475,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T15:29:11.330Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e3a1181bd00640addebc-9ee6a30418ec9d55987e",
+          "file": "interactions.spec.ts",
+          "line": 63,
+          "column": 1
+        },
+        {
+          "title": "reduced motion: nothing hidden, no WebGL, no smooth scroll",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chrome",
+              "projectName": "chrome",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 1557,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T15:29:11.528Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e3a1181bd00640addebc-bf2cdca2f3d613e6efeb",
+          "file": "interactions.spec.ts",
+          "line": 72,
+          "column": 1
+        },
+        {
+          "title": "blog topic filter and search narrow the list",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chrome",
+              "projectName": "chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4037,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T15:29:11.893Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e3a1181bd00640addebc-0ff0d2580bf7cc4efc11",
+          "file": "interactions.spec.ts",
+          "line": 86,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "links.spec.ts",
+      "file": "links.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "every internal link and anchor resolves",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chrome",
+              "projectName": "chrome",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 22528,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T15:29:11.965Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f3986e67d50a5ed8c69e-a2ca1662822d88fa193b",
+          "file": "links.spec.ts",
+          "line": 4,
+          "column": 1
+        }
+      ]
+    },
     {
       "title": "old-urls.spec.ts",
       "file": "old-urls.spec.ts",
@@ -215,15 +605,15 @@
               "projectName": "chrome",
               "results": [
                 {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
                   "status": "passed",
-                  "duration": 2205,
+                  "duration": 6886,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-07T13:17:06.687Z",
+                  "startTime": "2026-12-07T15:29:12.862Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -249,15 +639,15 @@
               "projectName": "chrome",
               "results": [
                 {
-                  "workerIndex": 1,
-                  "parallelIndex": 1,
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
                   "status": "passed",
-                  "duration": 1753,
+                  "duration": 7048,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-07T13:17:06.681Z",
+                  "startTime": "2026-12-07T15:29:13.143Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -283,15 +673,15 @@
               "projectName": "chrome",
               "results": [
                 {
-                  "workerIndex": 2,
-                  "parallelIndex": 2,
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 280,
+                  "duration": 165,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-07T13:17:06.705Z",
+                  "startTime": "2026-12-07T15:29:15.971Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -305,14 +695,3125 @@
           "column": 1
         }
       ]
+    },
+    {
+      "title": "smoke.spec.ts",
+      "file": "smoke.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "/",
+          "file": "smoke.spec.ts",
+          "line": 8,
+          "column": 8,
+          "specs": [
+            {
+              "title": "loads clean: 200, one H1, title, description, no console errors, no overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2633,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:16.280Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-ed0dd8a59ad7dcbc3488",
+              "file": "smoke.spec.ts",
+              "line": 9,
+              "column": 5
+            },
+            {
+              "title": "accessibility: no axe violations (WCAG 2.2 AA)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                        "line": 47,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4031,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:18.931Z",
+                      "annotations": [
+                        {
+                          "type": "slow",
+                          "location": {
+                            "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                            "line": 47,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-3e431003abfbc62ceed6",
+              "file": "smoke.spec.ts",
+              "line": 46,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "/blog/",
+          "file": "smoke.spec.ts",
+          "line": 8,
+          "column": 8,
+          "specs": [
+            {
+              "title": "loads clean: 200, one H1, title, description, no console errors, no overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 1237,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:19.990Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-aa62649a4748039b7663",
+              "file": "smoke.spec.ts",
+              "line": 9,
+              "column": 5
+            },
+            {
+              "title": "accessibility: no axe violations (WCAG 2.2 AA)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                        "line": 47,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 2869,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:20.424Z",
+                      "annotations": [
+                        {
+                          "type": "slow",
+                          "location": {
+                            "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                            "line": 47,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-c39d10df7d2e5327b48d",
+              "file": "smoke.spec.ts",
+              "line": 46,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "/botox-dysport/",
+          "file": "smoke.spec.ts",
+          "line": 8,
+          "column": 8,
+          "specs": [
+            {
+              "title": "loads clean: 200, one H1, title, description, no console errors, no overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 1783,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:21.260Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-688449ed4cb729c2de80",
+              "file": "smoke.spec.ts",
+              "line": 9,
+              "column": 5
+            },
+            {
+              "title": "accessibility: no axe violations (WCAG 2.2 AA)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                        "line": 47,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2887,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:22.978Z",
+                      "annotations": [
+                        {
+                          "type": "slow",
+                          "location": {
+                            "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                            "line": 47,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-1701a94be6fa0d77266c",
+              "file": "smoke.spec.ts",
+              "line": 46,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "/botox-in-dallas-what-to-expect-how-it-works-and-real-results/",
+          "file": "smoke.spec.ts",
+          "line": 8,
+          "column": 8,
+          "specs": [
+            {
+              "title": "loads clean: 200, one H1, title, description, no console errors, no overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 2737,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:23.071Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-72c6c07e6ff2db04fb48",
+              "file": "smoke.spec.ts",
+              "line": 9,
+              "column": 5
+            },
+            {
+              "title": "accessibility: no axe violations (WCAG 2.2 AA)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                        "line": 47,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 3431,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:23.310Z",
+                      "annotations": [
+                        {
+                          "type": "slow",
+                          "location": {
+                            "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                            "line": 47,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-6b6f58eace628c13add1",
+              "file": "smoke.spec.ts",
+              "line": 46,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "/botox-questions-to-ask-your-plastic-surgeon/",
+          "file": "smoke.spec.ts",
+          "line": 8,
+          "column": 8,
+          "specs": [
+            {
+              "title": "loads clean: 200, one H1, title, description, no console errors, no overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 1201,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:25.824Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-0e617000c316aac28ce7",
+              "file": "smoke.spec.ts",
+              "line": 9,
+              "column": 5
+            },
+            {
+              "title": "accessibility: no axe violations (WCAG 2.2 AA)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                        "line": 47,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2908,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:25.881Z",
+                      "annotations": [
+                        {
+                          "type": "slow",
+                          "location": {
+                            "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                            "line": 47,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-f90da55e6d8ff25302d4",
+              "file": "smoke.spec.ts",
+              "line": 46,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "/choosing-a-great-dallas-medical-spa/",
+          "file": "smoke.spec.ts",
+          "line": 8,
+          "column": 8,
+          "specs": [
+            {
+              "title": "loads clean: 200, one H1, title, description, no console errors, no overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 1358,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:26.770Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-483b774c3c170ffdd256",
+              "file": "smoke.spec.ts",
+              "line": 9,
+              "column": 5
+            },
+            {
+              "title": "accessibility: no axe violations (WCAG 2.2 AA)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                        "line": 47,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 2774,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:27.054Z",
+                      "annotations": [
+                        {
+                          "type": "slow",
+                          "location": {
+                            "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                            "line": 47,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-0fd060cdba75b82604be",
+              "file": "smoke.spec.ts",
+              "line": 46,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "/complete-guide-to-lip-augmentation-and-enhancement-faq/",
+          "file": "smoke.spec.ts",
+          "line": 8,
+          "column": 8,
+          "specs": [
+            {
+              "title": "loads clean: 200, one H1, title, description, no console errors, no overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 1472,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:28.151Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-3c650730b6c7c0ff434c",
+              "file": "smoke.spec.ts",
+              "line": 9,
+              "column": 5
+            },
+            {
+              "title": "accessibility: no axe violations (WCAG 2.2 AA)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                        "line": 47,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2891,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:28.807Z",
+                      "annotations": [
+                        {
+                          "type": "slow",
+                          "location": {
+                            "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                            "line": 47,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-3a94323a6b87355095de",
+              "file": "smoke.spec.ts",
+              "line": 46,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "/congratulations-on-your-2022-best-doctors-or-pediatric-specialist-win/",
+          "file": "smoke.spec.ts",
+          "line": 8,
+          "column": 8,
+          "specs": [
+            {
+              "title": "loads clean: 200, one H1, title, description, no console errors, no overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 1183,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:29.641Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-e5141c2bf7444467886d",
+              "file": "smoke.spec.ts",
+              "line": 9,
+              "column": 5
+            },
+            {
+              "title": "accessibility: no axe violations (WCAG 2.2 AA)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                        "line": 47,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 2719,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:29.851Z",
+                      "annotations": [
+                        {
+                          "type": "slow",
+                          "location": {
+                            "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                            "line": 47,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-d632b28700ed8886f3cf",
+              "file": "smoke.spec.ts",
+              "line": 46,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "/contact-us/",
+          "file": "smoke.spec.ts",
+          "line": 8,
+          "column": 8,
+          "specs": [
+            {
+              "title": "loads clean: 200, one H1, title, description, no console errors, no overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 1301,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:30.848Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-1b54e7efa32fc34d54e6",
+              "file": "smoke.spec.ts",
+              "line": 9,
+              "column": 5
+            },
+            {
+              "title": "accessibility: no axe violations (WCAG 2.2 AA)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                        "line": 47,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2883,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:31.723Z",
+                      "annotations": [
+                        {
+                          "type": "slow",
+                          "location": {
+                            "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                            "line": 47,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-396ec53d8d6cabdbeacc",
+              "file": "smoke.spec.ts",
+              "line": 46,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "/dallas-botox-experts-botox-cost-surgeons-faqs-reviews-before-and-after-photos/",
+          "file": "smoke.spec.ts",
+          "line": 8,
+          "column": 8,
+          "specs": [
+            {
+              "title": "loads clean: 200, one H1, title, description, no console errors, no overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 1417,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:32.177Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-4aef30c6df4f22462d1b",
+              "file": "smoke.spec.ts",
+              "line": 9,
+              "column": 5
+            },
+            {
+              "title": "accessibility: no axe violations (WCAG 2.2 AA)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                        "line": 47,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 2945,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:32.592Z",
+                      "annotations": [
+                        {
+                          "type": "slow",
+                          "location": {
+                            "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                            "line": 47,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-1b177b0b1b7b46927c37",
+              "file": "smoke.spec.ts",
+              "line": 46,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "/dermaplaning/",
+          "file": "smoke.spec.ts",
+          "line": 8,
+          "column": 8,
+          "specs": [
+            {
+              "title": "loads clean: 200, one H1, title, description, no console errors, no overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 1610,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:33.620Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-6bcbfb31f7dd4e7f04fe",
+              "file": "smoke.spec.ts",
+              "line": 9,
+              "column": 5
+            },
+            {
+              "title": "accessibility: no axe violations (WCAG 2.2 AA)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                        "line": 47,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 2963,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:34.746Z",
+                      "annotations": [
+                        {
+                          "type": "slow",
+                          "location": {
+                            "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                            "line": 47,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-a3a5769e5f6ab37a5a04",
+              "file": "smoke.spec.ts",
+              "line": 46,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "/faceologie-art-and-science-of-beauty/",
+          "file": "smoke.spec.ts",
+          "line": 8,
+          "column": 8,
+          "specs": [
+            {
+              "title": "loads clean: 200, one H1, title, description, no console errors, no overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1410,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:34.620Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-26c1049d92b260c9bd11",
+              "file": "smoke.spec.ts",
+              "line": 9,
+              "column": 5
+            },
+            {
+              "title": "accessibility: no axe violations (WCAG 2.2 AA)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                        "line": 47,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 2631,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:35.252Z",
+                      "annotations": [
+                        {
+                          "type": "slow",
+                          "location": {
+                            "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                            "line": 47,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-5d116ace0766211611f4",
+              "file": "smoke.spec.ts",
+              "line": 46,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "/how-to-get-more-out-of-your-botox-treatments/",
+          "file": "smoke.spec.ts",
+          "line": 8,
+          "column": 8,
+          "specs": [
+            {
+              "title": "loads clean: 200, one H1, title, description, no console errors, no overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 1193,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:35.562Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-399e647c377e8a1aad13",
+              "file": "smoke.spec.ts",
+              "line": 9,
+              "column": 5
+            },
+            {
+              "title": "accessibility: no axe violations (WCAG 2.2 AA)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                        "line": 47,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2608,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:36.048Z",
+                      "annotations": [
+                        {
+                          "type": "slow",
+                          "location": {
+                            "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                            "line": 47,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-e37f7e019f925ee99967",
+              "file": "smoke.spec.ts",
+              "line": 46,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "/juvederm/",
+          "file": "smoke.spec.ts",
+          "line": 8,
+          "column": 8,
+          "specs": [
+            {
+              "title": "loads clean: 200, one H1, title, description, no console errors, no overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 1711,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:36.773Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-11ef99f564e3731738be",
+              "file": "smoke.spec.ts",
+              "line": 9,
+              "column": 5
+            },
+            {
+              "title": "accessibility: no axe violations (WCAG 2.2 AA)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                        "line": 47,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 2970,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:37.723Z",
+                      "annotations": [
+                        {
+                          "type": "slow",
+                          "location": {
+                            "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                            "line": 47,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-5dd57a02768ef6da64e1",
+              "file": "smoke.spec.ts",
+              "line": 46,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "/lisa-bauer-rma-featured-in-national-cosmetic-surgery-article/",
+          "file": "smoke.spec.ts",
+          "line": 8,
+          "column": 8,
+          "specs": [
+            {
+              "title": "loads clean: 200, one H1, title, description, no console errors, no overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 1172,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:37.895Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-6a2d35b5091c25c32b8f",
+              "file": "smoke.spec.ts",
+              "line": 9,
+              "column": 5
+            },
+            {
+              "title": "accessibility: no axe violations (WCAG 2.2 AA)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                        "line": 47,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 2650,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:38.507Z",
+                      "annotations": [
+                        {
+                          "type": "slow",
+                          "location": {
+                            "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                            "line": 47,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-d9df5c88b3a7b69ce3ce",
+              "file": "smoke.spec.ts",
+              "line": 46,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "/love-yourself-this-valentines-day/",
+          "file": "smoke.spec.ts",
+          "line": 8,
+          "column": 8,
+          "specs": [
+            {
+              "title": "loads clean: 200, one H1, title, description, no console errors, no overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1205,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:38.677Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-d093b74a31316790fbad",
+              "file": "smoke.spec.ts",
+              "line": 9,
+              "column": 5
+            },
+            {
+              "title": "accessibility: no axe violations (WCAG 2.2 AA)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                        "line": 47,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 2587,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:39.082Z",
+                      "annotations": [
+                        {
+                          "type": "slow",
+                          "location": {
+                            "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                            "line": 47,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-be793166146b03c4f640",
+              "file": "smoke.spec.ts",
+              "line": 46,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "/new-patient/",
+          "file": "smoke.spec.ts",
+          "line": 8,
+          "column": 8,
+          "specs": [
+            {
+              "title": "loads clean: 200, one H1, title, description, no console errors, no overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 929,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:39.901Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-766b93d629cd39638075",
+              "file": "smoke.spec.ts",
+              "line": 9,
+              "column": 5
+            },
+            {
+              "title": "accessibility: no axe violations (WCAG 2.2 AA)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                        "line": 47,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 2358,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:40.707Z",
+                      "annotations": [
+                        {
+                          "type": "slow",
+                          "location": {
+                            "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                            "line": 47,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-d5efd120f7feac9f093f",
+              "file": "smoke.spec.ts",
+              "line": 46,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "/oncology/",
+          "file": "smoke.spec.ts",
+          "line": 8,
+          "column": 8,
+          "specs": [
+            {
+              "title": "loads clean: 200, one H1, title, description, no console errors, no overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1515,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:40.840Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-d0df7c4e48a86c0ceda4",
+              "file": "smoke.spec.ts",
+              "line": 9,
+              "column": 5
+            },
+            {
+              "title": "accessibility: no axe violations (WCAG 2.2 AA)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                        "line": 47,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 2882,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:41.169Z",
+                      "annotations": [
+                        {
+                          "type": "slow",
+                          "location": {
+                            "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                            "line": 47,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-3a3b762a233c9108214f",
+              "file": "smoke.spec.ts",
+              "line": 46,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "/oncology/1-on-1-makeup-consultations/",
+          "file": "smoke.spec.ts",
+          "line": 8,
+          "column": 8,
+          "specs": [
+            {
+              "title": "loads clean: 200, one H1, title, description, no console errors, no overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 1654,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:41.685Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-221d0bc0d59f2e19a68c",
+              "file": "smoke.spec.ts",
+              "line": 9,
+              "column": 5
+            },
+            {
+              "title": "accessibility: no axe violations (WCAG 2.2 AA)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                        "line": 47,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3326,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:42.368Z",
+                      "annotations": [
+                        {
+                          "type": "slow",
+                          "location": {
+                            "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                            "line": 47,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-22acd98028ce97e24696",
+              "file": "smoke.spec.ts",
+              "line": 46,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "/oncology/life-coaching-and-resources/",
+          "file": "smoke.spec.ts",
+          "line": 8,
+          "column": 8,
+          "specs": [
+            {
+              "title": "loads clean: 200, one H1, title, description, no console errors, no overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 1682,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:43.094Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-6204543096318c33655c",
+              "file": "smoke.spec.ts",
+              "line": 9,
+              "column": 5
+            },
+            {
+              "title": "accessibility: no axe violations (WCAG 2.2 AA)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                        "line": 47,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 2984,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:43.362Z",
+                      "annotations": [
+                        {
+                          "type": "slow",
+                          "location": {
+                            "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                            "line": 47,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-bbf740c52c8a077ad4ee",
+              "file": "smoke.spec.ts",
+              "line": 46,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "/oncology/makeup-and-skincare-post-chemotherapy/",
+          "file": "smoke.spec.ts",
+          "line": 8,
+          "column": 8,
+          "specs": [
+            {
+              "title": "loads clean: 200, one H1, title, description, no console errors, no overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 1346,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:44.065Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-85e499f4386e35573a47",
+              "file": "smoke.spec.ts",
+              "line": 9,
+              "column": 5
+            },
+            {
+              "title": "accessibility: no axe violations (WCAG 2.2 AA)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                        "line": 47,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 3374,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:44.789Z",
+                      "annotations": [
+                        {
+                          "type": "slow",
+                          "location": {
+                            "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                            "line": 47,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-0b1eb6a4a7d11acd3425",
+              "file": "smoke.spec.ts",
+              "line": 46,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "/oncology/redness-rashes-and-breakouts/",
+          "file": "smoke.spec.ts",
+          "line": 8,
+          "column": 8,
+          "specs": [
+            {
+              "title": "loads clean: 200, one H1, title, description, no console errors, no overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 1623,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:45.422Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-4e6eb1d4f3a1b549b0f0",
+              "file": "smoke.spec.ts",
+              "line": 9,
+              "column": 5
+            },
+            {
+              "title": "accessibility: no axe violations (WCAG 2.2 AA)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                        "line": 47,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3335,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:45.717Z",
+                      "annotations": [
+                        {
+                          "type": "slow",
+                          "location": {
+                            "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                            "line": 47,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-f4556c4b1f565a748c8b",
+              "file": "smoke.spec.ts",
+              "line": 46,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "/oncology/wigs-after-chemotherapy/",
+          "file": "smoke.spec.ts",
+          "line": 8,
+          "column": 8,
+          "specs": [
+            {
+              "title": "loads clean: 200, one H1, title, description, no console errors, no overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 2052,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:46.361Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-40fb4f5c4e4d11113cc1",
+              "file": "smoke.spec.ts",
+              "line": 9,
+              "column": 5
+            },
+            {
+              "title": "accessibility: no axe violations (WCAG 2.2 AA)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                        "line": 47,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 3662,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:47.059Z",
+                      "annotations": [
+                        {
+                          "type": "slow",
+                          "location": {
+                            "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                            "line": 47,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-4fc72d0130d69310f281",
+              "file": "smoke.spec.ts",
+              "line": 46,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "/privacy-policy/",
+          "file": "smoke.spec.ts",
+          "line": 8,
+          "column": 8,
+          "specs": [
+            {
+              "title": "loads clean: 200, one H1, title, description, no console errors, no overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 1099,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:48.183Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-ee2326e5f9583c90df20",
+              "file": "smoke.spec.ts",
+              "line": 9,
+              "column": 5
+            },
+            {
+              "title": "accessibility: no axe violations (WCAG 2.2 AA)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                        "line": 47,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 2428,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:48.427Z",
+                      "annotations": [
+                        {
+                          "type": "slow",
+                          "location": {
+                            "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                            "line": 47,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-a0abe396b51a7f29fd00",
+              "file": "smoke.spec.ts",
+              "line": 46,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "/products/",
+          "file": "smoke.spec.ts",
+          "line": 8,
+          "column": 8,
+          "specs": [
+            {
+              "title": "loads clean: 200, one H1, title, description, no console errors, no overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1470,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:49.065Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-2c23b574b8ed1cb399d3",
+              "file": "smoke.spec.ts",
+              "line": 9,
+              "column": 5
+            },
+            {
+              "title": "accessibility: no axe violations (WCAG 2.2 AA)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                        "line": 47,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 2632,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:49.299Z",
+                      "annotations": [
+                        {
+                          "type": "slow",
+                          "location": {
+                            "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                            "line": 47,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-e7ebc421e3e8552af6ed",
+              "file": "smoke.spec.ts",
+              "line": 46,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "/prp-microneedling/",
+          "file": "smoke.spec.ts",
+          "line": 8,
+          "column": 8,
+          "specs": [
+            {
+              "title": "loads clean: 200, one H1, title, description, no console errors, no overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1822,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:50.552Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-44d34430c258e51d0970",
+              "file": "smoke.spec.ts",
+              "line": 9,
+              "column": 5
+            },
+            {
+              "title": "accessibility: no axe violations (WCAG 2.2 AA)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                        "line": 47,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 3401,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:50.738Z",
+                      "annotations": [
+                        {
+                          "type": "slow",
+                          "location": {
+                            "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                            "line": 47,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-24dc377d01eb5cb20ae3",
+              "file": "smoke.spec.ts",
+              "line": 46,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "/sitemap/",
+          "file": "smoke.spec.ts",
+          "line": 8,
+          "column": 8,
+          "specs": [
+            {
+              "title": "loads clean: 200, one H1, title, description, no console errors, no overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 1018,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:50.865Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-f2fa16bb66effcb5e117",
+              "file": "smoke.spec.ts",
+              "line": 9,
+              "column": 5
+            },
+            {
+              "title": "accessibility: no axe violations (WCAG 2.2 AA)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                        "line": 47,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 2768,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:51.894Z",
+                      "annotations": [
+                        {
+                          "type": "slow",
+                          "location": {
+                            "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                            "line": 47,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-c3b8e6971d63dd44e2c2",
+              "file": "smoke.spec.ts",
+              "line": 46,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "/styleguide/",
+          "file": "smoke.spec.ts",
+          "line": 8,
+          "column": 8,
+          "specs": [
+            {
+              "title": "loads clean: 200, one H1, title, description, no console errors, no overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 2740,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:51.952Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-76ac49488e76bb27497a",
+              "file": "smoke.spec.ts",
+              "line": 9,
+              "column": 5
+            },
+            {
+              "title": "accessibility: no axe violations (WCAG 2.2 AA)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                        "line": 47,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3828,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:52.397Z",
+                      "annotations": [
+                        {
+                          "type": "slow",
+                          "location": {
+                            "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                            "line": 47,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-accd26a140a84bee5315",
+              "file": "smoke.spec.ts",
+              "line": 46,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "/summer-specials/",
+          "file": "smoke.spec.ts",
+          "line": 8,
+          "column": 8,
+          "specs": [
+            {
+              "title": "loads clean: 200, one H1, title, description, no console errors, no overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 1220,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:54.153Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-a43edad97d0c806e6a8e",
+              "file": "smoke.spec.ts",
+              "line": 9,
+              "column": 5
+            },
+            {
+              "title": "accessibility: no axe violations (WCAG 2.2 AA)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                        "line": 47,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 2596,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:54.681Z",
+                      "annotations": [
+                        {
+                          "type": "slow",
+                          "location": {
+                            "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                            "line": 47,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-d7f254cf39eda5e1c8b9",
+              "file": "smoke.spec.ts",
+              "line": 46,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "/team/",
+          "file": "smoke.spec.ts",
+          "line": 8,
+          "column": 8,
+          "specs": [
+            {
+              "title": "loads clean: 200, one H1, title, description, no console errors, no overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 1388,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:54.708Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-d99f28b2b1a9dbf4b451",
+              "file": "smoke.spec.ts",
+              "line": 9,
+              "column": 5
+            },
+            {
+              "title": "accessibility: no axe violations (WCAG 2.2 AA)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                        "line": 47,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 2803,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:55.385Z",
+                      "annotations": [
+                        {
+                          "type": "slow",
+                          "location": {
+                            "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                            "line": 47,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-e4901bb1d26785d90138",
+              "file": "smoke.spec.ts",
+              "line": 46,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "/team/dr-fadi-constantine/",
+          "file": "smoke.spec.ts",
+          "line": 8,
+          "column": 8,
+          "specs": [
+            {
+              "title": "loads clean: 200, one H1, title, description, no console errors, no overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 1334,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:56.113Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-60f25ea65f6ebfd19d06",
+              "file": "smoke.spec.ts",
+              "line": 9,
+              "column": 5
+            },
+            {
+              "title": "accessibility: no axe violations (WCAG 2.2 AA)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                        "line": 47,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2890,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:56.239Z",
+                      "annotations": [
+                        {
+                          "type": "slow",
+                          "location": {
+                            "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                            "line": 47,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-5081185f1f979c1198e6",
+              "file": "smoke.spec.ts",
+              "line": 46,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "/team/dr-jeff-krueger/",
+          "file": "smoke.spec.ts",
+          "line": 8,
+          "column": 8,
+          "specs": [
+            {
+              "title": "loads clean: 200, one H1, title, description, no console errors, no overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 1230,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:57.293Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-dd784bf9edc9347b0371",
+              "file": "smoke.spec.ts",
+              "line": 9,
+              "column": 5
+            },
+            {
+              "title": "accessibility: no axe violations (WCAG 2.2 AA)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                        "line": 47,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 2597,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:57.463Z",
+                      "annotations": [
+                        {
+                          "type": "slow",
+                          "location": {
+                            "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                            "line": 47,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-271bb92787eafe5b5343",
+              "file": "smoke.spec.ts",
+              "line": 46,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "/testimonial/",
+          "file": "smoke.spec.ts",
+          "line": 8,
+          "column": 8,
+          "specs": [
+            {
+              "title": "loads clean: 200, one H1, title, description, no console errors, no overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 1527,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:58.203Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-fd28c5a4605a965cb943",
+              "file": "smoke.spec.ts",
+              "line": 9,
+              "column": 5
+            },
+            {
+              "title": "accessibility: no axe violations (WCAG 2.2 AA)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                        "line": 47,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 2648,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:29:58.539Z",
+                      "annotations": [
+                        {
+                          "type": "slow",
+                          "location": {
+                            "file": "E:\\code\\Faceologie\\tests\\smoke.spec.ts",
+                            "line": 47,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4219922fea2e2bd3c691-dec7799cf522567524a9",
+              "file": "smoke.spec.ts",
+              "line": 46,
+              "column": 5
+            }
+          ]
+        }
+      ]
     }
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-07T13:17:01.952Z",
-    "duration": 7506.851000000001,
-    "expected": 3,
-    "skipped": 0,
+    "startTime": "2026-12-07T15:29:05.517Z",
+    "duration": 56490.92600000001,
+    "expected": 77,
+    "skipped": 2,
     "unexpected": 0,
     "flaky": 0
   }

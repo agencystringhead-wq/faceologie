@@ -30,7 +30,7 @@ Body copy is kept verbatim. Two placeholders were added during conversion: `{{BO
 | URL | What it is | Plan |
 |---|---|---|
 | 11 blog posts (listed in section 2) | Covered by "/blog/ (and every post)" | Port all, same slugs at the root |
-| `/category/blogs/` | Category archive, no H1 | Port as `/category/blogs/` (keeps equity) or 301 to `/blog/`. Your call, see Questions |
+| `/category/blogs/` | Category archive, no H1 | 301 to `/blog/` (decided 2026-12-07) |
 | `/category/uncategorized/` | Category archive, no H1 | 301 to `/blog/` |
 | `/tag/botox-treatments/` | Tag archive, 1 post | 301 to `/blog/` |
 

@@ -9,7 +9,7 @@
 /team/lisa-bauer/    /team/#lisa-bauer    301
 /team/lisa-bauer     /team/#lisa-bauer    301
 
-# Archives (DECISION PENDING: keep /category/blogs/ as its own page, or redirect? Default: redirect to /blog/)
+# Archives: all category and tag archives redirect to /blog/ (decided 2026-12-07: /category/blogs/ is not kept as a page)
 /category/blogs/           /blog/    301
 /category/blogs/*          /blog/    301
 /category/uncategorized/   /blog/    301
