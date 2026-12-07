@@ -1,0 +1,16 @@
+{
+  "name": "faceologie",
+  "version": "1.0.0",
+  "scripts": {
+    "scrape": "node scripts/scrape/extract.mjs",
+    "scrape:images": "node scripts/scrape/download-images.mjs",
+    "scrape:links": "node scripts/scrape/check-links.mjs"
+  },
+  "type": "module",
+  "devDependencies": {
+    "cheerio": "^1.2.0",
+    "turndown": "^7.2.5",
+    "turndown-plugin-gfm": "^1.0.2"
+  },
+  "private": true
+}

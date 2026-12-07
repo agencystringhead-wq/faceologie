@@ -1,0 +1,283 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://faceologie.com/botox-dysport/#breadcrumblist",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "@id": "https://faceologie.com/#listItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://faceologie.com/",
+            "nextItem": {
+              "@type": "ListItem",
+              "@id": "https://faceologie.com/botox-dysport/#listItem",
+              "name": "Botox &#038; Dysport"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "@id": "https://faceologie.com/botox-dysport/#listItem",
+            "position": 2,
+            "name": "Botox &#038; Dysport",
+            "previousItem": {
+              "@type": "ListItem",
+              "@id": "https://faceologie.com/#listItem",
+              "name": "Home"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://faceologie.com/botox-dysport/#faq",
+        "url": "https://faceologie.com/botox-dysport/",
+        "isPartOf": {
+          "@id": "https://faceologie.com/botox-dysport/#webpage"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What are Botox® and Dysport®?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A Medical Solution For Fine Lines And Wrinkles Botox®® and Dysport® are two different brands of cosmetic treatments. Botox is manufactured by Allergan Aesthetics, while Galderma Laboratories produces Dysport®. However, while they both use different compositions, the active ingredient is still essentially botulinum toxin."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do they improve your appearance?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Botulinum toxin, the active ingredient contained in these products, is administered to the face to immobilize certain muscles in the face. The muscles targeted are those that cause wrinkles and lines when they contract. To make facial expressions, muscles contract. After many years, the folds and lines that these muscles cause in the skin begin to set in more permanently. While they may be less evident when the person has a relaxed face, they become easily visible each time those facial muscles contract. Botox® and Dysport® procedures prevent these muscles from being able to contract, which helps achieve a smoother and more youthful appearance in the problematic regions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are the aesthetic benefits of using them?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When you use Botox® or Dysport®, there are a lot of cosmetic benefits that you will be able to notice within the first few days. These benefits include the following: Minimizes the wrinkles seen on the outer edges of the eyes, also known as crow’s feet Can be used to reduce the appearance of the lines seen on the bridge of the nose when wrinkling it, also known as bunny lines Smooths out the lines found between the eyebrows seen when frowning or angry, also known as glabellar or frown lines Will practically eliminate lines and wrinkles on the forehead, which are usually seen when raising eyebrows All of these benefits come together to give an individual a significantly more youthful appearance with smoother, less wrinkled skin."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How easy is the procedure?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The process of treatment with either Botox® or Dysport® is quick and stress-free. It takes less than 20 minutes for the entire process to be completed, which makes it very easy to fit into your schedule, even for the busiest among us. What makes the process even better for those who are on the fence about getting it is how simple the aftercare for the procedure is. Most patients are able to go straight back to work, even minutes after receiving either of these products. Mild side effects associated with treatment include minor bruising, swelling, and some tenderness. These are all typically expected following the procedure and will resolve naturally after a couple of days."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How quickly do results show up?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The effects of using products containing botulinum toxin can be seen within a few days. With Botox®, the first signs are usually seen within the first two days. In the case of Dysport®?, patients may see results after around five days."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long do the results last?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Patients will notice the results from these products last several months after treatment, with Botox® lasting four months in most cases, and Dysport® showing changes for a bit longer, at about five months for most people."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I see results from real patients?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The official websites for both of these products have the before and after results from real patients who received treatment with these botulinum toxin products. This can show you the difference that 20 minutes of treatment can eventually result in."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Am I a suitable candidate?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If you are noticing fine lines and wrinkles on your face which are worrying you or keeping your confidence low, choosing to have treatment with Botox® or Dysport® is a very suitable option for any patient. However, to have an accurate idea of whether botulinum toxin treatment is the best choice for you, you can contact us for a consultation that will determine the right cosmetic procedure."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I learn more?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can gain a lot more information on the use of these products for cosmetic treatments by visiting the official web pages for these products:"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "MedicalBusiness",
+        "@id": "https://faceologie.com/#localbusiness",
+        "name": "Faceologie",
+        "alternateName": "Faceologie Dallas Medical Spa & Skin Spa",
+        "description": "Dallas medical spa and skin spa supported by two board-certified plastic surgeons, offering injectables, PRP microneedling, dermaplaning, medical-grade skin care and oncology beauty care.",
+        "url": "https://faceologie.com/",
+        "telephone": "+14699494293",
+        "image": "https://faceologie.com/wp-content/uploads/2022/05/Natura-Beautiful-Results-Faceologie-Dallas-Cosmetic-Medical-Spa.jpg",
+        "logo": {
+          "@id": "https://faceologie.com/#organizationLogo"
+        },
+        "brand": {
+          "@id": "https://faceologie.com/#organization"
+        },
+        "parentOrganization": {
+          "@id": "https://faceologie.com/#organization"
+        },
+        "priceRange": "$$",
+        "currenciesAccepted": "USD",
+        "medicalSpecialty": "PlasticSurgery",
+        "isAcceptingNewPatients": true,
+        "address": {
+          "@type": "PostalAddress",
+          "@id": "https://faceologie.com/#postaladdress",
+          "streetAddress": "8220 Walnut Hill Ln #206",
+          "addressLocality": "Dallas",
+          "addressRegion": "TX",
+          "postalCode": "75231",
+          "addressCountry": "US"
+        },
+        "hasMap": "https://www.google.com/maps?cid=4432649330904554674",
+        "areaServed": {
+          "@type": "City",
+          "name": "Dallas",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Texas"
+          }
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday"
+            ],
+            "opens": "08:00",
+            "closes": "16:00"
+          }
+        ],
+        "availableService": [
+          {
+            "@type": "MedicalProcedure",
+            "@id": "https://faceologie.com/botox-dysport/#procedure",
+            "name": "Botox and Dysport Injections",
+            "url": "https://faceologie.com/botox-dysport/"
+          },
+          {
+            "@type": "MedicalProcedure",
+            "@id": "https://faceologie.com/juvederm/#procedure",
+            "name": "Juvéderm Dermal Filler",
+            "url": "https://faceologie.com/juvederm/"
+          },
+          {
+            "@type": "MedicalProcedure",
+            "@id": "https://faceologie.com/prp-microneedling/#procedure",
+            "name": "PRP Microneedling",
+            "url": "https://faceologie.com/prp-microneedling/"
+          },
+          {
+            "@type": "MedicalProcedure",
+            "@id": "https://faceologie.com/dermaplaning/#procedure",
+            "name": "Dermaplaning",
+            "url": "https://faceologie.com/dermaplaning/"
+          },
+          {
+            "@type": "Service",
+            "@id": "https://faceologie.com/oncology/#service",
+            "name": "Oncology beauty and wellness care",
+            "url": "https://faceologie.com/oncology/"
+          }
+        ]
+      },
+      {
+        "@type": "MedicalProcedure",
+        "@id": "https://faceologie.com/botox-dysport/#procedure",
+        "name": "Botox and Dysport Injections",
+        "alternateName": [
+          "Botox",
+          "Dysport",
+          "Neurotoxin injections"
+        ],
+        "description": "Neurotoxin injections that relax frown lines, forehead lines and crow's feet for a smoother, natural look.",
+        "procedureType": "https://schema.org/PercutaneousProcedure",
+        "bodyLocation": "Face",
+        "url": "https://faceologie.com/botox-dysport/",
+        "mainEntityOfPage": {
+          "@id": "https://faceologie.com/botox-dysport/#webpage"
+        },
+        "provider": {
+          "@id": "https://faceologie.com/#localbusiness"
+        }
+      },
+      {
+        "@type": "MedicalWebPage",
+        "@id": "https://faceologie.com/botox-dysport/#webpage",
+        "url": "https://faceologie.com/botox-dysport/",
+        "name": "Botox & Dysport in Dallas | Expert Injectors | Faceologie",
+        "description": "Botox and Dysport in Dallas for frown lines, crow's feet and forehead lines. Natural results from injectors supported by board-certified plastic surgeons.",
+        "inLanguage": "en-US",
+        "isPartOf": {
+          "@id": "https://faceologie.com/#website"
+        },
+        "breadcrumb": {
+          "@id": "https://faceologie.com/botox-dysport/#breadcrumblist"
+        },
+        "datePublished": "2022-05-19T14:28:33+00:00",
+        "dateModified": "2026-10-27T14:00:50+00:00",
+        "about": {
+          "@id": "https://faceologie.com/botox-dysport/#procedure"
+        },
+        "audience": {
+          "@type": "Patient"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://faceologie.com/#organization",
+        "name": "Faceologie",
+        "description": "Dallas medical spa and skin spa supported by board-certified plastic surgeons.",
+        "url": "https://faceologie.com/",
+        "telephone": "+14699494293",
+        "logo": {
+          "@type": "ImageObject",
+          "@id": "https://faceologie.com/#organizationLogo",
+          "url": "https://faceologie.com/wp-content/uploads/2022/04/Logo.png",
+          "width": 272,
+          "height": 41,
+          "caption": "Faceologie"
+        },
+        "image": {
+          "@id": "https://faceologie.com/#organizationLogo"
+        },
+        "sameAs": [
+          "https://www.facebook.com/profile.php?id=100066870125031"
+        ],
+        "address": {
+          "@id": "https://faceologie.com/#postaladdress"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://faceologie.com/#website",
+        "url": "https://faceologie.com/",
+        "name": "Faceologie",
+        "description": "Dallas Medical Spa & Skin Spa",
+        "inLanguage": "en-US",
+        "publisher": {
+          "@id": "https://faceologie.com/#organization"
+        }
+      }
+    ]
+  }
+]

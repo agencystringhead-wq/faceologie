@@ -1,0 +1,288 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": "https://faceologie.com/botox-in-dallas-what-to-expect-how-it-works-and-real-results/#blogposting",
+        "name": "Botox in Dallas: What to Expect & Real Results | Faceologie",
+        "headline": "Botox in Dallas: What to Expect, How It Works, and Real Results",
+        "author": {
+          "@id": "https://faceologie.com/#organization"
+        },
+        "publisher": {
+          "@id": "https://faceologie.com/#organization"
+        },
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://faceologie.com/wp-content/uploads/2022/09/Botox-Dallas-Hero-Banner.webp",
+          "width": 1200,
+          "height": 800,
+          "caption": "#image_title"
+        },
+        "datePublished": "2025-10-21T05:24:23+00:00",
+        "dateModified": "2026-10-27T14:09:05+00:00",
+        "inLanguage": "en-US",
+        "mainEntityOfPage": {
+          "@id": "https://faceologie.com/botox-in-dallas-what-to-expect-how-it-works-and-real-results/#webpage"
+        },
+        "isPartOf": {
+          "@id": "https://faceologie.com/botox-in-dallas-what-to-expect-how-it-works-and-real-results/#webpage"
+        },
+        "articleSection": "Blogs"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://faceologie.com/botox-in-dallas-what-to-expect-how-it-works-and-real-results/#breadcrumblist",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "@id": "https://faceologie.com/#listItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://faceologie.com/",
+            "nextItem": {
+              "@type": "ListItem",
+              "@id": "https://faceologie.com/category/blogs/#listItem",
+              "name": "Blogs"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "@id": "https://faceologie.com/category/blogs/#listItem",
+            "position": 2,
+            "name": "Blogs",
+            "item": "https://faceologie.com/category/blogs/",
+            "nextItem": {
+              "@type": "ListItem",
+              "@id": "https://faceologie.com/botox-in-dallas-what-to-expect-how-it-works-and-real-results/#listItem",
+              "name": "Botox in Dallas: What to Expect, How It Works, and Real Results"
+            },
+            "previousItem": {
+              "@type": "ListItem",
+              "@id": "https://faceologie.com/#listItem",
+              "name": "Home"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "@id": "https://faceologie.com/botox-in-dallas-what-to-expect-how-it-works-and-real-results/#listItem",
+            "position": 3,
+            "name": "Botox in Dallas: What to Expect, How It Works, and Real Results",
+            "previousItem": {
+              "@type": "ListItem",
+              "@id": "https://faceologie.com/category/blogs/#listItem",
+              "name": "Blogs"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://faceologie.com/botox-in-dallas-what-to-expect-how-it-works-and-real-results/#faq",
+        "url": "https://faceologie.com/botox-in-dallas-what-to-expect-how-it-works-and-real-results/",
+        "isPartOf": {
+          "@id": "https://faceologie.com/botox-in-dallas-what-to-expect-how-it-works-and-real-results/#webpage"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is Botox and How Does It Work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Let's start with the basics. Botox is actually a brand name (like how we say \"Kleenex\" when we mean tissue), and it's been FDA-approved since 2002. These days, it's the most popular cosmetic treatment in the world, with millions of people getting it every year."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where Can You Use It?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Botox is incredibly versatile. Here are the most common areas we treat: Those horizontal lines across your forehead The \"11\" lines between your eyebrows (you know, the ones that make you look worried even when you're not) Crow's feet around your eyes Lines on your nose when you scrunch it up Neck bands that become more visible with age Even your jawline, if you're looking for a slimmer, more contoured look The beauty of Botox is that it can be customized to your specific concerns. You don't have to treat every area, just the ones that bother you."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does It Hurt?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Here's the honest answer: most people say it feels like a tiny pinch. Some areas are more sensitive than others, but it's over so fast that it's really not bad at all. If you're particularly nervous about discomfort, we can use numbing cream or ice, though most people find they don't need it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How Long Will Your Results Last?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "This is one of the most common questions we get, and it makes sense, you want to know what you're signing up for!"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why Do Patients Choose Faceologie?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We know you have options when it comes to where you get your Botox in Dallas. So let us tell you a bit about what makes Faceologie different."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "MedicalBusiness",
+        "@id": "https://faceologie.com/#localbusiness",
+        "name": "Faceologie",
+        "alternateName": "Faceologie Dallas Medical Spa & Skin Spa",
+        "description": "Dallas medical spa and skin spa supported by two board-certified plastic surgeons, offering injectables, PRP microneedling, dermaplaning, medical-grade skin care and oncology beauty care.",
+        "url": "https://faceologie.com/",
+        "telephone": "+14699494293",
+        "image": "https://faceologie.com/wp-content/uploads/2022/05/Natura-Beautiful-Results-Faceologie-Dallas-Cosmetic-Medical-Spa.jpg",
+        "logo": {
+          "@id": "https://faceologie.com/#organizationLogo"
+        },
+        "brand": {
+          "@id": "https://faceologie.com/#organization"
+        },
+        "parentOrganization": {
+          "@id": "https://faceologie.com/#organization"
+        },
+        "priceRange": "$$",
+        "currenciesAccepted": "USD",
+        "medicalSpecialty": "PlasticSurgery",
+        "isAcceptingNewPatients": true,
+        "address": {
+          "@type": "PostalAddress",
+          "@id": "https://faceologie.com/#postaladdress",
+          "streetAddress": "8220 Walnut Hill Ln #206",
+          "addressLocality": "Dallas",
+          "addressRegion": "TX",
+          "postalCode": "75231",
+          "addressCountry": "US"
+        },
+        "hasMap": "https://www.google.com/maps?cid=4432649330904554674",
+        "areaServed": {
+          "@type": "City",
+          "name": "Dallas",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Texas"
+          }
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday"
+            ],
+            "opens": "08:00",
+            "closes": "16:00"
+          }
+        ],
+        "availableService": [
+          {
+            "@type": "MedicalProcedure",
+            "@id": "https://faceologie.com/botox-dysport/#procedure",
+            "name": "Botox and Dysport Injections",
+            "url": "https://faceologie.com/botox-dysport/"
+          },
+          {
+            "@type": "MedicalProcedure",
+            "@id": "https://faceologie.com/juvederm/#procedure",
+            "name": "Juvéderm Dermal Filler",
+            "url": "https://faceologie.com/juvederm/"
+          },
+          {
+            "@type": "MedicalProcedure",
+            "@id": "https://faceologie.com/prp-microneedling/#procedure",
+            "name": "PRP Microneedling",
+            "url": "https://faceologie.com/prp-microneedling/"
+          },
+          {
+            "@type": "MedicalProcedure",
+            "@id": "https://faceologie.com/dermaplaning/#procedure",
+            "name": "Dermaplaning",
+            "url": "https://faceologie.com/dermaplaning/"
+          },
+          {
+            "@type": "Service",
+            "@id": "https://faceologie.com/oncology/#service",
+            "name": "Oncology beauty and wellness care",
+            "url": "https://faceologie.com/oncology/"
+          }
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://faceologie.com/#organization",
+        "name": "Faceologie",
+        "description": "Dallas medical spa and skin spa supported by board-certified plastic surgeons.",
+        "url": "https://faceologie.com/",
+        "telephone": "+14699494293",
+        "logo": {
+          "@type": "ImageObject",
+          "@id": "https://faceologie.com/#organizationLogo",
+          "url": "https://faceologie.com/wp-content/uploads/2022/04/Logo.png",
+          "width": 272,
+          "height": 41,
+          "caption": "Faceologie"
+        },
+        "image": {
+          "@id": "https://faceologie.com/#organizationLogo"
+        },
+        "sameAs": [
+          "https://www.facebook.com/profile.php?id=100066870125031"
+        ],
+        "address": {
+          "@id": "https://faceologie.com/#postaladdress"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://faceologie.com/botox-in-dallas-what-to-expect-how-it-works-and-real-results/#webpage",
+        "url": "https://faceologie.com/botox-in-dallas-what-to-expect-how-it-works-and-real-results/",
+        "name": "Botox in Dallas: What to Expect & Real Results | Faceologie",
+        "description": "How Botox works, where it can be used, how long results last and what to expect at your appointment with the Faceologie team in Dallas, Texas.",
+        "inLanguage": "en-US",
+        "isPartOf": {
+          "@id": "https://faceologie.com/#website"
+        },
+        "breadcrumb": {
+          "@id": "https://faceologie.com/botox-in-dallas-what-to-expect-how-it-works-and-real-results/#breadcrumblist"
+        },
+        "author": {
+          "@id": "https://faceologie.com/#organization"
+        },
+        "creator": {
+          "@id": "https://faceologie.com/#organization"
+        },
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://faceologie.com/wp-content/uploads/2022/09/Botox-Dallas-Hero-Banner.webp",
+          "@id": "https://faceologie.com/botox-in-dallas-what-to-expect-how-it-works-and-real-results/#mainImage",
+          "width": 1200,
+          "height": 800,
+          "caption": "#image_title"
+        },
+        "primaryImageOfPage": {
+          "@id": "https://faceologie.com/botox-in-dallas-what-to-expect-how-it-works-and-real-results/#mainImage"
+        },
+        "datePublished": "2025-10-21T05:24:23+00:00",
+        "dateModified": "2026-10-27T14:09:05+00:00"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://faceologie.com/#website",
+        "url": "https://faceologie.com/",
+        "name": "Faceologie",
+        "description": "Dallas Medical Spa & Skin Spa",
+        "inLanguage": "en-US",
+        "publisher": {
+          "@id": "https://faceologie.com/#organization"
+        }
+      }
+    ]
+  }
+]

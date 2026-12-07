@@ -1,0 +1,288 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": "https://faceologie.com/choosing-a-great-dallas-medical-spa/#blogposting",
+        "name": "How to Choose a Great Dallas Medical Spa | Faceologie",
+        "headline": "Choosing A Great Dallas Medical Spa",
+        "author": {
+          "@id": "https://faceologie.com/#organization"
+        },
+        "publisher": {
+          "@id": "https://faceologie.com/#organization"
+        },
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://faceologie.com/wp-content/uploads/2022/05/Contact-Bg-Banner.jpg",
+          "width": 1920,
+          "height": 1000,
+          "caption": "Contact-Bg-Banner"
+        },
+        "datePublished": "2022-05-26T12:47:14+00:00",
+        "dateModified": "2026-10-27T14:06:08+00:00",
+        "inLanguage": "en-US",
+        "mainEntityOfPage": {
+          "@id": "https://faceologie.com/choosing-a-great-dallas-medical-spa/#webpage"
+        },
+        "isPartOf": {
+          "@id": "https://faceologie.com/choosing-a-great-dallas-medical-spa/#webpage"
+        },
+        "articleSection": "Blogs"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://faceologie.com/choosing-a-great-dallas-medical-spa/#breadcrumblist",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "@id": "https://faceologie.com/#listItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://faceologie.com/",
+            "nextItem": {
+              "@type": "ListItem",
+              "@id": "https://faceologie.com/category/blogs/#listItem",
+              "name": "Blogs"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "@id": "https://faceologie.com/category/blogs/#listItem",
+            "position": 2,
+            "name": "Blogs",
+            "item": "https://faceologie.com/category/blogs/",
+            "nextItem": {
+              "@type": "ListItem",
+              "@id": "https://faceologie.com/choosing-a-great-dallas-medical-spa/#listItem",
+              "name": "Choosing A Great Dallas Medical Spa"
+            },
+            "previousItem": {
+              "@type": "ListItem",
+              "@id": "https://faceologie.com/#listItem",
+              "name": "Home"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "@id": "https://faceologie.com/choosing-a-great-dallas-medical-spa/#listItem",
+            "position": 3,
+            "name": "Choosing A Great Dallas Medical Spa",
+            "previousItem": {
+              "@type": "ListItem",
+              "@id": "https://faceologie.com/category/blogs/#listItem",
+              "name": "Blogs"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://faceologie.com/choosing-a-great-dallas-medical-spa/#faq",
+        "url": "https://faceologie.com/choosing-a-great-dallas-medical-spa/",
+        "isPartOf": {
+          "@id": "https://faceologie.com/choosing-a-great-dallas-medical-spa/#webpage"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Where is the spa located?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Dallas is a metropolis, so it goes without saying that it is a huge city. In fact, its area covers about 340 square miles, making it the third-largest city in Texas by landmass (and also the third-largest by population!) Considering how big this city is, just because a spa is in Dallas doesn’t mean that it is necessarily close to you. It is important to consider the location of the spa in relation to your workplace or home. Make sure it is easy to find and access. Sometimes, even a far medical spa is worth it if they have the expertise. Faceologie is located at 8220 Walnut Hill Lane, Suite 206, Dallas, TX 75321, which is located in the north of the city."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who is on the team and what are their qualifications?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Products and tools only do so much when it comes to cosmetic care. The hands and skillset of the doctors and beauticians are integral to the process. This is why the composition of the team and their qualifications are such an important thing for you to consider before selecting your medical spa in Dallas. The medical directors at Faceologie are both plastic surgeons with a combined total of over 30 years of experience in the field. Regarding qualifications, both are board-certified, which guarantees you, as a client, the most up-to-date and effective treatment that you can get."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What do patients say?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One of the most important considerations when it comes to choosing a medical spa is knowing what the care is actually like. This is something that you normally wouldn’t be able to figure out unless you went for yourself, but testimonials remove this hurdle. By assessing testimonials from real patients who have had cosmetic care at a medical spa in Dallas, you are able to know what quality of care to expect from the place you’re going to. You’ll find that we have several glowing testimonials to convince you of the very best."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many treatment options do they have?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When you go to a medical spa, it’s understandable that you’re not just there for a single treatment. Having a collection of offered treatments to pick from allows you to enhance your appearance a lot more than just one procedure might be able to. Here at Faceologie, besides cosmetic treatments involving injectables like Botox®, Dysport®, and Juvéderm®, we also offer non-invasive treatments like dermaplaning and microneedling. In addition, there is a range of oncology services and products on offer."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are they easy to contact?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "How easily can you contact this Dallas medical spa if you need to? Do they have a website you can visit, a phone number you can call, or an address that is prominent and easy to find? You can ring us up at (214)-739-5760 to learn more about the services that we have on offer. You can also visit our physical location at 8220 Walnut Hill Lane, Suite 206, Dallas, TX 75231."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "MedicalBusiness",
+        "@id": "https://faceologie.com/#localbusiness",
+        "name": "Faceologie",
+        "alternateName": "Faceologie Dallas Medical Spa & Skin Spa",
+        "description": "Dallas medical spa and skin spa supported by two board-certified plastic surgeons, offering injectables, PRP microneedling, dermaplaning, medical-grade skin care and oncology beauty care.",
+        "url": "https://faceologie.com/",
+        "telephone": "+14699494293",
+        "image": "https://faceologie.com/wp-content/uploads/2022/05/Natura-Beautiful-Results-Faceologie-Dallas-Cosmetic-Medical-Spa.jpg",
+        "logo": {
+          "@id": "https://faceologie.com/#organizationLogo"
+        },
+        "brand": {
+          "@id": "https://faceologie.com/#organization"
+        },
+        "parentOrganization": {
+          "@id": "https://faceologie.com/#organization"
+        },
+        "priceRange": "$$",
+        "currenciesAccepted": "USD",
+        "medicalSpecialty": "PlasticSurgery",
+        "isAcceptingNewPatients": true,
+        "address": {
+          "@type": "PostalAddress",
+          "@id": "https://faceologie.com/#postaladdress",
+          "streetAddress": "8220 Walnut Hill Ln #206",
+          "addressLocality": "Dallas",
+          "addressRegion": "TX",
+          "postalCode": "75231",
+          "addressCountry": "US"
+        },
+        "hasMap": "https://www.google.com/maps?cid=4432649330904554674",
+        "areaServed": {
+          "@type": "City",
+          "name": "Dallas",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Texas"
+          }
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday"
+            ],
+            "opens": "08:00",
+            "closes": "16:00"
+          }
+        ],
+        "availableService": [
+          {
+            "@type": "MedicalProcedure",
+            "@id": "https://faceologie.com/botox-dysport/#procedure",
+            "name": "Botox and Dysport Injections",
+            "url": "https://faceologie.com/botox-dysport/"
+          },
+          {
+            "@type": "MedicalProcedure",
+            "@id": "https://faceologie.com/juvederm/#procedure",
+            "name": "Juvéderm Dermal Filler",
+            "url": "https://faceologie.com/juvederm/"
+          },
+          {
+            "@type": "MedicalProcedure",
+            "@id": "https://faceologie.com/prp-microneedling/#procedure",
+            "name": "PRP Microneedling",
+            "url": "https://faceologie.com/prp-microneedling/"
+          },
+          {
+            "@type": "MedicalProcedure",
+            "@id": "https://faceologie.com/dermaplaning/#procedure",
+            "name": "Dermaplaning",
+            "url": "https://faceologie.com/dermaplaning/"
+          },
+          {
+            "@type": "Service",
+            "@id": "https://faceologie.com/oncology/#service",
+            "name": "Oncology beauty and wellness care",
+            "url": "https://faceologie.com/oncology/"
+          }
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://faceologie.com/#organization",
+        "name": "Faceologie",
+        "description": "Dallas medical spa and skin spa supported by board-certified plastic surgeons.",
+        "url": "https://faceologie.com/",
+        "telephone": "+14699494293",
+        "logo": {
+          "@type": "ImageObject",
+          "@id": "https://faceologie.com/#organizationLogo",
+          "url": "https://faceologie.com/wp-content/uploads/2022/04/Logo.png",
+          "width": 272,
+          "height": 41,
+          "caption": "Faceologie"
+        },
+        "image": {
+          "@id": "https://faceologie.com/#organizationLogo"
+        },
+        "sameAs": [
+          "https://www.facebook.com/profile.php?id=100066870125031"
+        ],
+        "address": {
+          "@id": "https://faceologie.com/#postaladdress"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://faceologie.com/choosing-a-great-dallas-medical-spa/#webpage",
+        "url": "https://faceologie.com/choosing-a-great-dallas-medical-spa/",
+        "name": "How to Choose a Great Dallas Medical Spa | Faceologie",
+        "description": "What to look for when choosing a Dallas medical spa, from physician oversight and injector training to the treatments offered and patient reviews.",
+        "inLanguage": "en-US",
+        "isPartOf": {
+          "@id": "https://faceologie.com/#website"
+        },
+        "breadcrumb": {
+          "@id": "https://faceologie.com/choosing-a-great-dallas-medical-spa/#breadcrumblist"
+        },
+        "author": {
+          "@id": "https://faceologie.com/#organization"
+        },
+        "creator": {
+          "@id": "https://faceologie.com/#organization"
+        },
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://faceologie.com/wp-content/uploads/2022/05/Contact-Bg-Banner.jpg",
+          "@id": "https://faceologie.com/choosing-a-great-dallas-medical-spa/#mainImage",
+          "width": 1920,
+          "height": 1000,
+          "caption": "Contact-Bg-Banner"
+        },
+        "primaryImageOfPage": {
+          "@id": "https://faceologie.com/choosing-a-great-dallas-medical-spa/#mainImage"
+        },
+        "datePublished": "2022-05-26T12:47:14+00:00",
+        "dateModified": "2026-10-27T14:06:08+00:00"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://faceologie.com/#website",
+        "url": "https://faceologie.com/",
+        "name": "Faceologie",
+        "description": "Dallas Medical Spa & Skin Spa",
+        "inLanguage": "en-US",
+        "publisher": {
+          "@id": "https://faceologie.com/#organization"
+        }
+      }
+    ]
+  }
+]

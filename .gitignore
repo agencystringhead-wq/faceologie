@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.scrape/html/
+.scrape/data/_*.md
+.env
+.env.*
+.DS_Store
