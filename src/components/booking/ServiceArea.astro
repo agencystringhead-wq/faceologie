@@ -1,0 +1,64 @@
+---
+/**
+ * "Med spa near me" local section: the Dallas neighborhoods Faceologie serves, with the address and directions.
+ * Renders nothing until site.json serviceArea.neighborhoods is filled in (client to confirm the list).
+ * Deliberately one section, not one page per neighborhood (no thin doorway pages).
+ */
+import site from '@/data/site.json';
+
+interface Props {
+  variant?: 'section' | 'footer';
+}
+const { variant = 'section' } = Astro.props;
+const list = site.serviceArea.neighborhoods as string[];
+---
+
+{list.length > 0 &&
+  (variant === 'footer' ? (
+    <p class="service-area-footer">
+      Serving {list.slice(0, -1).join(', ')} and {list.at(-1)} from Walnut Hill Lane in Dallas.
+    </p>
+  ) : (
+    <section class="section-y" aria-labelledby="area-title">
+      <div class="container-x">
+        <p class="eyebrow-text">Med spa near you</p>
+        <h2 id="area-title" class="h2 mt-4 max-w-3xl">
+          A Dallas medical spa close to home
+        </h2>
+        <p class="lead mt-5 max-w-2xl">
+          Faceologie is at {site.address.street}, {site.address.city}. Patients visit us from:
+        </p>
+        <ul class="mt-6 flex flex-wrap gap-2">
+          {list.map((n) => (
+            <li class="tag">{n}</li>
+          ))}
+        </ul>
+        <a
+          class="text-link mt-6 inline-block"
+          href={site.google.directionsUrl}
+          target="_blank"
+          rel="noopener"
+          data-track="directions_click"
+        >
+          Get directions to Faceologie
+        </a>
+      </div>
+    </section>
+  ))}
+
+<style>
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: 0.375rem 1rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--rule);
+    background: var(--white);
+    color: var(--ink);
+  }
+  .service-area-footer {
+    margin-top: 1rem;
+    max-width: 48rem;
+  }
+</style>

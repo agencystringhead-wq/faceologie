@@ -88,7 +88,7 @@ const introBlocks = toBlocks(intro || introOnly, { topLevel: 3 }).blocks;
 const tocItems = headings.filter((h) => h.depth === 2);
 ---
 
-<SiteLayout title={data.metaTitle} description={data.metaDescription}>
+<SiteLayout title={data.metaTitle} description={data.metaDescription} crumbs={crumbs} faqs={faqs}>
   <div class:list={[soft && 'tone-soft']}>
     <PageHero
       title={h1 ?? data.h1}

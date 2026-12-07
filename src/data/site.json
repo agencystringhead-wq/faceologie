@@ -149,5 +149,9 @@
   },
   "disclaimer": "*Disclaimer: The contents of this website, such as text, graphics, and other material (“Content”) located at www.faceologie.com and its sub domains or aliases (“Website”) are for informational purposes only. The Content is not intended as a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of your physician or other qualified health provider with any questions you may have regarding a medical condition. Treatment results may vary from person to person.This site uses models and stock photography for the banners and backgrounds.",
   "announcement": "NEW SERVICE: We are now performing facial lymphatic drainage massage – this is an excellent post facelift treatment",
-  "email": "info@faceologie.com"
+  "email": "info@faceologie.com",
+  "serviceArea": {
+    "_note": "TODO(client): confirm the Dallas neighborhoods Faceologie actually serves. The section stays hidden while this list is empty. No doorway pages: neighborhoods are listed on /contact-us/ and in the footer only.",
+    "neighborhoods": []
+  }
 }

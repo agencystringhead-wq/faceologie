@@ -6,6 +6,7 @@ import PageHero from '@/components/content/PageHero.astro';
 import FaqSection from '@/components/content/FaqSection.astro';
 import JotformEmbed from '@/components/booking/JotformEmbed.astro';
 import MapEmbed from '@/components/booking/MapEmbed.astro';
+import ServiceArea from '@/components/booking/ServiceArea.astro';
 import { loadPage } from '@/lib/pages';
 import { cleanAnswer } from '@/lib/clean-content.mjs';
 import site from '@/data/site.json';
@@ -15,7 +16,13 @@ const intro = body.split('\n')[0]!.replace(/^#+\s*/, '');
 const faqs = data.faqs.map((f) => ({ q: f.q, a: cleanAnswer(f.a) }));
 ---
 
-<SiteLayout title={data.metaTitle} description={data.metaDescription} booking={false}>
+<SiteLayout
+  title={data.metaTitle}
+  description={data.metaDescription}
+  booking={false}
+  crumbs={[{ label: 'Contact' }]}
+  faqs={faqs}
+>
   <PageHero title={data.h1} eyebrow="Contact" crumbs={[{ label: 'Contact' }]} bookingChip={false}>
     <p>{intro}</p>
   </PageHero>
@@ -78,6 +85,8 @@ const faqs = data.faqs.map((f) => ({ q: f.q, a: cleanAnswer(f.a) }));
       </div>
     </div>
   </section>
+
+  <ServiceArea />
 
   <FaqSection items={faqs} />
 </SiteLayout>

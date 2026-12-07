@@ -15,7 +15,7 @@ const { data } = await loadPage('blog');
 const posts = await allPosts();
 ---
 
-<SiteLayout title={data.metaTitle} description={data.metaDescription}>
+<SiteLayout title={data.metaTitle} description={data.metaDescription} crumbs={[{ label: 'Blog' }]}>
   <PageHero title={data.h1} eyebrow="The journal" crumbs={[{ label: 'Blog' }]} bookingChip={false}>
     <p>Treatment guides, answers to common questions and news from the Faceologie team.</p>
   </PageHero>

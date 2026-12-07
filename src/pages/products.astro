@@ -31,7 +31,7 @@ for (const l of lines) {
 const items = products.map((p) => ({ ...p, blocks: toBlocks(p.md.join('\n'), { topLevel: 4 }).blocks }));
 ---
 
-<SiteLayout title={data.metaTitle} description={data.metaDescription}>
+<SiteLayout title={data.metaTitle} description={data.metaDescription} crumbs={[{ label: 'Products' }]}>
   <PageHero title={data.h1} eyebrow="Medical-grade skin care" crumbs={[{ label: 'Products' }]}>
     <p>{intro.join(' ').trim()}</p>
   </PageHero>
