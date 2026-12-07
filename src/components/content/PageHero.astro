@@ -1,0 +1,163 @@
+---
+/**
+ * Inner-page hero: breadcrumbs, eyebrow, H1, intro, optional image (with a view-transition name so a home
+ * treatment card morphs into it) and a glass booking chip.
+ */
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { Icon } from 'astro-icon/components';
+import Breadcrumbs from './Breadcrumbs.astro';
+import Eyebrow from '../ui/Eyebrow.astro';
+import Button from '../ui/Button.astro';
+import site from '@/data/site.json';
+
+interface Props {
+  title: string;
+  eyebrow?: string | undefined;
+  crumbs: { label: string; href?: string }[];
+  image?: ImageMetadata | undefined;
+  imageAlt?: string;
+  transitionName?: string | undefined;
+  bookingChip?: boolean;
+  tone?: 'default' | 'soft';
+  badge?: boolean;
+}
+const {
+  title,
+  eyebrow,
+  crumbs,
+  image,
+  imageAlt = '',
+  transitionName,
+  bookingChip = true,
+  tone = 'default',
+  badge = true,
+} = Astro.props;
+---
+
+<section
+  class:list={['page-hero container-x', image && 'page-hero--media', `page-hero--${tone}`]}
+  aria-labelledby="page-title"
+>
+  <div class="page-hero__copy">
+    <Breadcrumbs items={crumbs} />
+    {eyebrow && <Eyebrow class="mt-6">{eyebrow}</Eyebrow>}
+    <h1 id="page-title" class="h1 page-hero__title">
+      {title}
+    </h1>
+    {Astro.slots.has('default') && (
+      <div class="lead page-hero__intro">
+        <slot />
+      </div>
+    )}
+    {bookingChip && (
+      <div class="glass glass--auto page-hero__chip">
+        <div class="page-hero__chip-text">
+          <p class="font-medium text-ink">Book a consultation</p>
+          <p class="muted">
+            <a href={`tel:${site.phone.tel}`} data-track="call_click">
+              {site.phone.display}
+            </a>{' '}
+            · Mon to Fri, 8 am to 4 pm
+          </p>
+        </div>
+        <Button href="#contact-us" magnetic track="book_click">
+          Book Now
+        </Button>
+      </div>
+    )}
+  </div>
+  {image && (
+    <div
+      class="page-hero__media"
+      style={transitionName ? `view-transition-name:${transitionName}` : undefined}
+    >
+      <Picture
+        src={image}
+        alt={imageAlt}
+        widths={[480, 720, 960]}
+        sizes="(min-width: 1024px) 40vw, 92vw"
+        formats={['avif', 'webp']}
+        loading="eager"
+        fetchpriority="high"
+      />
+      {badge && (
+        <span class="glass glass--dark page-hero__badge">
+          <Icon name="lucide:shield-check" aria-hidden="true" />
+          Backed by two board-certified plastic surgeons
+        </span>
+      )}
+    </div>
+  )}
+</section>
+
+<style>
+  .page-hero {
+    display: grid;
+    gap: 2.5rem;
+    padding-top: 1.5rem;
+    padding-bottom: clamp(3rem, 2rem + 4vw, 6rem);
+  }
+  @media (min-width: 1024px) {
+    .page-hero--media {
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 4.5rem;
+      align-items: center;
+    }
+  }
+  .page-hero__title {
+    margin-top: 1.25rem;
+    max-width: 18ch;
+  }
+  .page-hero__intro {
+    margin-top: 1.5rem;
+    max-width: 40rem;
+    display: grid;
+    gap: 1rem;
+  }
+  .page-hero__chip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 2rem;
+    max-width: 34rem;
+    padding: 0.875rem 0.875rem 0.875rem 1.5rem;
+    border-radius: var(--radius-xl);
+  }
+  .page-hero__chip a {
+    color: inherit;
+  }
+  .page-hero__media {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-2xl);
+    background: var(--sand);
+    max-width: 34rem;
+    width: 100%;
+    justify-self: center;
+  }
+  .page-hero__media :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+  .page-hero__badge {
+    position: absolute;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-lg);
+    font-weight: 500;
+  }
+  .page-hero__badge :global(svg) {
+    color: var(--brand-gold);
+    font-size: 1.25rem;
+    flex: none;
+  }
+</style>

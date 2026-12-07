@@ -1,0 +1,89 @@
+---
+/** /testimonial/ : every review from the live testimonials page, verbatim (src/data/reviews.json). */
+import { Icon } from 'astro-icon/components';
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import PageHero from '@/components/content/PageHero.astro';
+import Button from '@/components/ui/Button.astro';
+import { loadPage } from '@/lib/pages';
+import reviews from '@/data/reviews.json';
+import site from '@/data/site.json';
+
+const { data } = await loadPage('testimonial');
+---
+
+<SiteLayout title={data.metaTitle} description={data.metaDescription} crumbs={[{ label: 'Testimonials' }]}>
+  <PageHero title={data.h1} eyebrow="Patient reviews" crumbs={[{ label: 'Testimonials' }]}>
+    <p>What patients say about their care at Faceologie, in their own words.</p>
+  </PageHero>
+  <section class="section-y !pt-0" aria-label="Reviews">
+    <div class="container-x">
+      <ul class="reviews">
+        {reviews.map((r) => (
+          <li class="glass glass--auto review">
+            <Icon name="lucide:quote" class="review__mark" aria-hidden="true" />
+            <blockquote class="review__quote">
+              {r.quote.split('\n').map((p) => (
+                <p>{p}</p>
+              ))}
+            </blockquote>
+            <p class="review__by">{r.name}</p>
+          </li>
+        ))}
+      </ul>
+      <div class="mt-10">
+        <Button
+          href={site.google.mapsUrl}
+          variant="dark"
+          target="_blank"
+          rel="noopener"
+          track="reviews_click"
+        >
+          See our Google reviews
+        </Button>
+      </div>
+    </div>
+  </section>
+</SiteLayout>
+
+<style>
+  .reviews {
+    columns: 1;
+    column-gap: 1rem;
+  }
+  @media (min-width: 768px) {
+    .reviews {
+      columns: 2;
+    }
+  }
+  @media (min-width: 1200px) {
+    .reviews {
+      columns: 3;
+    }
+  }
+  .review {
+    break-inside: avoid;
+    margin-bottom: 1rem;
+    padding: 1.75rem;
+    border-radius: var(--radius-xl);
+  }
+  .review :global(.review__mark) {
+    color: var(--brand-orange);
+    font-size: 1.5rem;
+  }
+  .review__quote {
+    margin-top: 0.75rem;
+    display: grid;
+    gap: 0.75rem;
+    font-family: var(--font-serif);
+    font-size: 1.1875rem;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .review__by {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+    font-weight: 500;
+    color: var(--ink);
+  }
+</style>

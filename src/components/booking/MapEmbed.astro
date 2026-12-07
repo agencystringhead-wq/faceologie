@@ -1,0 +1,113 @@
+---
+/**
+ * Click-to-load Google Map. Shows a still (local image) with a button; the iframe only loads
+ * when asked, so no Google requests happen on page load.
+ */
+import { Picture } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import site from '@/data/site.json';
+import { wpImageOrThrow } from '@/lib/images';
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+const embed =
+  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2236.2585510318486!2d-96.76085355930695!3d32.88224920500464!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x864e9f98348f7ecf%3A0x3d83ef14ce705cb2!2sFACEOLOGIE%20-%20Dallas%20Medical%20Spa%20%26%20Skin%20Spa!5e0!3m2!1sen!2sus!4v1654173168690!5m2!1sen!2sus';
+---
+
+<div class:list={['map-embed', className]} data-map-embed data-src={embed}>
+  <Picture
+    src={wpImageOrThrow('2022/05/Dallas-Cosmetic-Medical-Spa-Faceologie-Natural-Results.jpg')}
+    alt=""
+    widths={[480, 800, 1200]}
+    sizes="(min-width: 1024px) 40vw, 100vw"
+    formats={['avif', 'webp']}
+    loading="lazy"
+    class="map-embed__still"
+  />
+  <div class="map-embed__overlay">
+    <button type="button" class="glass glass--dark map-embed__btn rounded-full" data-map-load>
+      <Icon name="lucide:map" aria-hidden="true" />
+      Load map
+    </button>
+    <a
+      class="map-embed__dir"
+      href={site.google.directionsUrl}
+      target="_blank"
+      rel="noopener"
+      data-track="directions_click"
+    >
+      Get directions <span class="sr-only">(opens Google Maps)</span>
+    </a>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLElement>('[data-map-embed]').forEach((wrap) => {
+      wrap.querySelector('[data-map-load]')?.addEventListener(
+        'click',
+        () => {
+          const f = document.createElement('iframe');
+          f.src = wrap.dataset.src ?? '';
+          f.title = 'Map to Faceologie, 8220 Walnut Hill Lane, Suite 206, Dallas, TX';
+          f.loading = 'lazy';
+          f.referrerPolicy = 'no-referrer-when-downgrade';
+          f.allowFullscreen = true;
+          f.className = 'map-embed__frame';
+          wrap.replaceChildren(f);
+          f.focus();
+        },
+        { once: true },
+      );
+    });
+  });
+</script>
+
+<style>
+  .map-embed {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    aspect-ratio: 4 / 3;
+    background: var(--ink-soft);
+  }
+  .map-embed :global(.map-embed__still),
+  .map-embed :global(.map-embed__still img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1) brightness(0.6);
+  }
+  .map-embed__overlay {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0.75rem;
+  }
+  .map-embed__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0 1.375rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .map-embed__dir {
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    color: var(--white);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .map-embed :global(.map-embed__frame) {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+</style>

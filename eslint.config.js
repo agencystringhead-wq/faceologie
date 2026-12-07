@@ -3,7 +3,7 @@ import tseslint from 'typescript-eslint';
 import astro from 'eslint-plugin-astro';
 
 export default [
-  { ignores: ['dist/', '.astro/', '.scrape/', '.playwright-mcp/', 'node_modules/'] },
+  { ignores: ['dist/', '.astro/', '.scrape/', '.playwright-mcp/', 'node_modules/', 'docs/qa/', 'test-results/', '.wrangler/', 'dist-gtm/'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   ...astro.configs.recommended,

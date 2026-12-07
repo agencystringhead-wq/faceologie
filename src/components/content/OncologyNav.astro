@@ -1,0 +1,65 @@
+---
+/** Sub-navigation for the oncology family (hub + 5 pages). Horizontal scroll-snap on small screens. */
+import { oncologyPages } from '@/data/treatments';
+const path = Astro.url.pathname;
+---
+
+<nav aria-label="Oncology care" class="onc-nav container-x">
+  <ul class="onc-nav__list">
+    {oncologyPages.map((p) => (
+      <li>
+        <a href={p.href} aria-current={path === p.href ? 'page' : undefined} class="onc-nav__link">
+          {p.title}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  .onc-nav {
+    position: sticky;
+    top: 5.25rem;
+    z-index: 30;
+    margin-bottom: 1rem;
+  }
+  .onc-nav__list {
+    display: flex;
+    gap: 0.375rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    padding: 0.375rem;
+    border-radius: var(--radius-pill);
+    background: rgb(251 248 243 / 0.9);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--rule);
+    scrollbar-width: none;
+  }
+  .onc-nav__list::-webkit-scrollbar {
+    display: none;
+  }
+  .onc-nav__list li {
+    scroll-snap-align: start;
+    flex: none;
+  }
+  .onc-nav__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 1.125rem;
+    border-radius: var(--radius-pill);
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background var(--dur-fast);
+  }
+  .onc-nav__link:hover {
+    background: rgb(42 43 45 / 0.06);
+  }
+  .onc-nav__link[aria-current='page'] {
+    background: var(--ink);
+    color: var(--white);
+  }
+</style>

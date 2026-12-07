@@ -1,0 +1,23 @@
+---
+/** The five oncology sub-pages. Copy (and the wig tables, unchanged) from the live pages. */
+import LongformPage from '@/components/content/LongformPage.astro';
+import { oncologyPages } from '@/data/treatments';
+
+export function getStaticPaths() {
+  return oncologyPages.slice(1).map((p) => ({
+    params: { page: p.href.split('/')[2]! },
+    props: { title: p.title },
+  }));
+}
+const { page } = Astro.params;
+const { title } = Astro.props;
+---
+
+<LongformPage
+  id={`oncology/${page}`}
+  eyebrow="Oncology care"
+  crumbs={[{ label: 'Oncology', href: '/oncology/' }, { label: title }]}
+  soft
+  toc
+  oncologyNav
+/>
