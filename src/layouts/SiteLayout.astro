@@ -1,21 +1,21 @@
 ---
 /** Public page shell: header, main, shared booking block (#contact-us), footer, mobile Call/Book bar. */
-import BaseLayout from './BaseLayout.astro';
+import BaseLayout, { type SeoProps } from './BaseLayout.astro';
 import SiteHeader from '@/components/layout/SiteHeader.astro';
 import SiteFooter from '@/components/layout/SiteFooter.astro';
 import BookingSection from '@/components/booking/BookingSection.astro';
 import MobileActionBar from '@/components/ui/MobileActionBar.astro';
 
-interface Props {
+interface Props extends SeoProps {
   title: string;
   description: string;
   noindex?: boolean;
   booking?: boolean;
 }
-const { title, description, noindex = false, booking = true } = Astro.props;
+const { title, description, noindex = false, booking = true, ...seo } = Astro.props;
 ---
 
-<BaseLayout title={title} description={description} noindex={noindex}>
+<BaseLayout title={title} description={description} noindex={noindex} {...seo}>
   <slot name="head" slot="head" />
   <SiteHeader />
   <main id="main" tabindex="-1">

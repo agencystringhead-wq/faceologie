@@ -17,6 +17,8 @@ export const palette = {
   body: '#5E5E5E',
   'body-original': '#707070',
   'on-dark-muted': '#C9C4BC',
+  'oncology-accent': '#8A5A14',
+  'oncology-link': '#8A4A0F',
   'glass-dark-muted': '#DDD8D1',
   'glass-light-muted': '#444444',
   white: '#FFFFFF',
@@ -83,6 +85,9 @@ const pairs = [
   ['white', 'ink-soft', 'Text on dark glass panels', 'body', true],
   ['on-dark-muted', 'ink-soft', 'Muted text on dark glass panels', 'body', true],
   ['brand-gold', 'ink', 'Gold accents and stars on dark', 'large', true],
+  ['oncology-accent', 'cream', 'Oncology pages: eyebrows on cream', 'body', true],
+  ['oncology-accent', 'sand', 'Oncology pages: eyebrows on sand', 'body', true],
+  ['oncology-link', 'cream', 'Oncology pages: links on cream', 'body', true],
   ['white', 'glass-dark-over-white', 'Dark glass text, worst case (78% ink over pure white)', 'body', true],
   ['glass-dark-muted', 'glass-dark-over-white', 'Dark glass muted text, worst case', 'body', true],
   [

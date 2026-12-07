@@ -300,6 +300,42 @@
     "pass": true
   },
   {
+    "fg": "oncology-accent",
+    "bg": "cream",
+    "fgHex": "#8A5A14",
+    "bgHex": "#FBF8F3",
+    "use": "Oncology pages: eyebrows on cream",
+    "size": "body",
+    "required": true,
+    "ratio": 5.58,
+    "needed": 4.5,
+    "pass": true
+  },
+  {
+    "fg": "oncology-accent",
+    "bg": "sand",
+    "fgHex": "#8A5A14",
+    "bgHex": "#F1E9DE",
+    "use": "Oncology pages: eyebrows on sand",
+    "size": "body",
+    "required": true,
+    "ratio": 4.91,
+    "needed": 4.5,
+    "pass": true
+  },
+  {
+    "fg": "oncology-link",
+    "bg": "cream",
+    "fgHex": "#8A4A0F",
+    "bgHex": "#FBF8F3",
+    "use": "Oncology pages: links on cream",
+    "size": "body",
+    "required": true,
+    "ratio": 6.46,
+    "needed": 4.5,
+    "pass": true
+  },
+  {
     "fg": "white",
     "bg": "glass-dark-over-white",
     "fgHex": "#FFFFFF",

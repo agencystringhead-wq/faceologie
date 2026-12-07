@@ -30,6 +30,9 @@ Rows marked *reference* are not used for that purpose; they show why a token was
 | `white` #FFFFFF | `ink-soft` #3A3B3E | Text on dark glass panels | 11.20:1 | 4.5:1 | Pass |
 | `on-dark-muted` #C9C4BC | `ink-soft` #3A3B3E | Muted text on dark glass panels | 6.46:1 | 4.5:1 | Pass |
 | `brand-gold` #E0A21D | `ink` #2A2B2D | Gold accents and stars on dark | 6.31:1 | 3:1 | Pass |
+| `oncology-accent` #8A5A14 | `cream` #FBF8F3 | Oncology pages: eyebrows on cream | 5.58:1 | 4.5:1 | Pass |
+| `oncology-accent` #8A5A14 | `sand` #F1E9DE | Oncology pages: eyebrows on sand | 4.91:1 | 4.5:1 | Pass |
+| `oncology-link` #8A4A0F | `cream` #FBF8F3 | Oncology pages: links on cream | 6.46:1 | 4.5:1 | Pass |
 | `white` #FFFFFF | `glass-dark-over-white` #595A5B | Dark glass text, worst case (78% ink over pure white) | 6.91:1 | 4.5:1 | Pass |
 | `glass-dark-muted` #DDD8D1 | `glass-dark-over-white` #595A5B | Dark glass muted text, worst case | 4.88:1 | 4.5:1 | Pass |
 | `brand-gold` #E0A21D | `glass-dark-over-white` #595A5B | Gold on dark glass, worst case (so glass accents use white instead) *(reference)* | 3.08:1 | 4.5:1 | Fail (not used) |

@@ -1,0 +1,85 @@
+---
+/** Sticky "On this page" list built from the body's H2s. Highlights the section in view (tiny script). */
+import type { Heading } from '@/lib/prose';
+interface Props {
+  items: Heading[];
+}
+const { items } = Astro.props;
+---
+
+<nav aria-label="On this page" class="toc" data-toc>
+  <p class="toc__title">On this page</p>
+  <ol>
+    {items.map((h) => (
+      <li>
+        <a href={`#${h.slug}`}>{h.text}</a>
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const toc = document.querySelector<HTMLElement>('[data-toc]');
+    if (!toc) return;
+    const links = new Map([...toc.querySelectorAll<HTMLAnchorElement>('a')].map((a) => [a.hash.slice(1), a]));
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          links.forEach((a) => a.removeAttribute('aria-current'));
+          links.get(e.target.id)?.setAttribute('aria-current', 'true');
+        }
+      },
+      { rootMargin: '-20% 0px -70% 0px' },
+    );
+    links.forEach((_, id) => {
+      const h = document.getElementById(id);
+      if (h) io.observe(h);
+    });
+  });
+</script>
+
+<style>
+  .toc {
+    padding: 1.25rem;
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--rule);
+    background: var(--white);
+  }
+  @media (min-width: 1100px) {
+    .toc {
+      position: sticky;
+      top: 10rem;
+      max-height: calc(100vh - 12rem);
+      overflow-y: auto;
+    }
+  }
+  .toc__title {
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+  }
+  .toc ol {
+    margin-top: 0.75rem;
+    display: grid;
+    gap: 0.125rem;
+  }
+  .toc a {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    border-left: 2px solid var(--rule);
+    color: var(--text-muted);
+    line-height: 1.4;
+    text-decoration: none;
+  }
+  .toc a:hover {
+    color: var(--ink);
+  }
+  .toc a[aria-current] {
+    border-left-color: var(--brand-orange);
+    color: var(--ink);
+    font-weight: 500;
+  }
+</style>

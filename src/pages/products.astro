@@ -1,0 +1,105 @@
+---
+/** /products/ : medical-grade skin care brands, live copy, as an editorial card grid. */
+import { Picture } from 'astro:assets';
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import PageHero from '@/components/content/PageHero.astro';
+import Prose from '@/components/content/Prose.astro';
+import { loadPage } from '@/lib/pages';
+import { toBlocks } from '@/lib/prose';
+import { wpImage } from '@/lib/images';
+import { ALT } from '@/data/alt-text';
+
+const { data, body } = await loadPage('products');
+const lines = body.split('\n');
+const products: { name: string; image?: string; md: string[] }[] = [];
+const intro: string[] = [];
+let lastImg: string | undefined;
+for (const l of lines) {
+  const img = l.trim().match(/^!\[[^\]]*\]\(\/wp-content\/uploads\/([^)]+)\)$/);
+  const h = l.match(/^#{1,6}\s+(.+)$/);
+  if (img) {
+    lastImg = img[1];
+    continue;
+  }
+  if (h) {
+    products.push({ name: h[1]!.trim(), ...(lastImg ? { image: lastImg } : {}), md: [] });
+    lastImg = undefined;
+    continue;
+  }
+  (products.at(-1)?.md ?? intro).push(l.replace(/^∙\s*/, '- '));
+}
+const items = products.map((p) => ({ ...p, blocks: toBlocks(p.md.join('\n'), { topLevel: 4 }).blocks }));
+---
+
+<SiteLayout title={data.metaTitle} description={data.metaDescription} crumbs={[{ label: 'Products' }]}>
+  <PageHero title={data.h1} eyebrow="Medical-grade skin care" crumbs={[{ label: 'Products' }]}>
+    <p>{intro.join(' ').trim()}</p>
+  </PageHero>
+
+  <section class="section-y !pt-0" aria-label="Brands we carry">
+    <ul class="container-x products" data-reveal-group>
+      {items.map((p) => {
+        const img = p.image ? wpImage(p.image) : undefined;
+        return (
+          <li class="product" data-reveal="stagger">
+            {img && (
+              <Picture
+                src={img}
+                alt={(p.image && ALT[p.image]) ?? ''}
+                widths={[360, 585]}
+                sizes="(min-width: 1024px) 28vw, (min-width: 640px) 45vw, 90vw"
+                formats={['avif', 'webp']}
+                loading="lazy"
+              />
+            )}
+            <div class="product__body">
+              <h2 class="product__name">{p.name}</h2>
+              <Prose blocks={p.blocks} class="product__copy" />
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+</SiteLayout>
+
+<style>
+  .products {
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .products {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1100px) {
+    .products {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .product {
+    overflow: hidden;
+    border-radius: var(--radius-2xl);
+    background: var(--white);
+    border: 1px solid var(--rule);
+  }
+  .product :global(img) {
+    width: 100%;
+    aspect-ratio: 585 / 600;
+    object-fit: cover;
+    background: var(--sand);
+  }
+  .product__body {
+    padding: 1.5rem 1.5rem 1.75rem;
+  }
+  .product__name {
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
+    font-weight: 400;
+  }
+  .product :global(.product__copy) {
+    margin-top: 0.75rem;
+    font-size: 1rem;
+  }
+</style>

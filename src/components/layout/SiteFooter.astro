@@ -2,6 +2,7 @@
 /** Dark ink footer. NAP matches src/data/site.json everywhere. Credit + disclaimer kept verbatim from the live site. */
 import { Icon } from 'astro-icon/components';
 import Logo from '../ui/Logo.astro';
+import ServiceArea from '../booking/ServiceArea.astro';
 import site from '@/data/site.json';
 import { treatments, oncologyPages, practiceLinks } from '@/data/treatments';
 
@@ -109,6 +110,7 @@ const social = [
         </li>
       </ul>
     </div>
+    <ServiceArea variant="footer" />
     <p class="site-footer__disclaimer">{site.disclaimer}</p>
   </div>
 </footer>

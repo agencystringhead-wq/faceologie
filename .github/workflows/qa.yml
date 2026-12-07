@@ -1,0 +1,32 @@
+# Build + full QA on every pull request into main: lint, types, contrast, build checks, schema diff,
+# Playwright on Chrome, Edge, Firefox, Safari, iOS Safari and Android Chrome (Firefox can't run on the
+# local Windows dev machine, so CI is where it runs).
+name: QA
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run check
+      - run: npm run contrast
+      - run: npm run build
+      - run: npm run check:dist
+      - run: npm run schema:diff
+      - run: npx playwright install --with-deps chromium firefox webkit msedge
+      - run: npx playwright test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report
+          path: docs/qa/playwright-report
