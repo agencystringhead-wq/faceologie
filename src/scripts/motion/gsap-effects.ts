@@ -58,7 +58,8 @@ export async function initGsapEffects(root: ParentNode = document): Promise<Clea
         },
       );
     }
-    for (const wrap of pins) {
+    const pinOk = window.matchMedia('(min-width: 1024px) and (min-height: 640px)').matches;
+    for (const wrap of pinOk ? pins : []) {
       const steps = [...wrap.querySelectorAll<HTMLElement>('[data-step]')];
       if (steps.length < 2) continue;
       const tl = gsap.timeline({
@@ -74,7 +75,7 @@ export async function initGsapEffects(root: ParentNode = document): Promise<Clea
         if (i === 0) return;
         tl.fromTo(s, { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 1 }, i);
         const prev = steps[i - 1];
-        if (prev) tl.to(prev, { autoAlpha: 0.25, scale: 0.96, duration: 1 }, i);
+        if (prev) tl.to(prev, { autoAlpha: 0, y: -40, duration: 1 }, i);
       });
     }
   }, root as Element);

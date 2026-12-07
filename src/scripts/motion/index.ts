@@ -24,12 +24,21 @@ export async function initMotion(): Promise<void> {
     return;
   }
   html.classList.add('motion-ok');
+  const desktop = finePointer();
+  if (!desktop) {
+    // Touch devices: no GSAP at all (keeps the main thread free for scrolling and INP).
+    // SplitText headings fall back to the CSS fade-and-rise reveal.
+    document.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => {
+      el.setAttribute('data-split-ready', '');
+      el.setAttribute('data-reveal', '');
+    });
+  }
   cleanups.push(initReveal(), initCounters());
-  if (finePointer()) {
+  if (desktop) {
     cleanups.push(initMagnetic(), initTilt(), initCursorLight());
     if (!lenisCleanup && !document.querySelector('[data-no-lenis]')) lenisCleanup = await initLenis();
+    cleanups.push(await initGsapEffects());
   }
-  cleanups.push(await initGsapEffects());
 }
 
 export function destroyMotion(): void {

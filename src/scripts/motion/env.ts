@@ -17,7 +17,12 @@ export const lowEnd = (): boolean => {
 export const supportsRefraction = (): boolean => {
   const brands = (navigator as Navigator & { userAgentData?: { brands: { brand: string }[] } }).userAgentData
     ?.brands;
-  return !!brands?.some((b) => b.brand === 'Chromium') && CSS.supports('backdrop-filter', 'blur(1px)');
+  // Desktop only: the displacement filter is a costly paint on phones.
+  return (
+    !!brands?.some((b) => b.brand === 'Chromium') &&
+    CSS.supports('backdrop-filter', 'blur(1px)') &&
+    finePointer()
+  );
 };
 
 export type Cleanup = () => void;

@@ -1,0 +1,104 @@
+---
+/**
+ * 3D glass orb behind the hero headline.
+ * Ships a static AVIF poster first. The WebGL island (src/scripts/orb.ts, OGL) is fetched only when the hero
+ * is visible, on a fine-pointer (desktop) device that isn't low-end, with Save-Data off and motion allowed;
+ * then it cross-fades in. Phones and tablets keep the poster.
+ * This is a vanilla-JS island (same behaviour as client:visible, no framework runtime).
+ */
+import { Image } from 'astro:assets';
+import poster from '@/assets/hero/orb-poster.png';
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<div class:list={['hero-orb', className]} data-hero-orb aria-hidden="true">
+  <div class="hero-orb__glow"></div>
+  <Image
+    src={poster}
+    alt=""
+    width={640}
+    format="avif"
+    quality={62}
+    class="hero-orb__poster"
+    loading="eager"
+  />
+  <canvas class="hero-orb__canvas"></canvas>
+</div>
+
+<script>
+  import { lowEnd, reducedMotion, finePointer } from '@/scripts/motion/env';
+  import type { OrbHandle } from '@/scripts/orb';
+
+  let handle: OrbHandle | null = null;
+
+  function init() {
+    const wrap = document.querySelector<HTMLElement>('[data-hero-orb]');
+    // Touch devices keep the AVIF poster (identical look); WebGL setup would block the main thread on phones.
+    if (!wrap || reducedMotion() || lowEnd() || !finePointer()) return;
+    const canvas = wrap.querySelector('canvas')!;
+    const io = new IntersectionObserver(
+      async ([e]) => {
+        if (!e?.isIntersecting) return;
+        io.disconnect();
+        // Let the page settle first so the island never competes with LCP.
+        await new Promise((r) =>
+          'requestIdleCallback' in window ? requestIdleCallback(r, { timeout: 1500 }) : setTimeout(r, 600),
+        );
+        const { mountOrb } = await import('@/scripts/orb');
+        handle = mountOrb(canvas, { onFirstFrame: () => wrap.classList.add('is-live') });
+      },
+      { rootMargin: '100px' },
+    );
+    io.observe(wrap);
+  }
+  document.addEventListener('astro:page-load', init);
+  document.addEventListener('astro:before-swap', () => {
+    handle?.destroy();
+    handle = null;
+  });
+</script>
+
+<style>
+  .hero-orb {
+    position: absolute;
+    aspect-ratio: 1;
+    pointer-events: none;
+  }
+  .hero-orb__glow {
+    position: absolute;
+    inset: -30%;
+    background: var(--gradient-glow);
+    opacity: 0.55;
+    filter: blur(10px);
+  }
+  .hero-orb__poster,
+  .hero-orb__canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transition: opacity 1.2s var(--ease-out);
+  }
+  .hero-orb__poster {
+    object-fit: contain;
+    animation: orb-float 9s var(--ease-in-out) infinite alternate;
+  }
+  .hero-orb__canvas {
+    opacity: 0;
+  }
+  .hero-orb.is-live .hero-orb__canvas {
+    opacity: 1;
+  }
+  .hero-orb.is-live .hero-orb__poster {
+    opacity: 0;
+  }
+  @keyframes orb-float {
+    to {
+      transform: translate3d(0, -3%, 0) scale(1.02);
+    }
+  }
+</style>
