@@ -151,7 +151,11 @@
   "announcement": "NEW SERVICE: We are now performing facial lymphatic drainage massage – this is an excellent post facelift treatment",
   "email": "info@faceologie.com",
   "serviceArea": {
-    "_note": "TODO(client): confirm the Dallas neighborhoods Faceologie actually serves. The section stays hidden while this list is empty. No doorway pages: neighborhoods are listed on /contact-us/ and in the footer only.",
-    "neighborhoods": []
+    "_note": "Confirmed by the client 2026-12-07. Shown on /contact-us/ and in the footer only (no doorway pages).",
+    "neighborhoods": [
+      "Lake Highlands",
+      "Preston Hollow",
+      "Lakewood"
+    ]
   }
 }

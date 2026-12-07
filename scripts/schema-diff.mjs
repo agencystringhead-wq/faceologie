@@ -59,6 +59,7 @@ const md = [
   '## Expected, intentional changes',
   '',
   '- **MedicalBusiness**: `@type` now `["MedicalBusiness","LocalBusiness"]`; `address.streetAddress` is "8220 Walnut Hill Lane, Suite 206" (live: "8220 Walnut Hill Ln #206"); **added** `geo` (map embed coordinates, TODO(client) confirm against GBP) and `email`.',
+  '- **MedicalBusiness `areaServed`**: the live Dallas `City` plus the three neighborhoods the client confirmed (Lake Highlands, Preston Hollow, Lakewood) as `Place` nodes.',
   '- **BreadcrumbList**: rebuilt from the visible breadcrumbs (plain `item` URLs; AIOSEO used nested `nextItem`/`previousItem` objects). Doctor and oncology sub-pages now show their parent level.',
   '- **FAQPage**: rebuilt from the Q&As visible on the new page. Same questions as live; answers are the cleaned text (e.g. "Botox®®" typo fixed, before/after image references removed).',
   '- HTML entities AIOSEO left in names ("Botox &#038; Dysport") are decoded.',

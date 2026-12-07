@@ -56,6 +56,16 @@ export interface SchemaInput {
   faqs?: { q: string; a: string }[];
 }
 
+/** Live areaServed (Dallas) plus the neighborhoods the client confirmed. */
+const areaServed = (live: unknown): unknown[] => [
+  ...(live ? [live] : []),
+  ...(site.serviceArea.neighborhoods as string[]).map((name) => ({
+    '@type': 'Place',
+    name: `${name}, Dallas`,
+    containedInPlace: { '@type': 'City', name: 'Dallas' },
+  })),
+];
+
 const businessNode = (): Node => ({
   '@type': ['MedicalBusiness', 'LocalBusiness'],
   '@id': `${SITE}/#localbusiness`,
@@ -83,6 +93,7 @@ export function buildGraph(input: SchemaInput): Node[] {
         ...n,
         ...businessNode(),
         address: { ...addr, streetAddress: site.address.street },
+        areaServed: areaServed(n.areaServed),
       });
       continue;
     }
@@ -102,6 +113,7 @@ export function buildGraph(input: SchemaInput): Node[] {
           ...n,
           ...businessNode(),
           address: { ...(n.address as Node), streetAddress: site.address.street },
+          areaServed: areaServed(n.areaServed),
         });
     }
     graph.push({
