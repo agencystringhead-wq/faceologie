@@ -1,7 +1,7 @@
 ---
 /**
  * "Med spa near me" local section: the Dallas neighborhoods Faceologie serves, with the address and directions.
- * Renders nothing until site.json serviceArea.neighborhoods is filled in (client to confirm the list).
+ * Neighborhoods come from site.json serviceArea.neighborhoods (confirmed by the client); renders nothing if empty.
  * Deliberately one section, not one page per neighborhood (no thin doorway pages).
  */
 import site from '@/data/site.json';
@@ -40,7 +40,7 @@ const list = site.serviceArea.neighborhoods as string[];
           rel="noopener"
           data-track="directions_click"
         >
-          Get directions to Faceologie
+          Get directions to Faceologie <span class="sr-only">(opens Google Maps)</span>
         </a>
       </div>
     </section>

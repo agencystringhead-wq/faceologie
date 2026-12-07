@@ -39,7 +39,7 @@ Every live page and post keeps its exact URL, so redirects only cover non-conten
 
 ## Local search
 
-`src/components/booking/ServiceArea.astro` (on `/contact-us/` and in the footer) stays hidden until `site.json → serviceArea.neighborhoods` is filled in with the neighborhoods the client confirms. No neighborhood doorway pages.
+`src/components/booking/ServiceArea.astro` lists the neighborhoods the client confirmed (Lake Highlands, Preston Hollow, Lakewood) on `/contact-us/` and in the footer, and they're added to the business schema's `areaServed` next to Dallas. No neighborhood doorway pages.
 
 ## Open items
 

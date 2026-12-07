@@ -8,7 +8,7 @@ Cut over on a Tuesday or Wednesday morning, when the team is in the office to an
 | # | Item | Where it goes |
 |---|---|---|
 | 1 | GTM container ID (GA4 configured inside GTM) | Cloudflare Pages env var `PUBLIC_GTM_ID` (Production) |
-| 2 | Neighborhoods served (local section) | `src/data/site.json → serviceArea.neighborhoods` |
+| 2 | ~~Neighborhoods served~~ Done 2026-12-07: Lake Highlands, Preston Hollow, Lakewood | `src/data/site.json → serviceArea.neighborhoods` |
 | 3 | `/category/blogs/`: keep or redirect (currently 301 → `/blog/`) | `public/_redirects` |
 | 4 | Google Business Profile: exact address format and pin | `src/data/site.json` (address, `mapEmbedCenter` → schema `geo`) |
 | 5 | Live Google rating (optional) | `src/config/features.ts → googleRating` + hero chip |
