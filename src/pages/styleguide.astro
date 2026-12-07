@@ -244,7 +244,12 @@ const toc = [
             threshold. Reference rows explain why a token was adjusted.
           </Fragment>
         </SectionHeading>
-        <div class="overflow-x-auto rounded-xl border border-rule bg-white">
+        <div
+          class="overflow-x-auto rounded-xl border border-rule bg-white"
+          tabindex="0"
+          role="region"
+          aria-label="Contrast results table"
+        >
           <table class="w-full min-w-[46rem] border-collapse text-left">
             <caption class="sr-only">Contrast ratios for every text and background pair</caption>
             <thead class="bg-sand text-ink">
@@ -271,6 +276,7 @@ const toc = [
                 <tr class="border-t border-rule align-top">
                   <td class="p-4">
                     <span
+                      data-contrast-sample
                       class="inline-flex min-h-11 items-center rounded-md px-3 font-medium"
                       style={`color:${r.fgHex};background:${r.bgHex};box-shadow:inset 0 0 0 1px rgb(0 0 0 / .08)`}
                     >

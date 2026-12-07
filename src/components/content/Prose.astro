@@ -33,6 +33,12 @@ const { blocks, large = false, class: className } = Astro.props;
 <style>
   .prose-body {
     color: var(--text-muted);
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+  /* Long bare URLs in resource lists must wrap on phones */
+  .prose-body :global(a) {
+    overflow-wrap: anywhere;
   }
   .prose-body :global(h2) {
     font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem);

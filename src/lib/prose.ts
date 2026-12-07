@@ -40,8 +40,12 @@ export function toBlocks(md: string, opts: { topLevel?: number; idPrefix?: strin
   const topLevel = opts.topLevel ?? 2;
   // Divi pages use H4 for most sections and H2/H3 only occasionally. Normalise to a sane outline:
   // H1/H2/H4 -> section level, H3/H5 -> subsection, H6 -> sub-subsection, then shift to topLevel.
+  // Relative: the shallowest rank actually used becomes topLevel, so a body whose only heading is an H3
+  // still starts at H2 (no skipped levels under the page H1).
   const rank: Record<number, number> = { 1: 0, 2: 0, 3: 1, 4: 0, 5: 1, 6: 2 };
-  const map = new Map([1, 2, 3, 4, 5, 6].map((l) => [l, Math.min(6, topLevel + (rank[l] ?? 0))]));
+  const used = [...md.matchAll(/^(#{1,6})\s/gm)].map((m) => rank[m[1]!.length] ?? 0);
+  const minRank = used.length ? Math.min(...used) : 0;
+  const map = new Map([1, 2, 3, 4, 5, 6].map((l) => [l, Math.min(6, topLevel + (rank[l] ?? 0) - minRank)]));
 
   const headings: Heading[] = [];
   const seen = new Map<string, number>();
