@@ -1,0 +1,225 @@
+---
+/**
+ * Blog posts at their live root URLs (/<slug>/). Copy from the live post (cleaned of WordPress widgets).
+ * Reading time, table of contents (3+ sections), author = the Organization (matches the live setup),
+ * related posts by topic. data-pagefind-* attributes feed the blog search.
+ */
+import { Picture } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import Breadcrumbs from '@/components/content/Breadcrumbs.astro';
+import Prose from '@/components/content/Prose.astro';
+import Toc from '@/components/content/Toc.astro';
+import FaqSection from '@/components/content/FaqSection.astro';
+import { allPosts, cleanPost, removeQuestions } from '@/lib/pages';
+import { cleanAnswer } from '@/lib/clean-content.mjs';
+import { toBlocks, readingTime } from '@/lib/prose';
+import { wpImage } from '@/lib/images';
+import { formatDate, cardTitle, postCover } from '@/lib/blog';
+import { postTopic } from '@/data/blog-topics';
+import { ALT } from '@/data/alt-text';
+
+export async function getStaticPaths() {
+  const posts = await allPosts();
+  return posts.map((post) => ({ params: { post: post.id }, props: { post, posts } }));
+}
+const { post, posts } = Astro.props;
+const d = post.data;
+const topic = postTopic[post.id] ?? 'About Faceologie';
+
+let md = cleanPost(post.body ?? '');
+const faqs = d.faqs.map((f) => ({ q: f.q, a: cleanAnswer(f.a) }));
+// Keep long-form posts readable: their Q&As stay in place (they're part of the article) unless the post is FAQ-led.
+const faqLed = /faq/i.test(post.id);
+if (faqLed)
+  md = removeQuestions(
+    md,
+    faqs.map((f) => f.q),
+  );
+
+// Cover: first standalone image (removed from the body).
+let coverKey: string | undefined;
+const m = md.match(/^\[?!\[[^\]]*\]\(\/wp-content\/uploads\/([^)]+)\)(?:\]\([^)]*\))?\s*$/m);
+if (m?.[1] && wpImage(m[1])) {
+  coverKey = m[1];
+  md = md.replace(m[0], '').trim();
+}
+const cover = coverKey ? wpImage(coverKey) : postCover(post);
+const { blocks, headings } = toBlocks(md, { topLevel: 2 });
+const toc = headings.filter((h) => h.depth === 2);
+const minutes = readingTime(md);
+const related = posts
+  .filter((p) => p.id !== post.id)
+  .sort((a, b) => Number(postTopic[b.id] === topic) - Number(postTopic[a.id] === topic))
+  .slice(0, 3);
+---
+
+<SiteLayout
+  title={d.metaTitle}
+  description={d.metaDescription}
+  crumbs={[{ label: 'Blog', href: '/blog/' }, { label: cardTitle(d.h1) }]}
+  faqs={faqs}
+  ogType="article"
+  published={d.published}
+  modified={d.modified}
+>
+  <article data-pagefind-body data-pagefind-filter={`topic:${topic}`}>
+    <header class="container-x post-head">
+      <Breadcrumbs items={[{ label: 'Blog', href: '/blog/' }, { label: cardTitle(d.h1) }]} />
+      <p class="eyebrow-text mt-6" data-pagefind-ignore>
+        {topic}
+      </p>
+      <h1 class="h1 post-head__title" data-pagefind-meta="title">
+        {d.h1}
+      </h1>
+      <p class="post-head__meta" data-pagefind-ignore>
+        <span>By Faceologie</span>
+        {d.published && <time datetime={d.published}>{formatDate(d.published)}</time>}
+        <span>{minutes} min read</span>
+      </p>
+    </header>
+
+    {cover && (
+      <figure class="container-x post-cover">
+        <Picture
+          src={cover}
+          alt={(coverKey && ALT[coverKey]) ?? ''}
+          widths={[640, 960, 1280, 1600]}
+          sizes="(min-width: 1360px) 1320px, 92vw"
+          formats={['avif', 'webp']}
+          loading="eager"
+          fetchpriority="high"
+        />
+      </figure>
+    )}
+
+    <div class:list={['container-x section-y !pt-12', toc.length >= 3 ? 'post-grid' : 'post-single']}>
+      {toc.length >= 3 && <Toc items={toc} />}
+      <Prose blocks={blocks} />
+    </div>
+  </article>
+
+  {faqLed && <FaqSection items={faqs} />}
+
+  <section
+    class="section-y surface-sand rounded-[var(--radius-2xl)]"
+    aria-labelledby="related-title"
+    data-pagefind-ignore
+  >
+    <div class="container-x">
+      <h2 id="related-title" class="h2">
+        Keep reading
+      </h2>
+      <ul class="post-related mt-8">
+        {related.map((p) => {
+          const c = postCover(p);
+          return (
+            <li class="post-related__card">
+              {c && (
+                <Picture
+                  src={c}
+                  alt=""
+                  widths={[400, 640]}
+                  sizes="(min-width: 900px) 30vw, 90vw"
+                  formats={['avif', 'webp']}
+                  loading="lazy"
+                />
+              )}
+              <div class="p-6">
+                <p class="eyebrow-text">{postTopic[p.id]}</p>
+                <h3 class="post-related__title">
+                  <a href={p.data.path}>{cardTitle(p.data.h1)}</a>
+                </h3>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+      <a href="/blog/" class="text-link mt-8 inline-flex items-center gap-2">
+        All posts <Icon name="lucide:arrow-right" aria-hidden="true" />
+      </a>
+    </div>
+  </section>
+</SiteLayout>
+
+<style>
+  .post-head {
+    padding-top: 1.5rem;
+  }
+  .post-head__title {
+    margin-top: 1rem;
+    max-width: 24ch;
+    font-size: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+  }
+  .post-head__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin-top: 1.25rem;
+    color: var(--text-muted);
+  }
+  .post-cover {
+    margin-top: 2.5rem;
+  }
+  .post-cover :global(img) {
+    width: 100%;
+    max-height: 36rem;
+    aspect-ratio: 16 / 8;
+    object-fit: cover;
+    border-radius: var(--radius-2xl);
+  }
+  .post-grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+  @media (min-width: 1100px) {
+    .post-grid {
+      grid-template-columns: 16rem minmax(0, 1fr);
+      gap: 5rem;
+      align-items: start;
+    }
+  }
+  .post-single {
+    max-width: calc(48rem + var(--gutter) * 2);
+  }
+  .post-related {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 900px) {
+    .post-related {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .post-related__card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    background: var(--white);
+    border: 1px solid var(--rule);
+  }
+  .post-related__card :global(img) {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+  .post-related__title {
+    margin-top: 0.5rem;
+    font-family: var(--font-serif);
+    font-size: 1.375rem;
+    font-weight: 400;
+    line-height: 1.25;
+  }
+  .post-related__title a {
+    text-decoration: none;
+  }
+  .post-related__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .post-related__card:has(a:focus-visible) {
+    outline: 3px solid var(--brand-orange);
+    outline-offset: 3px;
+  }
+</style>

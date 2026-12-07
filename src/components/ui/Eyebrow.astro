@@ -1,0 +1,42 @@
+---
+/** Section eyebrow: small caps label with the thin orange-to-gold rule (or a pill variant). */
+interface Props {
+  pill?: boolean;
+  as?: 'p' | 'span' | 'div';
+  class?: string;
+}
+const { pill = false, as: Tag = 'p', class: className } = Astro.props;
+---
+
+<Tag class:list={['eyebrow', pill && 'eyebrow--pill', className]}>
+  <span class="eyebrow__mark" aria-hidden="true"></span>
+  <span class="eyebrow-text">
+    <slot />
+  </span>
+</Tag>
+
+<style>
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.875rem;
+  }
+  .eyebrow__mark {
+    width: 2.25rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--gradient-brand);
+  }
+  .eyebrow--pill {
+    gap: 0.625rem;
+    padding: 0.5rem 1.125rem 0.5rem 0.875rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-pill);
+    background: color-mix(in oklab, var(--surface-raised) 70%, transparent);
+  }
+  .eyebrow--pill .eyebrow__mark {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+  }
+</style>

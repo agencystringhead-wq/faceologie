@@ -1,0 +1,157 @@
+{
+  "_source": "Scraped from https://faceologie.com/ on 2026-12-07 (header, footer, home 'Visit Faceologie' block, live JSON-LD). Do not edit values without checking the Google Business Profile.",
+  "name": "Faceologie",
+  "tagline": "Dallas Medical Spa & Skin Spa",
+  "url": "https://faceologie.com",
+  "phone": {
+    "display": "(469) 949-4293",
+    "tel": "+14699494293"
+  },
+  "address": {
+    "street": "8220 Walnut Hill Lane, Suite 206",
+    "schemaStreet": "8220 Walnut Hill Ln #206",
+    "city": "Dallas",
+    "region": "TX",
+    "postalCode": "75231",
+    "country": "US"
+  },
+  "hours": {
+    "display": "Monday to Friday, 8 am to 4 pm",
+    "days": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+    ],
+    "opens": "08:00",
+    "closes": "16:00",
+    "closedDisplay": "Saturday and Sunday: Closed"
+  },
+  "google": {
+    "cid": "4432649330904554674",
+    "placeHex": "0x864e9f98348f7ecf:0x3d83ef14ce705cb2",
+    "mapsUrl": "https://www.google.com/maps?cid=4432649330904554674",
+    "directionsUrl": "https://www.google.com/maps/dir//FACEOLOGIE+-+Dallas+Medical+Spa+%26+Skin+Spa/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x864e9f98348f7ecf:0x3d83ef14ce705cb2",
+    "mapEmbedCenter": {
+      "lat": 32.88224920500464,
+      "lng": -96.76085355930695,
+      "_note": "Map embed viewport centre, not a verified pin. TODO(client): confirm geo from GBP."
+    },
+    "rating": "TODO(client): read live from Google Business Profile on build day. Current footer hardcodes '5.0 stars 10 reviews'."
+  },
+  "booking": {
+    "_note": "Every live 'Book Now' points to #contact-us, the on-page JotForm block (form 221523844965058). Some buttons are broken (href='#'). /contact-us/ uses a different form.",
+    "onPageFormId": "221523844965058",
+    "contactPageFormId": "221523334950046",
+    "newPatientFormId": "220771622481049"
+  },
+  "nav": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Team",
+      "href": "/team/"
+    },
+    {
+      "label": "Blog",
+      "href": "/blog/"
+    },
+    {
+      "label": "Botox & Dysport",
+      "href": "/botox-dysport/"
+    },
+    {
+      "label": "Juvederm",
+      "href": "/juvederm/"
+    },
+    {
+      "label": "Oncology",
+      "href": "/oncology/",
+      "children": [
+        {
+          "label": "Makeup And Skincare Post Chemotherapy",
+          "href": "/oncology/makeup-and-skincare-post-chemotherapy/"
+        },
+        {
+          "label": "Redness, Rashes and Breakouts",
+          "href": "/oncology/redness-rashes-and-breakouts/"
+        },
+        {
+          "label": "Wigs After Chemotherapy",
+          "href": "/oncology/wigs-after-chemotherapy/"
+        },
+        {
+          "label": "1 on 1 Makeup Consultations",
+          "href": "/oncology/1-on-1-makeup-consultations/"
+        },
+        {
+          "label": "Life Coaching and Resources",
+          "href": "/oncology/life-coaching-and-resources/"
+        }
+      ]
+    },
+    {
+      "label": "Prp Microneedling",
+      "href": "/prp-microneedling/"
+    },
+    {
+      "label": "Products",
+      "href": "/products/"
+    },
+    {
+      "label": "New Patient",
+      "href": "/new-patient/"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact-us/"
+    }
+  ],
+  "footerNav": [
+    "Home",
+    "Team",
+    "Blog",
+    "Botox & Dysport",
+    "Juvederm",
+    "Oncology",
+    "Prp Microneedling",
+    "New Patient",
+    "Contact"
+  ],
+  "social": [
+    {
+      "name": "Facebook",
+      "href": "https://www.facebook.com/Constantine-Plastic-Surgery-1518352831738380/",
+      "_note": "Points to the sister practice page; returns 400 to automated checks."
+    },
+    {
+      "name": "LinkedIn",
+      "href": "https://www.linkedin.com/profile/view?id=270440618",
+      "_note": "Legacy profile URL, redirects to LinkedIn login."
+    },
+    {
+      "name": "X (Twitter)",
+      "href": "https://twitter.com/FCPlasticSurg"
+    }
+  ],
+  "sisterPractice": {
+    "name": "Constantine Plastic Surgery",
+    "url": "https://constantineplasticsurgery.com/"
+  },
+  "copyright": "© {year} Faceologie | Dallas Medical Spa & Skin Spa. All Rights Reserved.",
+  "credit": {
+    "text": "Website By",
+    "name": "Medical Advertising Agency",
+    "href": "https://medicaladvertising.agency/"
+  },
+  "disclaimer": "*Disclaimer: The contents of this website, such as text, graphics, and other material (“Content”) located at www.faceologie.com and its sub domains or aliases (“Website”) are for informational purposes only. The Content is not intended as a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of your physician or other qualified health provider with any questions you may have regarding a medical condition. Treatment results may vary from person to person.This site uses models and stock photography for the banners and backgrounds.",
+  "announcement": "NEW SERVICE: We are now performing facial lymphatic drainage massage – this is an excellent post facelift treatment",
+  "email": "info@faceologie.com",
+  "serviceArea": {
+    "_note": "TODO(client): confirm the Dallas neighborhoods Faceologie actually serves. The section stays hidden while this list is empty. No doorway pages: neighborhoods are listed on /contact-us/ and in the footer only.",
+    "neighborhoods": []
+  }
+}

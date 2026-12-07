@@ -1,0 +1,140 @@
+---
+/** "Who performs it": Lisa Bauer carries out treatments; the surgeons meet new injectable patients (live copy). */
+import { Picture } from 'astro:assets';
+import SectionHeading from '../ui/SectionHeading.astro';
+import lisa from '@/assets/wp/2023/09/Lisa-Bauer-RMA-Faceologie.jpg';
+import fadi from '@/assets/wp/2022/05/Dr-Fadi-Constantine-Faceologie-Team.jpg';
+import jeff from '@/assets/wp/2022/10/Dr-Jeff-Krueger-Faceology-Black-White.jpg';
+import { ALT } from '@/data/alt-text';
+
+interface Props {
+  injectable?: boolean;
+}
+const { injectable = true } = Astro.props;
+const people = [
+  {
+    name: 'Lisa Bauer, RMA',
+    role: 'Clinical injector and skin care specialist',
+    href: '/team/#lisa-bauer',
+    img: lisa,
+    alt: ALT['2023/09/Lisa-Bauer-RMA-Faceologie.jpg']!,
+  },
+  {
+    name: 'Dr. Fadi Constantine',
+    role: 'Board-certified plastic surgeon',
+    href: '/team/dr-fadi-constantine/',
+    img: fadi,
+    alt: ALT['2022/05/Dr-Fadi-Constantine-Faceologie-Team.jpg']!,
+  },
+  {
+    name: 'Dr. Jeff Krueger',
+    role: 'Board-certified plastic surgeon',
+    href: '/team/dr-jeff-krueger/',
+    img: jeff,
+    alt: ALT['2022/10/Dr-Jeff-Krueger-Faceology-Black-White.jpg']!,
+  },
+];
+---
+
+<section class="section-y" aria-labelledby="who-title">
+  <div class="container-x who">
+    <div>
+      <SectionHeading eyebrow="Who performs it">
+        <span id="who-title">Your care team</span>
+      </SectionHeading>
+      <div class="mt-6 grid gap-4" data-reveal>
+        <p>
+          Your treatments are carried out by our clinical injector and skin care specialist, Lisa Bauer, RMA,
+          who has more than 31 years of experience working with dermatologists and plastic surgeons. Her goal
+          is balance, never the over-injected look.
+        </p>
+        {injectable && (
+          <p>
+            Following Texas Medical Board guidelines, new patients having neurotoxin or dermal filler
+            treatments meet with one of our board-certified plastic surgeons first, so your plan fits your
+            face and your goals.
+          </p>
+        )}
+      </div>
+    </div>
+    <ul class="who__list" data-reveal-group>
+      {people.map((p) => (
+        <li class="who__card" data-reveal="stagger">
+          <Picture
+            src={p.img}
+            alt={p.alt}
+            widths={[160, 320]}
+            sizes="5rem"
+            formats={['avif', 'webp']}
+            loading="lazy"
+          />
+          <div>
+            <p class="who__name">
+              <a href={p.href}>{p.name}</a>
+            </p>
+            <p>{p.role}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .who {
+    display: grid;
+    gap: 2.5rem;
+  }
+  @media (min-width: 1024px) {
+    .who {
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+  }
+  .who__list {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .who__card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 0.75rem;
+    border-radius: var(--radius-xl);
+    background: var(--white);
+    border: 1px solid var(--rule);
+    transition:
+      transform var(--dur) var(--ease-out),
+      box-shadow var(--dur) var(--ease-out);
+  }
+  .who__card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-soft);
+  }
+  .who__card :global(img) {
+    width: 5rem;
+    height: 5rem;
+    border-radius: var(--radius-lg);
+    object-fit: cover;
+    object-position: top;
+  }
+  .who__name {
+    font-family: var(--font-serif);
+    font-size: 1.375rem;
+    color: var(--ink);
+  }
+  .who__name a {
+    text-decoration: none;
+  }
+  .who__name a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .who__card:has(a:focus-visible) {
+    outline: 3px solid var(--brand-orange);
+    outline-offset: 3px;
+  }
+</style>

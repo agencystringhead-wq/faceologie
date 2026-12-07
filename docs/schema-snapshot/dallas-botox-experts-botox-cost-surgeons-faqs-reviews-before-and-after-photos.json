@@ -1,0 +1,328 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": "https://faceologie.com/dallas-botox-experts-botox-cost-surgeons-faqs-reviews-before-and-after-photos/#blogposting",
+        "name": "Dallas Botox: Cost, Surgeons, FAQs & Results | Faceologie",
+        "headline": "DALLAS BOTOX EXPERTS – Botox Cost, Surgeons, FAQ’s, Reviews, Before and After Photos",
+        "author": {
+          "@id": "https://faceologie.com/#organization"
+        },
+        "publisher": {
+          "@id": "https://faceologie.com/#organization"
+        },
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://faceologie.com/wp-content/uploads/2022/06/Best-Botox-Treatment-Dallas-Faceologie.jpg",
+          "width": 980,
+          "height": 510,
+          "caption": "Best-Botox-Treatment-Dallas-Faceologie"
+        },
+        "datePublished": "2025-11-19T09:24:33+00:00",
+        "dateModified": "2026-10-27T14:08:19+00:00",
+        "inLanguage": "en-US",
+        "mainEntityOfPage": {
+          "@id": "https://faceologie.com/dallas-botox-experts-botox-cost-surgeons-faqs-reviews-before-and-after-photos/#webpage"
+        },
+        "isPartOf": {
+          "@id": "https://faceologie.com/dallas-botox-experts-botox-cost-surgeons-faqs-reviews-before-and-after-photos/#webpage"
+        },
+        "articleSection": "Blogs"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://faceologie.com/dallas-botox-experts-botox-cost-surgeons-faqs-reviews-before-and-after-photos/#breadcrumblist",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "@id": "https://faceologie.com/#listItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://faceologie.com/",
+            "nextItem": {
+              "@type": "ListItem",
+              "@id": "https://faceologie.com/category/blogs/#listItem",
+              "name": "Blogs"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "@id": "https://faceologie.com/category/blogs/#listItem",
+            "position": 2,
+            "name": "Blogs",
+            "item": "https://faceologie.com/category/blogs/",
+            "nextItem": {
+              "@type": "ListItem",
+              "@id": "https://faceologie.com/dallas-botox-experts-botox-cost-surgeons-faqs-reviews-before-and-after-photos/#listItem",
+              "name": "DALLAS BOTOX EXPERTS – Botox Cost, Surgeons, FAQ’s, Reviews, Before and After Photos"
+            },
+            "previousItem": {
+              "@type": "ListItem",
+              "@id": "https://faceologie.com/#listItem",
+              "name": "Home"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "@id": "https://faceologie.com/dallas-botox-experts-botox-cost-surgeons-faqs-reviews-before-and-after-photos/#listItem",
+            "position": 3,
+            "name": "DALLAS BOTOX EXPERTS – Botox Cost, Surgeons, FAQ’s, Reviews, Before and After Photos",
+            "previousItem": {
+              "@type": "ListItem",
+              "@id": "https://faceologie.com/category/blogs/#listItem",
+              "name": "Blogs"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://faceologie.com/dallas-botox-experts-botox-cost-surgeons-faqs-reviews-before-and-after-photos/#faq",
+        "url": "https://faceologie.com/dallas-botox-experts-botox-cost-surgeons-faqs-reviews-before-and-after-photos/",
+        "isPartOf": {
+          "@id": "https://faceologie.com/dallas-botox-experts-botox-cost-surgeons-faqs-reviews-before-and-after-photos/#webpage"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much does Botox cost in Dallas?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Botox costs about $22 per unit, but this can change. So, if you need 25 units to treat forehead lines and they cost $22 each, the total cost would be around $550. If you need 20 units, it will cost you $500, etc. Be careful of doctors who charge less than average but don't have the right training. Also, when thinking about cost, remember that if you get Botox regularly, you will eventually need 3–4 treatments per year to keep looking refreshed. Some patients need less Botox over time, so the costs go down a little bit from year to year."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is BOTOX® Cosmetic?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "BOTOX® Cosmetic is the only FDA-approved therapy for individuals who want to temporarily enhance the appearance of frown lines between their brows and crow's feet creases. It comprises trace amounts of a highly pure botulinum toxin protein extracted from Clostridium botulinum, a bacterium. BOTOX® Cosmetic is not available in a \"generic\" form. There have been no studies that show other products are equivalent to BOTOX® Cosmetic unit-to-unit. Since 2002, about 10.9 million vials of BOTOX® Cosmetic have been marketed in the United States, and millions of people have already incorporated BOTOX® Cosmetic into their daily routine. BOTOX® Cosmetic is now the world's best-selling cosmetic product."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How Does It Work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "BOTOX® Cosmetic targets the repeated muscle contractions from frowning and squinting over the years as one of the underlying causes of frown lines and crow's feet. These muscles will be injected with BOTOX® Cosmetic by our board-certified plastic surgeon. Your crow's feet and frown lines between your brows will start to smooth out."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does treatment with BOTOX® Cosmetic hurt?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Our patients report that the treatment is no more painful than a pinch. While we do not normally offer anesthesia for Botox treatments, a topical numbing lotion may be applied in some instances."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is treatment procedure time?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "To select the optimal therapies for you, our specialists and providers will discuss your treatment goals and perform a facial examination. The injection procedure takes approximately 10-20 minutes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the recovery time after treatment?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The operation is commonly referred to as a \"lunchtime\" procedure because it involves little downtime or rehabilitation. You'll be able to resume your regular routine as soon as you leave your doctor's office."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When will I see results?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For moderate to severe frown lines, you may see results in as little as 4-5 days, with maximum effects in 10-14 days and results lasting up to 3-4 months."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are my post BOTOX® Cosmetic treatment instructions?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "While the treatment has little to no downtime, it is recommended that you avoid straining, heavy lifting, or intense exercise for at least 2-3 hours thereafter. If desired, powder makeup can be done before leaving the office. For the first 2-3 hours after treatment, avoid manual manipulation of the injected area (including the use of a Clarisonic or exfoliative brush). The night before the treatment, carefully cleanse the targeted area(s). The next day, return to your regular skin-care routine."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are common side effects?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In the frown lines studies, 3% of patients had drooping eyelids, and 1% of patients in the crow's feet studies had swollen eyelids. Other possible side effects include dry mouth, pain or discomfort at the injection site, feeling tired, getting a headache or neck pain, having double vision, blurry vision, decreased eyesight, or dry eyes, and having an allergic reaction. These are the worst things that could happen if you use BOTOX® Cosmetic. BOTOX® Cosmetic is a technique-sensitive treatment. You should be taken care of by a doctor who is licensed, trained, and an expert in the anatomy of the face. At Faceologie, all of our BOTOX® Cosmetic providers are board-certified doctors or physician assistants who are experts in BOTOX® Cosmetic."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How soon can I get an appointment for Botox?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Patients can usually be seen the same day or the next day. To see whether a Botox appointment is available, please call us at (469)-949-4293, even if you wish to come in at any time. If you have a busy schedule, we'll do our best to work around your needs!"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "MedicalBusiness",
+        "@id": "https://faceologie.com/#localbusiness",
+        "name": "Faceologie",
+        "alternateName": "Faceologie Dallas Medical Spa & Skin Spa",
+        "description": "Dallas medical spa and skin spa supported by two board-certified plastic surgeons, offering injectables, PRP microneedling, dermaplaning, medical-grade skin care and oncology beauty care.",
+        "url": "https://faceologie.com/",
+        "telephone": "+14699494293",
+        "image": "https://faceologie.com/wp-content/uploads/2022/05/Natura-Beautiful-Results-Faceologie-Dallas-Cosmetic-Medical-Spa.jpg",
+        "logo": {
+          "@id": "https://faceologie.com/#organizationLogo"
+        },
+        "brand": {
+          "@id": "https://faceologie.com/#organization"
+        },
+        "parentOrganization": {
+          "@id": "https://faceologie.com/#organization"
+        },
+        "priceRange": "$$",
+        "currenciesAccepted": "USD",
+        "medicalSpecialty": "PlasticSurgery",
+        "isAcceptingNewPatients": true,
+        "address": {
+          "@type": "PostalAddress",
+          "@id": "https://faceologie.com/#postaladdress",
+          "streetAddress": "8220 Walnut Hill Ln #206",
+          "addressLocality": "Dallas",
+          "addressRegion": "TX",
+          "postalCode": "75231",
+          "addressCountry": "US"
+        },
+        "hasMap": "https://www.google.com/maps?cid=4432649330904554674",
+        "areaServed": {
+          "@type": "City",
+          "name": "Dallas",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Texas"
+          }
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday"
+            ],
+            "opens": "08:00",
+            "closes": "16:00"
+          }
+        ],
+        "availableService": [
+          {
+            "@type": "MedicalProcedure",
+            "@id": "https://faceologie.com/botox-dysport/#procedure",
+            "name": "Botox and Dysport Injections",
+            "url": "https://faceologie.com/botox-dysport/"
+          },
+          {
+            "@type": "MedicalProcedure",
+            "@id": "https://faceologie.com/juvederm/#procedure",
+            "name": "Juvéderm Dermal Filler",
+            "url": "https://faceologie.com/juvederm/"
+          },
+          {
+            "@type": "MedicalProcedure",
+            "@id": "https://faceologie.com/prp-microneedling/#procedure",
+            "name": "PRP Microneedling",
+            "url": "https://faceologie.com/prp-microneedling/"
+          },
+          {
+            "@type": "MedicalProcedure",
+            "@id": "https://faceologie.com/dermaplaning/#procedure",
+            "name": "Dermaplaning",
+            "url": "https://faceologie.com/dermaplaning/"
+          },
+          {
+            "@type": "Service",
+            "@id": "https://faceologie.com/oncology/#service",
+            "name": "Oncology beauty and wellness care",
+            "url": "https://faceologie.com/oncology/"
+          }
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://faceologie.com/#organization",
+        "name": "Faceologie",
+        "description": "Dallas medical spa and skin spa supported by board-certified plastic surgeons.",
+        "url": "https://faceologie.com/",
+        "telephone": "+14699494293",
+        "logo": {
+          "@type": "ImageObject",
+          "@id": "https://faceologie.com/#organizationLogo",
+          "url": "https://faceologie.com/wp-content/uploads/2022/04/Logo.png",
+          "width": 272,
+          "height": 41,
+          "caption": "Faceologie"
+        },
+        "image": {
+          "@id": "https://faceologie.com/#organizationLogo"
+        },
+        "sameAs": [
+          "https://www.facebook.com/profile.php?id=100066870125031"
+        ],
+        "address": {
+          "@id": "https://faceologie.com/#postaladdress"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://faceologie.com/dallas-botox-experts-botox-cost-surgeons-faqs-reviews-before-and-after-photos/#webpage",
+        "url": "https://faceologie.com/dallas-botox-experts-botox-cost-surgeons-faqs-reviews-before-and-after-photos/",
+        "name": "Dallas Botox: Cost, Surgeons, FAQs & Results | Faceologie",
+        "description": "Everything to know about Botox in Dallas: what it treats, what affects cost, common patient questions and the results to expect from the Faceologie team.",
+        "inLanguage": "en-US",
+        "isPartOf": {
+          "@id": "https://faceologie.com/#website"
+        },
+        "breadcrumb": {
+          "@id": "https://faceologie.com/dallas-botox-experts-botox-cost-surgeons-faqs-reviews-before-and-after-photos/#breadcrumblist"
+        },
+        "author": {
+          "@id": "https://faceologie.com/#organization"
+        },
+        "creator": {
+          "@id": "https://faceologie.com/#organization"
+        },
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://faceologie.com/wp-content/uploads/2022/06/Best-Botox-Treatment-Dallas-Faceologie.jpg",
+          "@id": "https://faceologie.com/dallas-botox-experts-botox-cost-surgeons-faqs-reviews-before-and-after-photos/#mainImage",
+          "width": 980,
+          "height": 510,
+          "caption": "Best-Botox-Treatment-Dallas-Faceologie"
+        },
+        "primaryImageOfPage": {
+          "@id": "https://faceologie.com/dallas-botox-experts-botox-cost-surgeons-faqs-reviews-before-and-after-photos/#mainImage"
+        },
+        "datePublished": "2025-11-19T09:24:33+00:00",
+        "dateModified": "2026-10-27T14:08:19+00:00"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://faceologie.com/#website",
+        "url": "https://faceologie.com/",
+        "name": "Faceologie",
+        "description": "Dallas Medical Spa & Skin Spa",
+        "inLanguage": "en-US",
+        "publisher": {
+          "@id": "https://faceologie.com/#organization"
+        }
+      }
+    ]
+  }
+]

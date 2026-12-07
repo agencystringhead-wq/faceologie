@@ -1,0 +1,228 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://faceologie.com/contact-us/#breadcrumblist",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "@id": "https://faceologie.com/#listItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://faceologie.com/",
+            "nextItem": {
+              "@type": "ListItem",
+              "@id": "https://faceologie.com/contact-us/#listItem",
+              "name": "Contact Us"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "@id": "https://faceologie.com/contact-us/#listItem",
+            "position": 2,
+            "name": "Contact Us",
+            "previousItem": {
+              "@type": "ListItem",
+              "@id": "https://faceologie.com/#listItem",
+              "name": "Home"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "ContactPage",
+        "@id": "https://faceologie.com/contact-us/#webpage",
+        "url": "https://faceologie.com/contact-us/",
+        "name": "Contact Faceologie | Book a Visit | Dallas Medical Spa",
+        "description": "Book a consultation at Faceologie, 8220 Walnut Hill Lane, Suite 206, Dallas, TX 75231. Call (469) 949-4293, open Monday to Friday from 8 am to 4 pm.",
+        "inLanguage": "en-US",
+        "isPartOf": {
+          "@id": "https://faceologie.com/#website"
+        },
+        "breadcrumb": {
+          "@id": "https://faceologie.com/contact-us/#breadcrumblist"
+        },
+        "datePublished": "2022-06-01T12:46:33+00:00",
+        "dateModified": "2026-10-27T13:58:22+00:00",
+        "mainEntity": {
+          "@id": "https://faceologie.com/#localbusiness"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://faceologie.com/contact-us/#faq",
+        "url": "https://faceologie.com/contact-us/",
+        "isPartOf": {
+          "@id": "https://faceologie.com/contact-us/#webpage"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What are your hours?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We're open Monday to Friday from 8 am to 4 pm, and closed on weekends."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where is Faceologie located?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Our office is at 8220 Walnut Hill Lane, Suite 206, Dallas, TX 75231."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the fastest way to book?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Call us at (469) 949-4293 during office hours. You can also email info@faceologie.com or use the form above, and our team will reply to set up your visit."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need a consultation before injectables?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. New patients having neurotoxin or dermal filler treatments meet with one of our plastic surgeons first, so your treatment plan fits your face and goals."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can a family member contact you for a cancer patient?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Of course. Family members and caregivers are welcome to call or message us about our oncology beauty and wellness services on a patient's behalf."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "MedicalBusiness",
+        "@id": "https://faceologie.com/#localbusiness",
+        "name": "Faceologie",
+        "alternateName": "Faceologie Dallas Medical Spa & Skin Spa",
+        "description": "Dallas medical spa and skin spa supported by two board-certified plastic surgeons, offering injectables, PRP microneedling, dermaplaning, medical-grade skin care and oncology beauty care.",
+        "url": "https://faceologie.com/",
+        "telephone": "+14699494293",
+        "image": "https://faceologie.com/wp-content/uploads/2022/05/Natura-Beautiful-Results-Faceologie-Dallas-Cosmetic-Medical-Spa.jpg",
+        "logo": {
+          "@id": "https://faceologie.com/#organizationLogo"
+        },
+        "brand": {
+          "@id": "https://faceologie.com/#organization"
+        },
+        "parentOrganization": {
+          "@id": "https://faceologie.com/#organization"
+        },
+        "priceRange": "$$",
+        "currenciesAccepted": "USD",
+        "medicalSpecialty": "PlasticSurgery",
+        "isAcceptingNewPatients": true,
+        "address": {
+          "@type": "PostalAddress",
+          "@id": "https://faceologie.com/#postaladdress",
+          "streetAddress": "8220 Walnut Hill Ln #206",
+          "addressLocality": "Dallas",
+          "addressRegion": "TX",
+          "postalCode": "75231",
+          "addressCountry": "US"
+        },
+        "hasMap": "https://www.google.com/maps?cid=4432649330904554674",
+        "areaServed": {
+          "@type": "City",
+          "name": "Dallas",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Texas"
+          }
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday"
+            ],
+            "opens": "08:00",
+            "closes": "16:00"
+          }
+        ],
+        "availableService": [
+          {
+            "@type": "MedicalProcedure",
+            "@id": "https://faceologie.com/botox-dysport/#procedure",
+            "name": "Botox and Dysport Injections",
+            "url": "https://faceologie.com/botox-dysport/"
+          },
+          {
+            "@type": "MedicalProcedure",
+            "@id": "https://faceologie.com/juvederm/#procedure",
+            "name": "Juvéderm Dermal Filler",
+            "url": "https://faceologie.com/juvederm/"
+          },
+          {
+            "@type": "MedicalProcedure",
+            "@id": "https://faceologie.com/prp-microneedling/#procedure",
+            "name": "PRP Microneedling",
+            "url": "https://faceologie.com/prp-microneedling/"
+          },
+          {
+            "@type": "MedicalProcedure",
+            "@id": "https://faceologie.com/dermaplaning/#procedure",
+            "name": "Dermaplaning",
+            "url": "https://faceologie.com/dermaplaning/"
+          },
+          {
+            "@type": "Service",
+            "@id": "https://faceologie.com/oncology/#service",
+            "name": "Oncology beauty and wellness care",
+            "url": "https://faceologie.com/oncology/"
+          }
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://faceologie.com/#organization",
+        "name": "Faceologie",
+        "description": "Dallas medical spa and skin spa supported by board-certified plastic surgeons.",
+        "url": "https://faceologie.com/",
+        "telephone": "+14699494293",
+        "logo": {
+          "@type": "ImageObject",
+          "@id": "https://faceologie.com/#organizationLogo",
+          "url": "https://faceologie.com/wp-content/uploads/2022/04/Logo.png",
+          "width": 272,
+          "height": 41,
+          "caption": "Faceologie"
+        },
+        "image": {
+          "@id": "https://faceologie.com/#organizationLogo"
+        },
+        "sameAs": [
+          "https://www.facebook.com/profile.php?id=100066870125031"
+        ],
+        "address": {
+          "@id": "https://faceologie.com/#postaladdress"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://faceologie.com/#website",
+        "url": "https://faceologie.com/",
+        "name": "Faceologie",
+        "description": "Dallas Medical Spa & Skin Spa",
+        "inLanguage": "en-US",
+        "publisher": {
+          "@id": "https://faceologie.com/#organization"
+        }
+      }
+    ]
+  }
+]

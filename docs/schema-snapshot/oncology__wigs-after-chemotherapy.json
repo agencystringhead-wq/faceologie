@@ -1,0 +1,282 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://faceologie.com/oncology/wigs-after-chemotherapy/#breadcrumblist",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "@id": "https://faceologie.com/#listItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://faceologie.com/",
+            "nextItem": {
+              "@type": "ListItem",
+              "@id": "https://faceologie.com/oncology/#listItem",
+              "name": "Oncology"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "@id": "https://faceologie.com/oncology/#listItem",
+            "position": 2,
+            "name": "Oncology",
+            "item": "https://faceologie.com/oncology/",
+            "nextItem": {
+              "@type": "ListItem",
+              "@id": "https://faceologie.com/oncology/wigs-after-chemotherapy/#listItem",
+              "name": "Wigs After Chemotherapy"
+            },
+            "previousItem": {
+              "@type": "ListItem",
+              "@id": "https://faceologie.com/#listItem",
+              "name": "Home"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "@id": "https://faceologie.com/oncology/wigs-after-chemotherapy/#listItem",
+            "position": 3,
+            "name": "Wigs After Chemotherapy",
+            "previousItem": {
+              "@type": "ListItem",
+              "@id": "https://faceologie.com/oncology/#listItem",
+              "name": "Oncology"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://faceologie.com/oncology/wigs-after-chemotherapy/#faq",
+        "url": "https://faceologie.com/oncology/wigs-after-chemotherapy/",
+        "isPartOf": {
+          "@id": "https://faceologie.com/oncology/wigs-after-chemotherapy/#webpage"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What types of wigs are best for post-chemo sensitive scalps?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We recommend wigs with soft, lightweight caps made from breathable materials to avoid irritation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are synthetic wigs less durable than human hair wigs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Synthetic wigs are generally more affordable and require less maintenance, while human hair wigs offer a longer lifespan and natural appearance."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I style my wig like natural hair?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Most synthetic wigs cannot be heat-styled, but human hair wigs can. We’ll help you find the right options based on your styling preferences."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long does it take to get a custom wig?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It depends on the wig maker and how the wig is built. Custom wigs usually take several weeks from the first fitting, so ask each maker about their timeline before your treatment starts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can a wig be made from my own hair?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Some wig makers can create a custom wig using your own hair if it's cut and saved before treatment. Ask about this at your first consultation, before your hair starts to thin."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does insurance cover a wig for cancer patients?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Some health plans cover part of the cost when a doctor prescribes the wig as a \"cranial prosthesis.\" Coverage varies a lot, so check with your insurance provider and ask your oncologist for a prescription before you buy."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where can I find a wig maker for cancer patients in Dallas?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The table below lists Dallas-Fort Worth wig stores and makers that work with cancer patients, including several that offer custom fittings. You can also contact our team and we'll help you decide where to start."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "MedicalBusiness",
+        "@id": "https://faceologie.com/#localbusiness",
+        "name": "Faceologie",
+        "alternateName": "Faceologie Dallas Medical Spa & Skin Spa",
+        "description": "Dallas medical spa and skin spa supported by two board-certified plastic surgeons, offering injectables, PRP microneedling, dermaplaning, medical-grade skin care and oncology beauty care.",
+        "url": "https://faceologie.com/",
+        "telephone": "+14699494293",
+        "image": "https://faceologie.com/wp-content/uploads/2022/05/Natura-Beautiful-Results-Faceologie-Dallas-Cosmetic-Medical-Spa.jpg",
+        "logo": {
+          "@id": "https://faceologie.com/#organizationLogo"
+        },
+        "brand": {
+          "@id": "https://faceologie.com/#organization"
+        },
+        "parentOrganization": {
+          "@id": "https://faceologie.com/#organization"
+        },
+        "priceRange": "$$",
+        "currenciesAccepted": "USD",
+        "medicalSpecialty": "PlasticSurgery",
+        "isAcceptingNewPatients": true,
+        "address": {
+          "@type": "PostalAddress",
+          "@id": "https://faceologie.com/#postaladdress",
+          "streetAddress": "8220 Walnut Hill Ln #206",
+          "addressLocality": "Dallas",
+          "addressRegion": "TX",
+          "postalCode": "75231",
+          "addressCountry": "US"
+        },
+        "hasMap": "https://www.google.com/maps?cid=4432649330904554674",
+        "areaServed": {
+          "@type": "City",
+          "name": "Dallas",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Texas"
+          }
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday"
+            ],
+            "opens": "08:00",
+            "closes": "16:00"
+          }
+        ],
+        "availableService": [
+          {
+            "@type": "MedicalProcedure",
+            "@id": "https://faceologie.com/botox-dysport/#procedure",
+            "name": "Botox and Dysport Injections",
+            "url": "https://faceologie.com/botox-dysport/"
+          },
+          {
+            "@type": "MedicalProcedure",
+            "@id": "https://faceologie.com/juvederm/#procedure",
+            "name": "Juvéderm Dermal Filler",
+            "url": "https://faceologie.com/juvederm/"
+          },
+          {
+            "@type": "MedicalProcedure",
+            "@id": "https://faceologie.com/prp-microneedling/#procedure",
+            "name": "PRP Microneedling",
+            "url": "https://faceologie.com/prp-microneedling/"
+          },
+          {
+            "@type": "MedicalProcedure",
+            "@id": "https://faceologie.com/dermaplaning/#procedure",
+            "name": "Dermaplaning",
+            "url": "https://faceologie.com/dermaplaning/"
+          },
+          {
+            "@type": "Service",
+            "@id": "https://faceologie.com/oncology/#service",
+            "name": "Oncology beauty and wellness care",
+            "url": "https://faceologie.com/oncology/"
+          }
+        ]
+      },
+      {
+        "@type": "MedicalWebPage",
+        "@id": "https://faceologie.com/oncology/wigs-after-chemotherapy/#webpage",
+        "url": "https://faceologie.com/oncology/wigs-after-chemotherapy/",
+        "name": "Custom Wigs & Wigs After Chemo in Dallas | Faceologie",
+        "description": "Find custom wigs and wigs after chemotherapy in Dallas. Faceologie helps cancer patients choose comfortable wigs and connects you with trusted DFW wig makers.",
+        "inLanguage": "en-US",
+        "isPartOf": {
+          "@id": "https://faceologie.com/#website"
+        },
+        "breadcrumb": {
+          "@id": "https://faceologie.com/oncology/wigs-after-chemotherapy/#breadcrumblist"
+        },
+        "datePublished": "2024-11-22T09:51:07+00:00",
+        "dateModified": "2026-10-27T13:59:01+00:00",
+        "about": {
+          "@id": "https://faceologie.com/oncology/wigs-after-chemotherapy/#service"
+        },
+        "audience": {
+          "@type": "Patient"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://faceologie.com/#organization",
+        "name": "Faceologie",
+        "description": "Dallas medical spa and skin spa supported by board-certified plastic surgeons.",
+        "url": "https://faceologie.com/",
+        "telephone": "+14699494293",
+        "logo": {
+          "@type": "ImageObject",
+          "@id": "https://faceologie.com/#organizationLogo",
+          "url": "https://faceologie.com/wp-content/uploads/2022/04/Logo.png",
+          "width": 272,
+          "height": 41,
+          "caption": "Faceologie"
+        },
+        "image": {
+          "@id": "https://faceologie.com/#organizationLogo"
+        },
+        "sameAs": [
+          "https://www.facebook.com/profile.php?id=100066870125031"
+        ],
+        "address": {
+          "@id": "https://faceologie.com/#postaladdress"
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://faceologie.com/oncology/wigs-after-chemotherapy/#service",
+        "name": "Specialty wig resources after chemotherapy",
+        "serviceType": "Oncology aesthetics and supportive beauty care",
+        "url": "https://faceologie.com/oncology/wigs-after-chemotherapy/",
+        "provider": {
+          "@id": "https://faceologie.com/#localbusiness"
+        },
+        "areaServed": {
+          "@type": "City",
+          "name": "Dallas"
+        },
+        "audience": {
+          "@type": "PeopleAudience",
+          "audienceType": "Chemotherapy and cancer patients"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://faceologie.com/#website",
+        "url": "https://faceologie.com/",
+        "name": "Faceologie",
+        "description": "Dallas Medical Spa & Skin Spa",
+        "inLanguage": "en-US",
+        "publisher": {
+          "@id": "https://faceologie.com/#organization"
+        }
+      }
+    ]
+  }
+]

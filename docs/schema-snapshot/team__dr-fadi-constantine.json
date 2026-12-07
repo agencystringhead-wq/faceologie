@@ -1,0 +1,366 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://faceologie.com/team/dr-fadi-constantine/#breadcrumblist",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "@id": "https://faceologie.com/#listItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://faceologie.com/",
+            "nextItem": {
+              "@type": "ListItem",
+              "@id": "https://faceologie.com/team/#listItem",
+              "name": "Team"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "@id": "https://faceologie.com/team/#listItem",
+            "position": 2,
+            "name": "Team",
+            "item": "https://faceologie.com/team/",
+            "nextItem": {
+              "@type": "ListItem",
+              "@id": "https://faceologie.com/team/dr-fadi-constantine/#listItem",
+              "name": "Dr. Fadi Constantine"
+            },
+            "previousItem": {
+              "@type": "ListItem",
+              "@id": "https://faceologie.com/#listItem",
+              "name": "Home"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "@id": "https://faceologie.com/team/dr-fadi-constantine/#listItem",
+            "position": 3,
+            "name": "Dr. Fadi Constantine",
+            "previousItem": {
+              "@type": "ListItem",
+              "@id": "https://faceologie.com/team/#listItem",
+              "name": "Team"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://faceologie.com/team/dr-fadi-constantine/#faq",
+        "url": "https://faceologie.com/team/dr-fadi-constantine/",
+        "isPartOf": {
+          "@id": "https://faceologie.com/team/dr-fadi-constantine/#webpage"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is Dr. Fadi Constantine board certified?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Dr. Constantine is a board-certified plastic surgeon based in Dallas, Texas."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where did Dr. Constantine train?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "He studied at Vanderbilt University, earned his medical degree with honors at The University of Texas Medical Branch, completed his plastic surgery residency at UT Southwestern Medical Center and finished an aesthetic surgery fellowship at Manhattan Eye, Ear &amp; Throat Hospital in New York City."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What procedures does Dr. Constantine focus on?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "His practice focuses on face and body cosmetic surgery, including facelift, rhinoplasty and eye and brow lift, as well as breast reconstruction following cancer treatment."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is Dr. Constantine involved in treatments at Faceologie?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Following Texas Medical Board guidelines, Dr. Constantine and Dr. Krueger meet with new patients to the practice who are having neurotoxin and dermal filler procedures, such as Botox, Dysport and Juvéderm."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I book a consultation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Call Faceologie at (469) 949-4293 or use the form below. Our office is at 8220 Walnut Hill Lane, Suite 206, Dallas, TX 75231, and is open Monday to Friday from 8 am to 4 pm."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "MedicalBusiness",
+        "@id": "https://faceologie.com/#localbusiness",
+        "name": "Faceologie",
+        "alternateName": "Faceologie Dallas Medical Spa & Skin Spa",
+        "description": "Dallas medical spa and skin spa supported by two board-certified plastic surgeons, offering injectables, PRP microneedling, dermaplaning, medical-grade skin care and oncology beauty care.",
+        "url": "https://faceologie.com/",
+        "telephone": "+14699494293",
+        "image": "https://faceologie.com/wp-content/uploads/2022/05/Natura-Beautiful-Results-Faceologie-Dallas-Cosmetic-Medical-Spa.jpg",
+        "logo": {
+          "@id": "https://faceologie.com/#organizationLogo"
+        },
+        "brand": {
+          "@id": "https://faceologie.com/#organization"
+        },
+        "parentOrganization": {
+          "@id": "https://faceologie.com/#organization"
+        },
+        "priceRange": "$$",
+        "currenciesAccepted": "USD",
+        "medicalSpecialty": "PlasticSurgery",
+        "isAcceptingNewPatients": true,
+        "address": {
+          "@type": "PostalAddress",
+          "@id": "https://faceologie.com/#postaladdress",
+          "streetAddress": "8220 Walnut Hill Ln #206",
+          "addressLocality": "Dallas",
+          "addressRegion": "TX",
+          "postalCode": "75231",
+          "addressCountry": "US"
+        },
+        "hasMap": "https://www.google.com/maps?cid=4432649330904554674",
+        "areaServed": {
+          "@type": "City",
+          "name": "Dallas",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Texas"
+          }
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday"
+            ],
+            "opens": "08:00",
+            "closes": "16:00"
+          }
+        ],
+        "availableService": [
+          {
+            "@type": "MedicalProcedure",
+            "@id": "https://faceologie.com/botox-dysport/#procedure",
+            "name": "Botox and Dysport Injections",
+            "url": "https://faceologie.com/botox-dysport/"
+          },
+          {
+            "@type": "MedicalProcedure",
+            "@id": "https://faceologie.com/juvederm/#procedure",
+            "name": "Juvéderm Dermal Filler",
+            "url": "https://faceologie.com/juvederm/"
+          },
+          {
+            "@type": "MedicalProcedure",
+            "@id": "https://faceologie.com/prp-microneedling/#procedure",
+            "name": "PRP Microneedling",
+            "url": "https://faceologie.com/prp-microneedling/"
+          },
+          {
+            "@type": "MedicalProcedure",
+            "@id": "https://faceologie.com/dermaplaning/#procedure",
+            "name": "Dermaplaning",
+            "url": "https://faceologie.com/dermaplaning/"
+          },
+          {
+            "@type": "Service",
+            "@id": "https://faceologie.com/oncology/#service",
+            "name": "Oncology beauty and wellness care",
+            "url": "https://faceologie.com/oncology/"
+          }
+        ],
+        "employee": [
+          {
+            "@id": "https://faceologie.com/team/#dr-fadi-constantine"
+          },
+          {
+            "@id": "https://faceologie.com/team/#dr-jeff-krueger"
+          },
+          {
+            "@id": "https://faceologie.com/team/#lisa-bauer"
+          }
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://faceologie.com/#organization",
+        "name": "Faceologie",
+        "description": "Dallas medical spa and skin spa supported by board-certified plastic surgeons.",
+        "url": "https://faceologie.com/",
+        "telephone": "+14699494293",
+        "logo": {
+          "@type": "ImageObject",
+          "@id": "https://faceologie.com/#organizationLogo",
+          "url": "https://faceologie.com/wp-content/uploads/2022/04/Logo.png",
+          "width": 272,
+          "height": 41,
+          "caption": "Faceologie"
+        },
+        "image": {
+          "@id": "https://faceologie.com/#organizationLogo"
+        },
+        "sameAs": [
+          "https://www.facebook.com/profile.php?id=100066870125031"
+        ],
+        "address": {
+          "@id": "https://faceologie.com/#postaladdress"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://faceologie.com/team/#dr-fadi-constantine",
+        "name": "Fadi Constantine",
+        "honorificPrefix": "Dr.",
+        "honorificSuffix": "MD",
+        "jobTitle": "Board-Certified Plastic Surgeon",
+        "url": "https://faceologie.com/team/dr-fadi-constantine/",
+        "mainEntityOfPage": "https://faceologie.com/team/dr-fadi-constantine/",
+        "image": "https://faceologie.com/wp-content/uploads/2022/05/Dr-Fadi-Constantine-Faceologie-Team.jpg",
+        "worksFor": [
+          {
+            "@id": "https://faceologie.com/#localbusiness"
+          },
+          {
+            "@type": "MedicalBusiness",
+            "@id": "https://constantineplasticsurgery.com/#organization",
+            "name": "Constantine Plastic Surgery",
+            "url": "https://constantineplasticsurgery.com/"
+          }
+        ],
+        "knowsAbout": [
+          "Plastic surgery",
+          "Aesthetic surgery of the face, nose, breasts and body",
+          "Breast reconstruction",
+          "Botox and dermal fillers"
+        ],
+        "alumniOf": [
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "Vanderbilt University"
+          },
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "The University of Texas Medical Branch"
+          },
+          {
+            "@type": "MedicalOrganization",
+            "name": "The University of Texas Southwestern Medical Center"
+          },
+          {
+            "@type": "Hospital",
+            "name": "Manhattan Eye, Ear & Throat Hospital"
+          }
+        ],
+        "memberOf": [
+          {
+            "@type": "Organization",
+            "name": "American Society of Plastic Surgeons",
+            "url": "https://www.plasticsurgery.org/"
+          },
+          {
+            "@type": "Organization",
+            "name": "American Society for Aesthetic Plastic Surgery"
+          }
+        ],
+        "sameAs": [
+          "https://www.realself.com/find/Texas/Dallas/Plastic-Surgeon/Fadi-Constantine",
+          "https://www.vitals.com/doctors/Dr_Fadi_Constantine.html",
+          "https://www.healthgrades.com/physician/dr-fadi-constantine-ggn79",
+          "https://www.ratemds.com/doctor-ratings/us-tx-dallas-fadi-constantine-md",
+          "https://health.usnews.com/doctors/fadi-constantine-807885",
+          "https://www.doximity.com/cv/fadi-constantine-md-1"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://faceologie.com/team/#dr-jeff-krueger",
+        "name": "Jeff Krueger",
+        "honorificPrefix": "Dr.",
+        "jobTitle": "Board-Certified Plastic Surgeon",
+        "url": "https://faceologie.com/team/dr-jeff-krueger/",
+        "mainEntityOfPage": "https://faceologie.com/team/dr-jeff-krueger/",
+        "image": "https://faceologie.com/wp-content/uploads/2022/10/Dr-Jeff-Krueger-Faceology-Black-White.jpg",
+        "worksFor": {
+          "@id": "https://faceologie.com/#localbusiness"
+        },
+        "knowsAbout": [
+          "Plastic surgery",
+          "Breast and body cosmetic surgery",
+          "Breast reconstruction"
+        ],
+        "alumniOf": [
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "Texas A&M University"
+          },
+          {
+            "@type": "MedicalOrganization",
+            "name": "The University of Texas Southwestern Medical Center"
+          }
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://faceologie.com/team/#lisa-bauer",
+        "name": "Lisa Bauer",
+        "honorificSuffix": "RMA",
+        "jobTitle": "Clinical Injector and Skin Care Specialist",
+        "url": "https://faceologie.com/team/#lisa-bauer",
+        "image": "https://faceologie.com/wp-content/uploads/2023/09/Lisa-Bauer-RMA-Faceologie.jpg",
+        "worksFor": {
+          "@id": "https://faceologie.com/#localbusiness"
+        },
+        "knowsAbout": [
+          "Neurotoxin injections",
+          "Dermal fillers",
+          "Skin care"
+        ]
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://faceologie.com/team/dr-fadi-constantine/#webpage",
+        "url": "https://faceologie.com/team/dr-fadi-constantine/",
+        "name": "Dr. Fadi Constantine | Plastic Surgeon in Dallas, TX",
+        "description": "Dr. Fadi Constantine is a Dallas-native board-certified plastic surgeon trained at UT Southwestern and Manhattan Eye, Ear & Throat Hospital in New York.",
+        "inLanguage": "en-US",
+        "isPartOf": {
+          "@id": "https://faceologie.com/#website"
+        },
+        "breadcrumb": {
+          "@id": "https://faceologie.com/team/dr-fadi-constantine/#breadcrumblist"
+        },
+        "datePublished": "2026-10-27T13:15:53+00:00",
+        "dateModified": "2026-10-27T14:00:03+00:00",
+        "mainEntity": {
+          "@id": "https://faceologie.com/team/#dr-fadi-constantine"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://faceologie.com/#website",
+        "url": "https://faceologie.com/",
+        "name": "Faceologie",
+        "description": "Dallas Medical Spa & Skin Spa",
+        "inLanguage": "en-US",
+        "publisher": {
+          "@id": "https://faceologie.com/#organization"
+        }
+      }
+    ]
+  }
+]

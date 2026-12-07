@@ -1,0 +1,238 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": "https://faceologie.com/botox-questions-to-ask-your-plastic-surgeon/#blogposting",
+        "name": "Botox Questions to Ask Your Plastic Surgeon | Faceologie",
+        "headline": "Botox: Questions to Ask Your Plastic Surgeon?",
+        "author": {
+          "@id": "https://faceologie.com/#organization"
+        },
+        "publisher": {
+          "@id": "https://faceologie.com/#organization"
+        },
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://faceologie.com/wp-content/uploads/2022/06/Testimonials-Faceologie-Dallas-Skincare.jpg",
+          "width": 1920,
+          "height": 750,
+          "caption": "Testimonials-Faceologie-Dallas-Skincare"
+        },
+        "datePublished": "2022-09-22T05:48:44+00:00",
+        "dateModified": "2026-10-27T14:10:07+00:00",
+        "inLanguage": "en-US",
+        "mainEntityOfPage": {
+          "@id": "https://faceologie.com/botox-questions-to-ask-your-plastic-surgeon/#webpage"
+        },
+        "isPartOf": {
+          "@id": "https://faceologie.com/botox-questions-to-ask-your-plastic-surgeon/#webpage"
+        },
+        "articleSection": "Uncategorized"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://faceologie.com/botox-questions-to-ask-your-plastic-surgeon/#breadcrumblist",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "@id": "https://faceologie.com/#listItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://faceologie.com/",
+            "nextItem": {
+              "@type": "ListItem",
+              "@id": "https://faceologie.com/category/uncategorized/#listItem",
+              "name": "Uncategorized"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "@id": "https://faceologie.com/category/uncategorized/#listItem",
+            "position": 2,
+            "name": "Uncategorized",
+            "item": "https://faceologie.com/category/uncategorized/",
+            "nextItem": {
+              "@type": "ListItem",
+              "@id": "https://faceologie.com/botox-questions-to-ask-your-plastic-surgeon/#listItem",
+              "name": "Botox: Questions to Ask Your Plastic Surgeon?"
+            },
+            "previousItem": {
+              "@type": "ListItem",
+              "@id": "https://faceologie.com/#listItem",
+              "name": "Home"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "@id": "https://faceologie.com/botox-questions-to-ask-your-plastic-surgeon/#listItem",
+            "position": 3,
+            "name": "Botox: Questions to Ask Your Plastic Surgeon?",
+            "previousItem": {
+              "@type": "ListItem",
+              "@id": "https://faceologie.com/category/uncategorized/#listItem",
+              "name": "Uncategorized"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "MedicalBusiness",
+        "@id": "https://faceologie.com/#localbusiness",
+        "name": "Faceologie",
+        "alternateName": "Faceologie Dallas Medical Spa & Skin Spa",
+        "description": "Dallas medical spa and skin spa supported by two board-certified plastic surgeons, offering injectables, PRP microneedling, dermaplaning, medical-grade skin care and oncology beauty care.",
+        "url": "https://faceologie.com/",
+        "telephone": "+14699494293",
+        "image": "https://faceologie.com/wp-content/uploads/2022/05/Natura-Beautiful-Results-Faceologie-Dallas-Cosmetic-Medical-Spa.jpg",
+        "logo": {
+          "@id": "https://faceologie.com/#organizationLogo"
+        },
+        "brand": {
+          "@id": "https://faceologie.com/#organization"
+        },
+        "parentOrganization": {
+          "@id": "https://faceologie.com/#organization"
+        },
+        "priceRange": "$$",
+        "currenciesAccepted": "USD",
+        "medicalSpecialty": "PlasticSurgery",
+        "isAcceptingNewPatients": true,
+        "address": {
+          "@type": "PostalAddress",
+          "@id": "https://faceologie.com/#postaladdress",
+          "streetAddress": "8220 Walnut Hill Ln #206",
+          "addressLocality": "Dallas",
+          "addressRegion": "TX",
+          "postalCode": "75231",
+          "addressCountry": "US"
+        },
+        "hasMap": "https://www.google.com/maps?cid=4432649330904554674",
+        "areaServed": {
+          "@type": "City",
+          "name": "Dallas",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Texas"
+          }
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday"
+            ],
+            "opens": "08:00",
+            "closes": "16:00"
+          }
+        ],
+        "availableService": [
+          {
+            "@type": "MedicalProcedure",
+            "@id": "https://faceologie.com/botox-dysport/#procedure",
+            "name": "Botox and Dysport Injections",
+            "url": "https://faceologie.com/botox-dysport/"
+          },
+          {
+            "@type": "MedicalProcedure",
+            "@id": "https://faceologie.com/juvederm/#procedure",
+            "name": "Juvéderm Dermal Filler",
+            "url": "https://faceologie.com/juvederm/"
+          },
+          {
+            "@type": "MedicalProcedure",
+            "@id": "https://faceologie.com/prp-microneedling/#procedure",
+            "name": "PRP Microneedling",
+            "url": "https://faceologie.com/prp-microneedling/"
+          },
+          {
+            "@type": "MedicalProcedure",
+            "@id": "https://faceologie.com/dermaplaning/#procedure",
+            "name": "Dermaplaning",
+            "url": "https://faceologie.com/dermaplaning/"
+          },
+          {
+            "@type": "Service",
+            "@id": "https://faceologie.com/oncology/#service",
+            "name": "Oncology beauty and wellness care",
+            "url": "https://faceologie.com/oncology/"
+          }
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://faceologie.com/#organization",
+        "name": "Faceologie",
+        "description": "Dallas medical spa and skin spa supported by board-certified plastic surgeons.",
+        "url": "https://faceologie.com/",
+        "telephone": "+14699494293",
+        "logo": {
+          "@type": "ImageObject",
+          "@id": "https://faceologie.com/#organizationLogo",
+          "url": "https://faceologie.com/wp-content/uploads/2022/04/Logo.png",
+          "width": 272,
+          "height": 41,
+          "caption": "Faceologie"
+        },
+        "image": {
+          "@id": "https://faceologie.com/#organizationLogo"
+        },
+        "sameAs": [
+          "https://www.facebook.com/profile.php?id=100066870125031"
+        ],
+        "address": {
+          "@id": "https://faceologie.com/#postaladdress"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://faceologie.com/botox-questions-to-ask-your-plastic-surgeon/#webpage",
+        "url": "https://faceologie.com/botox-questions-to-ask-your-plastic-surgeon/",
+        "name": "Botox Questions to Ask Your Plastic Surgeon | Faceologie",
+        "description": "Thinking about Botox? Here are the questions to ask your plastic surgeon about safety, results, cost and recovery before your first treatment.",
+        "inLanguage": "en-US",
+        "isPartOf": {
+          "@id": "https://faceologie.com/#website"
+        },
+        "breadcrumb": {
+          "@id": "https://faceologie.com/botox-questions-to-ask-your-plastic-surgeon/#breadcrumblist"
+        },
+        "author": {
+          "@id": "https://faceologie.com/#organization"
+        },
+        "creator": {
+          "@id": "https://faceologie.com/#organization"
+        },
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://faceologie.com/wp-content/uploads/2022/06/Testimonials-Faceologie-Dallas-Skincare.jpg",
+          "@id": "https://faceologie.com/botox-questions-to-ask-your-plastic-surgeon/#mainImage",
+          "width": 1920,
+          "height": 750,
+          "caption": "Testimonials-Faceologie-Dallas-Skincare"
+        },
+        "primaryImageOfPage": {
+          "@id": "https://faceologie.com/botox-questions-to-ask-your-plastic-surgeon/#mainImage"
+        },
+        "datePublished": "2022-09-22T05:48:44+00:00",
+        "dateModified": "2026-10-27T14:10:07+00:00"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://faceologie.com/#website",
+        "url": "https://faceologie.com/",
+        "name": "Faceologie",
+        "description": "Dallas Medical Spa & Skin Spa",
+        "inLanguage": "en-US",
+        "publisher": {
+          "@id": "https://faceologie.com/#organization"
+        }
+      }
+    ]
+  }
+]

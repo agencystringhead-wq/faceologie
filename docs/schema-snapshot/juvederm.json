@@ -1,0 +1,299 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://faceologie.com/juvederm/#breadcrumblist",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "@id": "https://faceologie.com/#listItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://faceologie.com/",
+            "nextItem": {
+              "@type": "ListItem",
+              "@id": "https://faceologie.com/juvederm/#listItem",
+              "name": "Juvederm"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "@id": "https://faceologie.com/juvederm/#listItem",
+            "position": 2,
+            "name": "Juvederm",
+            "previousItem": {
+              "@type": "ListItem",
+              "@id": "https://faceologie.com/#listItem",
+              "name": "Home"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://faceologie.com/juvederm/#faq",
+        "url": "https://faceologie.com/juvederm/",
+        "isPartOf": {
+          "@id": "https://faceologie.com/juvederm/#webpage"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is Juvéderm®?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Manufactured by Allergan Aesthetics, Juvéderm® is the general name used for a collection of dermal fillers. The main ingredient in these fillers is hyaluronic acid. Depending on the exact Juvéderm® product, they can be used for an array of procedures. This can include increasing volume in areas of the face such as the cheeks, temples, hands, and forehead, eliminating fine lines, and filling the lips."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are the different types of Juvéderm®?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Juvéderm® is a name that belongs to many different products. These different kinds are used in different parts of the body due to differences in their consistency and nature. This makes it a versatile product family as it can be used for a different, more natural effect in specific parts of the body. The Juvéderm® family is made up of the following products: Juvéderm® XC Juvéderm® Volbella XC Juvéderm® Voluma XC Juvéderm® Vollure XC Juvéderm® Ultra XC Juvéderm® Ultra Plus XC"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What makes each Juvéderm® product different?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Some clients want to know as much as they can about cosmetic treatments that they plan to undergo. In the case of Juvéderm® and the collection of dermal fillers under its name, it can help to understand the different use cases for these fillers. Juvéderm® Volbella can be used to improve the definition of the lips. It is a great choice for delicate work, which is why it can also be used to minimize fine lines that appear around a patient’s lips. The Vollure product is a hyaluronic acid filler with a soft consistency, which makes it the optimal choice for facial regions that are naturally soft and supple. This makes it suitable for use on the lips and forehead. However, it can also be used to fill out the back of the hands and make them more supple again, when they begin to lose volume. Voluma is primarily utilized for patients who want to fill out regions in the middle of the face, such as their cheeks and temples when they begin to lose their youthful appearance. Finally, the Ultra and XC Juvéderm® variants can be used for more general purposes, such as for lip filling and eliminating lines that appear at various parts of the face."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Juvéderm® improve appearance?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "How Juvéderm® works is quite straightforward. A hyaluronic acid dermal filler can be thought of as a safe way to add volume to different parts of the body by applying it under the skin. It has the consistency of a semi-solid, which makes it similar to the fat which is naturally under our skin."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How easy (duration, aftercare) is the procedure?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under the care of an experienced team such as ours, it will be ensured that you are as comfortable as possible during this treatment process. There’s very little discomfort to be had if any, and the duration of the procedure depends on the number of regions being targeted. Typically, it should take no longer than an hour, even for more extensive cases. Though there might be minor side effects following the procedure, such as redness, bruising, and mild swelling, these will resolve within a few days. There is also no additional care required, as clients can return to work immediately after receiving Juvéderm®."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are the cosmetic benefits?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The aesthetic benefits that individuals are able to get from Juvéderm® are quite numerous, thanks to the large collection of fillers with different consistencies and uses. By making use of these different products with skill, patients can see a lot of great cosmetic changes, which include the following: Can be used to minimize fine lines in certain regions of the face Restores volume to the cheeks and temples for a more youthful look Can be used for lip filling, achieving a natural feel and fuller appearance Allows for added lip definition Smooths out smoker’s lines around the lips Fills out the back of the hand to restore volume when loose or wrinkled"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How quickly do results show up?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "As a patient, even immediately after the procedure with Juvéderm®, there will be some noticeable changes in the facial appearance. However, this is not indicative of the final or intended look, as the filler requires time to settle. It will take about a week for the swelling from the procedure to resolve, as well as for the hyaluronic acid filler to settle in place. Once this has happened, the patient will be able to appreciate the final outcome of Juvéderm® treatment."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long do the results last?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Juvéderm® is a great choice for a filler, as the procedure is quick, with little to no aftercare, and the results last for a long time. Most individuals who receive treatment will have the cosmetic changes noticeable for as long as a year after the procedure."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I see results from real patients?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Seeing is believing when it comes to cosmetic treatments. Juvéderm® is a fantastic filler option due to its versatility. You can see the changes it makes in real patients from the before and after gallery from Juvéderm®."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Am I a suitable candidate?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If you desire better definition with your lips, lips that are plumper, more voluminous cheeks or temples, or you simply want to get rid of fine lines around your face, Juvéderm® might be the choice for you. The collection of dermal fillers in the Juvéderm® family can do a whole lot aesthetically. Not only can it be used to target multiple areas in the face but can even be used in the hands. Due to this, a consultation with expert cosmetic professionals can be the best choice to determine your suitability."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How to learn more?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If you want to learn more about the Juvéderm® family of dermal fillers, the official product page is the best resource in that regard. You can also contact us if you’re interested in treatment with Juvéderm® and would like to know more."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "MedicalBusiness",
+        "@id": "https://faceologie.com/#localbusiness",
+        "name": "Faceologie",
+        "alternateName": "Faceologie Dallas Medical Spa & Skin Spa",
+        "description": "Dallas medical spa and skin spa supported by two board-certified plastic surgeons, offering injectables, PRP microneedling, dermaplaning, medical-grade skin care and oncology beauty care.",
+        "url": "https://faceologie.com/",
+        "telephone": "+14699494293",
+        "image": "https://faceologie.com/wp-content/uploads/2022/05/Natura-Beautiful-Results-Faceologie-Dallas-Cosmetic-Medical-Spa.jpg",
+        "logo": {
+          "@id": "https://faceologie.com/#organizationLogo"
+        },
+        "brand": {
+          "@id": "https://faceologie.com/#organization"
+        },
+        "parentOrganization": {
+          "@id": "https://faceologie.com/#organization"
+        },
+        "priceRange": "$$",
+        "currenciesAccepted": "USD",
+        "medicalSpecialty": "PlasticSurgery",
+        "isAcceptingNewPatients": true,
+        "address": {
+          "@type": "PostalAddress",
+          "@id": "https://faceologie.com/#postaladdress",
+          "streetAddress": "8220 Walnut Hill Ln #206",
+          "addressLocality": "Dallas",
+          "addressRegion": "TX",
+          "postalCode": "75231",
+          "addressCountry": "US"
+        },
+        "hasMap": "https://www.google.com/maps?cid=4432649330904554674",
+        "areaServed": {
+          "@type": "City",
+          "name": "Dallas",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Texas"
+          }
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday"
+            ],
+            "opens": "08:00",
+            "closes": "16:00"
+          }
+        ],
+        "availableService": [
+          {
+            "@type": "MedicalProcedure",
+            "@id": "https://faceologie.com/botox-dysport/#procedure",
+            "name": "Botox and Dysport Injections",
+            "url": "https://faceologie.com/botox-dysport/"
+          },
+          {
+            "@type": "MedicalProcedure",
+            "@id": "https://faceologie.com/juvederm/#procedure",
+            "name": "Juvéderm Dermal Filler",
+            "url": "https://faceologie.com/juvederm/"
+          },
+          {
+            "@type": "MedicalProcedure",
+            "@id": "https://faceologie.com/prp-microneedling/#procedure",
+            "name": "PRP Microneedling",
+            "url": "https://faceologie.com/prp-microneedling/"
+          },
+          {
+            "@type": "MedicalProcedure",
+            "@id": "https://faceologie.com/dermaplaning/#procedure",
+            "name": "Dermaplaning",
+            "url": "https://faceologie.com/dermaplaning/"
+          },
+          {
+            "@type": "Service",
+            "@id": "https://faceologie.com/oncology/#service",
+            "name": "Oncology beauty and wellness care",
+            "url": "https://faceologie.com/oncology/"
+          }
+        ]
+      },
+      {
+        "@type": "MedicalProcedure",
+        "@id": "https://faceologie.com/juvederm/#procedure",
+        "name": "Juvéderm Dermal Filler",
+        "alternateName": [
+          "Juvederm",
+          "Lip filler",
+          "Hyaluronic acid filler"
+        ],
+        "description": "Hyaluronic acid filler injections that add volume to the lips and soften smile lines and facial wrinkles.",
+        "procedureType": "https://schema.org/PercutaneousProcedure",
+        "bodyLocation": "Face",
+        "url": "https://faceologie.com/juvederm/",
+        "mainEntityOfPage": {
+          "@id": "https://faceologie.com/juvederm/#webpage"
+        },
+        "provider": {
+          "@id": "https://faceologie.com/#localbusiness"
+        }
+      },
+      {
+        "@type": "MedicalWebPage",
+        "@id": "https://faceologie.com/juvederm/#webpage",
+        "url": "https://faceologie.com/juvederm/",
+        "name": "Juvéderm Fillers in Dallas | Lips & Wrinkles | Faceologie",
+        "description": "Juvéderm filler in Dallas for fuller lips, softer smile lines and restored volume. Natural-looking results from a team led by board-certified surgeons.",
+        "inLanguage": "en-US",
+        "isPartOf": {
+          "@id": "https://faceologie.com/#website"
+        },
+        "breadcrumb": {
+          "@id": "https://faceologie.com/juvederm/#breadcrumblist"
+        },
+        "datePublished": "2022-04-27T06:45:27+00:00",
+        "dateModified": "2026-10-27T13:56:53+00:00",
+        "about": {
+          "@id": "https://faceologie.com/juvederm/#procedure"
+        },
+        "audience": {
+          "@type": "Patient"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://faceologie.com/#organization",
+        "name": "Faceologie",
+        "description": "Dallas medical spa and skin spa supported by board-certified plastic surgeons.",
+        "url": "https://faceologie.com/",
+        "telephone": "+14699494293",
+        "logo": {
+          "@type": "ImageObject",
+          "@id": "https://faceologie.com/#organizationLogo",
+          "url": "https://faceologie.com/wp-content/uploads/2022/04/Logo.png",
+          "width": 272,
+          "height": 41,
+          "caption": "Faceologie"
+        },
+        "image": {
+          "@id": "https://faceologie.com/#organizationLogo"
+        },
+        "sameAs": [
+          "https://www.facebook.com/profile.php?id=100066870125031"
+        ],
+        "address": {
+          "@id": "https://faceologie.com/#postaladdress"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://faceologie.com/#website",
+        "url": "https://faceologie.com/",
+        "name": "Faceologie",
+        "description": "Dallas Medical Spa & Skin Spa",
+        "inLanguage": "en-US",
+        "publisher": {
+          "@id": "https://faceologie.com/#organization"
+        }
+      }
+    ]
+  }
+]

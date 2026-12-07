@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- This sitemap was dynamically generated on December 7, 2026 at 11:15 am by All in One SEO Pro v5.0.6.2 - the original SEO plugin for WordPress. -->
+
+<?xml-stylesheet type="text/css" href="//faceologie.com/wp-content/plugins/all-in-one-seo-pack-pro/app/Common/Views/sitemap/assets/sitemap.css?ver=5.0.6.2"?>
+<urlset
+	xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+	xmlns:xhtml="http://www.w3.org/1999/xhtml"
+	xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
+	<url>
+		<loc><![CDATA[https://faceologie.com/tag/botox-treatments/]]></loc>
+		<lastmod><![CDATA[2026-10-27T14:09:46+00:00]]></lastmod>
+		<changefreq><![CDATA[monthly]]></changefreq>
+		<priority><![CDATA[0.3]]></priority>
+	</url>
+</urlset>

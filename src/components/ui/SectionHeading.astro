@@ -1,0 +1,84 @@
+---
+/**
+ * Eyebrow + serif heading + optional intro. `split` puts the intro in a right-hand column on desktop.
+ * Use <em> in the title slot for the italic accent word. `reveal` turns on the SplitText line reveal.
+ */
+import Eyebrow from './Eyebrow.astro';
+
+interface Props {
+  eyebrow?: string;
+  as?: 'h1' | 'h2' | 'h3';
+  size?: 'display' | 'h1' | 'h2';
+  split?: boolean;
+  align?: 'start' | 'center';
+  reveal?: boolean;
+  pill?: boolean;
+  class?: string;
+}
+const {
+  eyebrow,
+  as: H = 'h2',
+  size = H === 'h1' ? 'h1' : 'h2',
+  split = false,
+  align = 'start',
+  reveal = true,
+  pill = false,
+  class: className,
+} = Astro.props;
+const hasIntro = Astro.slots.has('intro');
+const sizeClass = { display: 'h-display', h1: 'h1', h2: 'h2' }[size];
+---
+
+<div
+  class:list={[
+    'section-heading',
+    split && hasIntro && 'section-heading--split',
+    align === 'center' && 'section-heading--center',
+    className,
+  ]}
+>
+  <div class="section-heading__main">
+    {eyebrow && (
+      <Eyebrow pill={pill} class="mb-5">
+        {eyebrow}
+      </Eyebrow>
+    )}
+    <H class={sizeClass} data-split={reveal ? '' : undefined}>
+      <slot />
+    </H>
+  </div>
+  {hasIntro && (
+    <div class="section-heading__intro lead" data-reveal>
+      <slot name="intro" />
+    </div>
+  )}
+</div>
+
+<style>
+  .section-heading {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 56rem;
+  }
+  .section-heading--split {
+    max-width: none;
+  }
+  @media (min-width: 960px) {
+    .section-heading--split {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      align-items: end;
+      gap: 4rem;
+    }
+    .section-heading--split .section-heading__intro {
+      padding-bottom: 0.5rem;
+    }
+  }
+  .section-heading--center {
+    margin-inline: auto;
+    text-align: center;
+    justify-items: center;
+  }
+  .section-heading__intro {
+    max-width: 36rem;
+  }
+</style>

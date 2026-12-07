@@ -1,0 +1,71 @@
+---
+/** Floating glass Call / Book bar shown on small screens on every page. */
+import { Icon } from 'astro-icon/components';
+import site from '@/data/site.json';
+
+interface Props {
+  inline?: boolean; // styleguide preview: render in flow instead of fixed
+}
+const { inline = false } = Astro.props;
+---
+
+<div class:list={['mab', inline && 'mab--inline']}>
+  <div class="glass glass--dark mab__inner rounded-full">
+    <a href={`tel:${site.phone.tel}`} class="mab__btn mab__btn--call" data-track="call_click">
+      <Icon name="lucide:phone" aria-hidden="true" />
+      <span>Call</span>
+    </a>
+    <a href="#contact-us" class="mab__btn mab__btn--book" data-track="book_click">
+      <Icon name="lucide:calendar-heart" aria-hidden="true" />
+      <span>Book Now</span>
+    </a>
+  </div>
+</div>
+
+<style>
+  .mab {
+    position: fixed;
+    inset: auto 0 max(0.75rem, env(safe-area-inset-bottom)) 0;
+    z-index: 40;
+    padding-inline: 0.75rem;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+  }
+  @media (min-width: 960px) {
+    .mab:not(.mab--inline) {
+      display: none;
+    }
+  }
+  .mab--inline {
+    position: static;
+    padding: 0;
+  }
+  .mab__inner {
+    pointer-events: auto;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 0.375rem;
+    width: min(100%, 26rem);
+    padding: 0.375rem;
+  }
+  .mab__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    border-radius: var(--radius-pill);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .mab__btn--call {
+    color: var(--white);
+    background: rgb(255 255 255 / 0.1);
+  }
+  .mab__btn--book {
+    color: var(--white);
+    background: var(--gradient-cta);
+    box-shadow: var(--shadow-cta);
+  }
+</style>

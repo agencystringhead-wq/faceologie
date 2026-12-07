@@ -1,0 +1,257 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://faceologie.com/dermaplaning/#breadcrumblist",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "@id": "https://faceologie.com/#listItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://faceologie.com/",
+            "nextItem": {
+              "@type": "ListItem",
+              "@id": "https://faceologie.com/dermaplaning/#listItem",
+              "name": "Dermaplaning"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "@id": "https://faceologie.com/dermaplaning/#listItem",
+            "position": 2,
+            "name": "Dermaplaning",
+            "previousItem": {
+              "@type": "ListItem",
+              "@id": "https://faceologie.com/#listItem",
+              "name": "Home"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://faceologie.com/dermaplaning/#faq",
+        "url": "https://faceologie.com/dermaplaning/",
+        "isPartOf": {
+          "@id": "https://faceologie.com/dermaplaning/#webpage"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is dermaplaning?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Dermaplaning is a cosmetic treatment that involves using a blade to shave the dead layer of skin and thin hairs from your face. This process helps deeply exfoliate and rejuvenate the skin."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does dermaplaning help the skin?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The objective of dermaplaning is to remove the upper layer of skin from your face. This upper layer is comprised of dead skin cells and also holds the tiny hairs known as vellus hairs. By getting rid of this layer, comprised of dull and dry skin cells, you’re left with the relatively ‘new’ skin which lies under the initial layer. This looks smoother, brighter, and clearer, which is where the benefit is gotten from."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are the benefits of dermaplaning?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "There are quite a few advantages to dermaplaning. It is a process that can be used for people with any kind of skin type and most people have no reaction to the process. Here are some of the aesthetic benefits: Can be used to minimize fine lines and wrinkles on the face Can help treat acne scars, including deeper ones Helps minimize the extent of hyperpigmentation Can help remove pockmarks Improves the appearance of dry skin Eliminates thin hair (peach fuzz)"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long does the procedure take?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Dermaplaning is a relatively quick procedure, and you will usually be able to get it done in about half an hour. This makes it very convenient, especially in addition to the fact that there is essentially no downtime required. You can go straight back to work, school, or other activities. It can be combined with other procedures, such as chemical peels and specialty masks, as the skin after dermaplaning will absorb the benefits of these additional treatments much better."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When will I see changes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You see the results from dermaplaning immediately after the procedure is completed."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Am I a suitable candidate?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Dermaplaning is a great treatment for pretty much anyone, as it works great for all skin types and tones. If you have concerns about the texture of your skin, the tone, or acne scars or lines that you might have, then dermaplaning is a good idea for you. However, the best way for you to know whether this is the right procedure for you is to contact us for a consultation. This way, your skin can be properly assessed, and the most appropriate treatments recommended."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "MedicalBusiness",
+        "@id": "https://faceologie.com/#localbusiness",
+        "name": "Faceologie",
+        "alternateName": "Faceologie Dallas Medical Spa & Skin Spa",
+        "description": "Dallas medical spa and skin spa supported by two board-certified plastic surgeons, offering injectables, PRP microneedling, dermaplaning, medical-grade skin care and oncology beauty care.",
+        "url": "https://faceologie.com/",
+        "telephone": "+14699494293",
+        "image": "https://faceologie.com/wp-content/uploads/2022/05/Natura-Beautiful-Results-Faceologie-Dallas-Cosmetic-Medical-Spa.jpg",
+        "logo": {
+          "@id": "https://faceologie.com/#organizationLogo"
+        },
+        "brand": {
+          "@id": "https://faceologie.com/#organization"
+        },
+        "parentOrganization": {
+          "@id": "https://faceologie.com/#organization"
+        },
+        "priceRange": "$$",
+        "currenciesAccepted": "USD",
+        "medicalSpecialty": "PlasticSurgery",
+        "isAcceptingNewPatients": true,
+        "address": {
+          "@type": "PostalAddress",
+          "@id": "https://faceologie.com/#postaladdress",
+          "streetAddress": "8220 Walnut Hill Ln #206",
+          "addressLocality": "Dallas",
+          "addressRegion": "TX",
+          "postalCode": "75231",
+          "addressCountry": "US"
+        },
+        "hasMap": "https://www.google.com/maps?cid=4432649330904554674",
+        "areaServed": {
+          "@type": "City",
+          "name": "Dallas",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Texas"
+          }
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday"
+            ],
+            "opens": "08:00",
+            "closes": "16:00"
+          }
+        ],
+        "availableService": [
+          {
+            "@type": "MedicalProcedure",
+            "@id": "https://faceologie.com/botox-dysport/#procedure",
+            "name": "Botox and Dysport Injections",
+            "url": "https://faceologie.com/botox-dysport/"
+          },
+          {
+            "@type": "MedicalProcedure",
+            "@id": "https://faceologie.com/juvederm/#procedure",
+            "name": "Juvéderm Dermal Filler",
+            "url": "https://faceologie.com/juvederm/"
+          },
+          {
+            "@type": "MedicalProcedure",
+            "@id": "https://faceologie.com/prp-microneedling/#procedure",
+            "name": "PRP Microneedling",
+            "url": "https://faceologie.com/prp-microneedling/"
+          },
+          {
+            "@type": "MedicalProcedure",
+            "@id": "https://faceologie.com/dermaplaning/#procedure",
+            "name": "Dermaplaning",
+            "url": "https://faceologie.com/dermaplaning/"
+          },
+          {
+            "@type": "Service",
+            "@id": "https://faceologie.com/oncology/#service",
+            "name": "Oncology beauty and wellness care",
+            "url": "https://faceologie.com/oncology/"
+          }
+        ]
+      },
+      {
+        "@type": "MedicalProcedure",
+        "@id": "https://faceologie.com/dermaplaning/#procedure",
+        "name": "Dermaplaning",
+        "alternateName": [
+          "Dermaplaning facial"
+        ],
+        "description": "Gentle exfoliation that removes dead skin cells and fine facial hair for a smoother, brighter complexion.",
+        "procedureType": "https://schema.org/NoninvasiveProcedure",
+        "bodyLocation": "Face",
+        "url": "https://faceologie.com/dermaplaning/",
+        "mainEntityOfPage": {
+          "@id": "https://faceologie.com/dermaplaning/#webpage"
+        },
+        "provider": {
+          "@id": "https://faceologie.com/#localbusiness"
+        }
+      },
+      {
+        "@type": "MedicalWebPage",
+        "@id": "https://faceologie.com/dermaplaning/#webpage",
+        "url": "https://faceologie.com/dermaplaning/",
+        "name": "Dermaplaning in Dallas | Smooth, Glowing Skin | Faceologie",
+        "description": "Dermaplaning at Faceologie in Dallas gently removes dead skin and peach fuzz for a brighter, smoother complexion and better skin care absorption.",
+        "inLanguage": "en-US",
+        "isPartOf": {
+          "@id": "https://faceologie.com/#website"
+        },
+        "breadcrumb": {
+          "@id": "https://faceologie.com/dermaplaning/#breadcrumblist"
+        },
+        "datePublished": "2022-05-22T10:52:48+00:00",
+        "dateModified": "2026-10-27T14:01:11+00:00",
+        "about": {
+          "@id": "https://faceologie.com/dermaplaning/#procedure"
+        },
+        "audience": {
+          "@type": "Patient"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://faceologie.com/#organization",
+        "name": "Faceologie",
+        "description": "Dallas medical spa and skin spa supported by board-certified plastic surgeons.",
+        "url": "https://faceologie.com/",
+        "telephone": "+14699494293",
+        "logo": {
+          "@type": "ImageObject",
+          "@id": "https://faceologie.com/#organizationLogo",
+          "url": "https://faceologie.com/wp-content/uploads/2022/04/Logo.png",
+          "width": 272,
+          "height": 41,
+          "caption": "Faceologie"
+        },
+        "image": {
+          "@id": "https://faceologie.com/#organizationLogo"
+        },
+        "sameAs": [
+          "https://www.facebook.com/profile.php?id=100066870125031"
+        ],
+        "address": {
+          "@id": "https://faceologie.com/#postaladdress"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://faceologie.com/#website",
+        "url": "https://faceologie.com/",
+        "name": "Faceologie",
+        "description": "Dallas Medical Spa & Skin Spa",
+        "inLanguage": "en-US",
+        "publisher": {
+          "@id": "https://faceologie.com/#organization"
+        }
+      }
+    ]
+  }
+]

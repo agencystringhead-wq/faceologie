@@ -1,0 +1,219 @@
+---
+/**
+ * "What would you like to change?" chooser. ARIA tabs: one tab per concern, one panel per treatment.
+ * Concern -> treatment routing uses only links the live home page already uses.
+ */
+import { Picture } from 'astro:assets';
+import Button from '../ui/Button.astro';
+import { treatments } from '@/data/treatments';
+import { wpImageOrThrow } from '@/lib/images';
+
+const concerns = [
+  {
+    id: 'forehead',
+    label: 'Forehead lines',
+    slug: 'botox-dysport',
+    why: 'Botox and Dysport relax the muscles that cause forehead lines when they contract.',
+  },
+  {
+    id: 'crows',
+    label: 'Crow’s feet',
+    slug: 'botox-dysport',
+    why: 'Minimizes the wrinkles seen on the outer edges of the eyes, also known as crow’s feet.',
+  },
+  {
+    id: 'lips',
+    label: 'Lips',
+    slug: 'juvederm',
+    why: 'Juvéderm fillers for fuller lips, softer smile lines and restored volume.',
+  },
+  {
+    id: 'acne',
+    label: 'Acne scars',
+    slug: 'prp-microneedling',
+    why: 'SkinPen microneedling improves the appearance of acne scarring.',
+  },
+  {
+    id: 'texture',
+    label: 'Texture and pores',
+    slug: 'prp-microneedling',
+    why: 'Improves skin texture and reduces the appearance of pores.',
+  },
+  { id: 'dull', label: 'Dullness', slug: 'dermaplaning', why: 'Dermaplaning for smoother, brighter skin.' },
+];
+const bySlug = Object.fromEntries(treatments.map((t) => [t.slug, t]));
+---
+
+<div class="chooser" data-chooser>
+  <div role="tablist" aria-label="Choose a concern" class="chooser__tabs">
+    {concerns.map((c, i) => (
+      <button
+        type="button"
+        role="tab"
+        id={`concern-tab-${c.id}`}
+        aria-controls={`concern-panel-${c.id}`}
+        aria-selected={i === 0 ? 'true' : 'false'}
+        tabindex={i === 0 ? 0 : -1}
+        class="chooser__tab"
+      >
+        {c.label}
+      </button>
+    ))}
+  </div>
+  <div class="chooser__panels">
+    {concerns.map((c, i) => {
+      const t = bySlug[c.slug]!;
+      return (
+        <div
+          role="tabpanel"
+          id={`concern-panel-${c.id}`}
+          aria-labelledby={`concern-tab-${c.id}`}
+          class="chooser__panel"
+          hidden={i !== 0}
+          tabindex="0"
+        >
+          <Picture
+            src={wpImageOrThrow(t.image)}
+            alt=""
+            widths={[320, 480, 640]}
+            sizes="(min-width: 1024px) 22rem, 90vw"
+            formats={['avif', 'webp']}
+            loading="lazy"
+            class="chooser__img"
+          />
+          <div class="chooser__body">
+            <p class="eyebrow-text">{c.label}</p>
+            <p class="h3 mt-3">{t.title}</p>
+            <p class="mt-3">{c.why}</p>
+            <Button href={t.href} variant="dark" class="mt-6">
+              Explore {t.title}
+            </Button>
+          </div>
+        </div>
+      );
+    })}
+  </div>
+</div>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLElement>('[data-chooser]').forEach((root) => {
+      const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+      const select = (tab: HTMLButtonElement, focus = false) => {
+        for (const t of tabs) {
+          const on = t === tab;
+          t.setAttribute('aria-selected', String(on));
+          t.tabIndex = on ? 0 : -1;
+          const panel = document.getElementById(t.getAttribute('aria-controls')!);
+          if (panel) panel.hidden = !on;
+        }
+        if (focus) tab.focus();
+      };
+      tabs.forEach((tab, i) => {
+        tab.addEventListener('click', () => select(tab));
+        tab.addEventListener('keydown', (e) => {
+          const k = e.key;
+          let n = -1;
+          if (k === 'ArrowRight' || k === 'ArrowDown') n = (i + 1) % tabs.length;
+          if (k === 'ArrowLeft' || k === 'ArrowUp') n = (i - 1 + tabs.length) % tabs.length;
+          if (k === 'Home') n = 0;
+          if (k === 'End') n = tabs.length - 1;
+          if (n >= 0) {
+            e.preventDefault();
+            select(tabs[n]!, true);
+          }
+        });
+      });
+    });
+  });
+</script>
+
+<style>
+  .chooser {
+    display: grid;
+    gap: 2rem;
+  }
+  @media (min-width: 1024px) {
+    .chooser {
+      grid-template-columns: 0.9fr 1.4fr;
+      gap: 3rem;
+      align-items: start;
+    }
+  }
+  .chooser__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  @media (min-width: 1024px) {
+    .chooser__tabs {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+  .chooser__tab {
+    min-height: 3rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--rule);
+    background: var(--white);
+    color: var(--ink);
+    font-size: 1.0625rem;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      background var(--dur-fast),
+      color var(--dur-fast),
+      border-color var(--dur-fast);
+  }
+  @media (min-width: 1024px) {
+    .chooser__tab {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 400;
+      padding: 0.75rem 1.5rem;
+    }
+  }
+  .chooser__tab:hover {
+    border-color: var(--ink);
+  }
+  .chooser__tab[aria-selected='true'] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--white);
+  }
+  .chooser__panel {
+    display: grid;
+    gap: 1.5rem;
+    padding: 1rem;
+    border-radius: var(--radius-2xl);
+    background: var(--white);
+    box-shadow: var(--shadow-soft);
+    animation: chooser-in var(--dur) var(--ease-out);
+  }
+  .chooser__panel[hidden] {
+    display: none;
+  }
+  @media (min-width: 640px) {
+    .chooser__panel {
+      grid-template-columns: 0.9fr 1fr;
+      align-items: center;
+    }
+  }
+  @keyframes chooser-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  .chooser__panel :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius-xl);
+  }
+  .chooser__body {
+    padding: 0.5rem 1rem 1rem;
+  }
+</style>

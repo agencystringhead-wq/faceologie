@@ -1,0 +1,133 @@
+---
+/**
+ * Before/after comparison slider. Built and styled, but only rendered when FEATURES.results is true
+ * (needs consented photos from the client). Keyboard: native range input (arrows, Home/End).
+ */
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  before: ImageMetadata;
+  after: ImageMetadata;
+  beforeAlt: string;
+  afterAlt: string;
+  caption?: string;
+}
+const { before, after, beforeAlt, afterAlt, caption } = Astro.props;
+---
+
+<figure class="ba" data-ba>
+  <div class="ba__stage" style="--pos:50%">
+    <Picture
+      src={after}
+      alt={afterAlt}
+      widths={[480, 800]}
+      sizes="(min-width:1024px) 40vw, 90vw"
+      formats={['avif', 'webp']}
+      loading="lazy"
+      class="ba__img"
+    />
+    <div class="ba__before">
+      <Picture
+        src={before}
+        alt={beforeAlt}
+        widths={[480, 800]}
+        sizes="(min-width:1024px) 40vw, 90vw"
+        formats={['avif', 'webp']}
+        loading="lazy"
+        class="ba__img"
+      />
+    </div>
+    <span class="ba__tag ba__tag--before glass glass--dark rounded-full">Before</span>
+    <span class="ba__tag ba__tag--after glass glass--dark rounded-full">After</span>
+    <span class="ba__handle" aria-hidden="true"></span>
+    <input
+      class="ba__range"
+      type="range"
+      min="0"
+      max="100"
+      value="50"
+      aria-label="Drag to compare before and after"
+    />
+  </div>
+  {caption && <figcaption class="mt-3">{caption}</figcaption>}
+</figure>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLElement>('[data-ba]').forEach((ba) => {
+      const stage = ba.querySelector<HTMLElement>('.ba__stage')!;
+      const range = ba.querySelector<HTMLInputElement>('.ba__range')!;
+      range.addEventListener('input', () => stage.style.setProperty('--pos', `${range.value}%`));
+    });
+  });
+</script>
+
+<style>
+  .ba__stage {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-2xl);
+  }
+  .ba__stage :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ba__before {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+  }
+  .ba__handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--pos);
+    width: 2px;
+    background: var(--white);
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.1);
+  }
+  .ba__handle::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 3rem;
+    height: 3rem;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: var(--white)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232A2B2D' stroke-width='2'%3E%3Cpath d='m9 18-6-6 6-6M15 6l6 6-6 6'/%3E%3C/svg%3E")
+      center / 1.25rem no-repeat;
+    box-shadow: var(--shadow-lift);
+  }
+  .ba__range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: ew-resize;
+  }
+  .ba__range:focus-visible + *,
+  .ba__stage:has(.ba__range:focus-visible) {
+    outline: 3px solid var(--brand-orange);
+    outline-offset: 3px;
+  }
+  .ba__tag {
+    position: absolute;
+    top: 1rem;
+    padding: 0.375rem 0.875rem;
+    font-weight: 500;
+  }
+  .ba__tag--before {
+    left: 1rem;
+  }
+  .ba__tag--after {
+    right: 1rem;
+  }
+</style>

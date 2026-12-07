@@ -1,0 +1,493 @@
+---
+/**
+ * Sticky glass pill header with Treatments + Oncology mega-menus (disclosure pattern:
+ * button[aria-expanded] + panel) and a full-screen glass menu on mobile (<dialog>, so focus
+ * trapping and Esc come from the browser).
+ */
+import { Picture } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import Logo from '../ui/Logo.astro';
+import Button from '../ui/Button.astro';
+import site from '@/data/site.json';
+import { treatments, oncologyPages, practiceLinks } from '@/data/treatments';
+import { wpImageOrThrow } from '@/lib/images';
+
+const path = Astro.url.pathname;
+const isTreatment = treatments.some((t) => t.href === path);
+const isOncology = path.startsWith('/oncology/');
+const simpleLinks = [
+  { label: 'Team', href: '/team/' },
+  { label: 'Blog', href: '/blog/' },
+  { label: 'Products', href: '/products/' },
+  { label: 'Contact', href: '/contact-us/' },
+];
+const menus = [
+  {
+    id: 'treatments',
+    label: 'Treatments',
+    active: isTreatment,
+    intro:
+      'Injectables, skin treatments and medical-grade skin care, supported by two board-certified plastic surgeons.',
+    items: treatments.map((t) => ({ title: t.title, href: t.href, blurb: t.blurb, image: t.image })),
+  },
+  {
+    id: 'oncology',
+    label: 'Oncology',
+    active: isOncology,
+    intro: 'Gentle beauty and wellness care for patients during and after chemotherapy and radiation.',
+    items: oncologyPages,
+  },
+];
+---
+
+<header class="site-header" data-glass-nav data-site-header>
+  <div class="glass glass--light glass--refract site-header__bar rounded-full">
+    <Logo width={150} />
+
+    <nav aria-label="Main" class="site-header__nav">
+      <ul class="site-header__list">
+        {menus.map((m) => (
+          <li class="site-header__item" data-mega>
+            <button
+              type="button"
+              class:list={['site-header__link', m.active && 'is-active']}
+              aria-expanded="false"
+              aria-controls={`mega-${m.id}`}
+            >
+              {m.label}
+              <Icon name="lucide:chevron-down" class="site-header__chev" aria-hidden="true" />
+            </button>
+            <div id={`mega-${m.id}`} class="glass glass--light mega" hidden>
+              <div class="mega__intro">
+                <p class="eyebrow-text">{m.label}</p>
+                <p class="mt-2">{m.intro}</p>
+                {m.id === 'oncology' && (
+                  <a href="/oncology/" class="text-link mt-4 inline-block">
+                    Visit the oncology hub
+                  </a>
+                )}
+              </div>
+              <ul class="mega__grid">
+                {m.items.map((it) => (
+                  <li>
+                    <a href={it.href} class="mega__card" aria-current={path === it.href ? 'page' : undefined}>
+                      <Picture
+                        src={wpImageOrThrow(it.image)}
+                        alt=""
+                        widths={[96, 192]}
+                        sizes="96px"
+                        formats={['avif', 'webp']}
+                        loading="lazy"
+                        class="mega__thumb"
+                      />
+                      <span>
+                        <span class="mega__title">{it.title}</span>
+                        <span class="mega__blurb">{it.blurb}</span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+        {simpleLinks.map((l) => (
+          <li class="site-header__item">
+            <a
+              href={l.href}
+              class:list={['site-header__link', path.startsWith(l.href) && 'is-active']}
+              aria-current={path === l.href ? 'page' : undefined}
+            >
+              {l.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="site-header__phone" href={`tel:${site.phone.tel}`} data-track="call_click">
+        <Icon name="lucide:phone" aria-hidden="true" />
+        <span class="site-header__phone-text">{site.phone.display}</span>
+        <span class="sr-only">Call Faceologie</span>
+      </a>
+      <Button href="#contact-us" magnetic track="book_click" class="site-header__book">
+        Book Now
+      </Button>
+      <button type="button" class="site-header__menu-btn" aria-haspopup="dialog" data-menu-open>
+        <Icon name="lucide:menu" aria-hidden="true" />
+        <span class="sr-only">Open menu</span>
+      </button>
+    </div>
+  </div>
+
+  <dialog class="mobile-menu surface-dark" aria-label="Menu" data-menu>
+    <div class="mobile-menu__top">
+      <Logo width={130} />
+      <button type="button" class="mobile-menu__close" data-menu-close autofocus>
+        <Icon name="lucide:x" aria-hidden="true" />
+        <span class="sr-only">Close menu</span>
+      </button>
+    </div>
+    <nav aria-label="Mobile" class="mobile-menu__nav">
+      <p class="eyebrow-text">Treatments</p>
+      <ul>
+        {treatments.map((t, i) => (
+          <li style={`--i:${i}`}>
+            <a href={t.href}>{t.title}</a>
+          </li>
+        ))}
+      </ul>
+      <p class="eyebrow-text mt-8">Oncology</p>
+      <ul>
+        {oncologyPages.map((o, i) => (
+          <li style={`--i:${i + treatments.length}`}>
+            <a href={o.href}>{o.title}</a>
+          </li>
+        ))}
+      </ul>
+      <p class="eyebrow-text mt-8">Practice</p>
+      <ul class="mobile-menu__small">
+        {practiceLinks.map((l, i) => (
+          <li style={`--i:${i + treatments.length + oncologyPages.length}`}>
+            <a href={l.href}>{l.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="mobile-menu__foot">
+      <p>
+        {site.address.street}, {site.address.city}
+      </p>
+      <p>{site.hours.display}</p>
+    </div>
+  </dialog>
+</header>
+
+<script>
+  function initHeader() {
+    const header = document.querySelector<HTMLElement>('[data-site-header]');
+    if (!header || header.dataset.ready) return;
+    header.dataset.ready = '1';
+
+    // Mega-menus: click toggles; hover opens on fine pointers; Esc and outside click close.
+    const items = [...header.querySelectorAll<HTMLElement>('[data-mega]')];
+    const close = (except?: HTMLElement) =>
+      items.forEach((it) => {
+        if (it === except) return;
+        it.querySelector('button')?.setAttribute('aria-expanded', 'false');
+        const p = it.querySelector<HTMLElement>('.mega');
+        if (p) p.hidden = true;
+      });
+    const open = (it: HTMLElement) => {
+      close(it);
+      it.querySelector('button')?.setAttribute('aria-expanded', 'true');
+      const p = it.querySelector<HTMLElement>('.mega');
+      if (p) p.hidden = false;
+    };
+    const hover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    for (const it of items) {
+      const btn = it.querySelector('button')!;
+      btn.addEventListener('click', () =>
+        btn.getAttribute('aria-expanded') === 'true' ? close() : open(it),
+      );
+      if (hover) {
+        let t = 0;
+        it.addEventListener('pointerenter', () => {
+          clearTimeout(t);
+          t = window.setTimeout(() => open(it), 90);
+        });
+        it.addEventListener('pointerleave', () => {
+          clearTimeout(t);
+          t = window.setTimeout(() => close(), 220);
+        });
+      }
+      it.addEventListener('focusout', (e) => {
+        if (!it.contains(e.relatedTarget as Node)) close();
+      });
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const openBtn = header.querySelector<HTMLButtonElement>('[data-mega] button[aria-expanded="true"]');
+      close();
+      openBtn?.focus();
+    });
+    document.addEventListener('click', (e) => {
+      if (!header.contains(e.target as Node)) close();
+    });
+
+    // Mobile menu
+    const dialog = header.querySelector<HTMLDialogElement>('[data-menu]')!;
+    header.querySelector('[data-menu-open]')?.addEventListener('click', () => {
+      dialog.showModal();
+      document.documentElement.classList.add('menu-open');
+    });
+    const shut = () => dialog.close();
+    header.querySelector('[data-menu-close]')?.addEventListener('click', shut);
+    dialog.addEventListener('close', () => document.documentElement.classList.remove('menu-open'));
+    dialog.querySelectorAll('a').forEach((a) => a.addEventListener('click', shut));
+  }
+  document.addEventListener('astro:page-load', initHeader);
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    padding: 0.875rem var(--gutter) 0;
+    transition: padding var(--dur) var(--ease-out);
+  }
+  .site-header__bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding: 0.4375rem 0.4375rem 0.4375rem 1.375rem;
+    --glass-fill: rgb(251 248 243 / 0.84); /* headings scroll under the nav; keep its labels calm */
+    transition:
+      max-width var(--dur) var(--ease-out),
+      padding var(--dur) var(--ease-out);
+  }
+  :global(.is-scrolled).site-header {
+    padding-top: 0.5rem;
+  }
+  :global(.is-scrolled).site-header .site-header__bar {
+    max-width: 72rem;
+    padding-block: 0.3125rem;
+  }
+  .site-header__list {
+    display: flex;
+    gap: 0.125rem;
+  }
+  .site-header__item {
+    position: static;
+  }
+  .site-header__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-height: 2.75rem;
+    padding-inline: 0.9375rem;
+    border-radius: var(--radius-pill);
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--dur-fast);
+  }
+  .site-header__link:hover,
+  .site-header__link[aria-expanded='true'],
+  .site-header__link.is-active {
+    background: rgb(42 43 45 / 0.07);
+  }
+  .site-header__chev {
+    font-size: 1rem;
+    transition: transform var(--dur) var(--ease-out);
+  }
+  [aria-expanded='true'] > .site-header__chev {
+    transform: rotate(180deg);
+  }
+
+  /* Mega panel: anchored to the bar, full bar width */
+  .mega {
+    position: absolute;
+    top: calc(100% + 0.625rem);
+    left: 0;
+    right: 0;
+    display: grid;
+    grid-template-columns: minmax(14rem, 0.8fr) 2.6fr;
+    gap: 2rem;
+    padding: 1.75rem;
+    border-radius: var(--radius-xl);
+    /* Near-opaque: busy hero text must never show through the menu */
+    --glass-fill: rgb(251 248 243 / 0.97);
+    --glass-blur: 28px;
+    animation: mega-in var(--dur) var(--ease-out);
+  }
+  .mega[hidden] {
+    display: none;
+  }
+  @keyframes mega-in {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+  .mega__intro {
+    padding: 0.5rem;
+    color: #444;
+  }
+  .mega__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.375rem;
+  }
+  .mega__card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.5rem;
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    transition: background-color var(--dur-fast);
+  }
+  .mega__card:hover,
+  .mega__card[aria-current='page'] {
+    background: rgb(42 43 45 / 0.06);
+  }
+  .mega__card :global(img) {
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: var(--radius-md);
+    object-fit: cover;
+    flex: none;
+  }
+  .mega__title {
+    display: block;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .mega__blurb {
+    display: block;
+    margin-top: 0.125rem;
+    color: #444;
+    line-height: 1.4;
+  }
+
+  .site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .site-header__phone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding-inline: 0.5rem;
+    border-radius: var(--radius-pill);
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .site-header__menu-btn {
+    display: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--white);
+    font-size: 1.25rem;
+    cursor: pointer;
+  }
+  @media (max-width: 1180px) {
+    .site-header__phone-text {
+      display: none;
+    }
+  }
+  @media (max-width: 1023px) {
+    .site-header__nav {
+      display: none;
+    }
+    .site-header__menu-btn {
+      display: grid;
+    }
+  }
+  @media (max-width: 479px) {
+    .site-header :global(.site-header__book) {
+      display: none;
+    }
+  }
+
+  /* Full-screen glass menu */
+  .mobile-menu {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 1rem var(--gutter) 2rem;
+    border: 0;
+    background: rgb(42 43 45 / 0.86);
+    -webkit-backdrop-filter: blur(24px) saturate(150%);
+    backdrop-filter: blur(24px) saturate(150%);
+    color: var(--white);
+    overflow-y: auto;
+  }
+  .mobile-menu::backdrop {
+    background: transparent;
+  }
+  .mobile-menu[open] {
+    display: flex;
+    flex-direction: column;
+    animation: menu-in 0.5s var(--ease-out);
+  }
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+    }
+  }
+  .mobile-menu__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0.25rem 1.5rem 0.75rem;
+  }
+  .mobile-menu__close {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.12);
+    font-size: 1.375rem;
+    cursor: pointer;
+  }
+  .mobile-menu__nav {
+    flex: 1;
+    padding-inline: 0.75rem;
+  }
+  .mobile-menu__nav ul {
+    margin-top: 0.5rem;
+  }
+  .mobile-menu__nav a {
+    display: block;
+    padding-block: 0.375rem;
+    font-family: var(--font-serif);
+    font-size: clamp(1.625rem, 6vw, 2.25rem);
+    line-height: 1.2;
+    text-decoration: none;
+  }
+  .mobile-menu__small a {
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+  }
+  .mobile-menu[open] li {
+    animation: item-in 0.6s var(--ease-out) both;
+    animation-delay: calc(var(--i) * 35ms + 80ms);
+  }
+  @keyframes item-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+  .mobile-menu__foot {
+    margin-top: 2rem;
+    padding: 1.25rem 0.75rem 4.5rem;
+    border-top: 1px solid rgb(255 255 255 / 0.14);
+    color: var(--on-dark-muted);
+  }
+  :global(html.menu-open) {
+    overflow: hidden;
+  }
+</style>

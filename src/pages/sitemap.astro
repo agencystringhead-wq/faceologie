@@ -1,0 +1,73 @@
+---
+/** /sitemap/ : human-readable sitemap (the XML sitemap is separate). Lists every page and post. */
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import PageHero from '@/components/content/PageHero.astro';
+import { loadPage, allPosts } from '@/lib/pages';
+import { treatments, oncologyPages, practiceLinks } from '@/data/treatments';
+import { cardTitle } from '@/lib/blog';
+
+const { data } = await loadPage('sitemap');
+const posts = await allPosts();
+const groups = [
+  {
+    title: 'Treatments',
+    links: treatments.filter((t) => !t.noPage).map((t) => ({ label: t.title, href: t.href })),
+  },
+  { title: 'Oncology', links: oncologyPages.map((o) => ({ label: o.title, href: o.href })) },
+  {
+    title: 'Practice',
+    links: [
+      { label: 'Home', href: '/' },
+      ...practiceLinks,
+      { label: 'Dr. Fadi Constantine', href: '/team/dr-fadi-constantine/' },
+      { label: 'Dr. Jeff Krueger', href: '/team/dr-jeff-krueger/' },
+      { label: 'Privacy Policy', href: '/privacy-policy/' },
+    ],
+  },
+  { title: 'Blog', links: posts.map((p) => ({ label: cardTitle(p.data.h1), href: p.data.path })) },
+];
+---
+
+<SiteLayout title={data.metaTitle} description={data.metaDescription} crumbs={[{ label: 'Sitemap' }]}>
+  <PageHero title={data.h1} crumbs={[{ label: 'Sitemap' }]} bookingChip={false} />
+  <section class="section-y !pt-0">
+    <div class="container-x sitemap">
+      {groups.map((g) => (
+        <nav aria-label={g.title}>
+          <h2 class="h3">{g.title}</h2>
+          <ul class="mt-4">
+            {g.links.map((l) => (
+              <li>
+                <a href={l.href}>{l.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+    </div>
+  </section>
+</SiteLayout>
+
+<style>
+  .sitemap {
+    display: grid;
+    gap: 2.5rem;
+  }
+  @media (min-width: 768px) {
+    .sitemap {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1100px) {
+    .sitemap {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .sitemap a {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    color: var(--link);
+    text-underline-offset: 0.2em;
+  }
+</style>

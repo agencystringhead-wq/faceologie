@@ -1,0 +1,250 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://faceologie.com/oncology/life-coaching-and-resources/#breadcrumblist",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "@id": "https://faceologie.com/#listItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://faceologie.com/",
+            "nextItem": {
+              "@type": "ListItem",
+              "@id": "https://faceologie.com/oncology/#listItem",
+              "name": "Oncology"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "@id": "https://faceologie.com/oncology/#listItem",
+            "position": 2,
+            "name": "Oncology",
+            "item": "https://faceologie.com/oncology/",
+            "nextItem": {
+              "@type": "ListItem",
+              "@id": "https://faceologie.com/oncology/life-coaching-and-resources/#listItem",
+              "name": "Life Coaching and Resources"
+            },
+            "previousItem": {
+              "@type": "ListItem",
+              "@id": "https://faceologie.com/#listItem",
+              "name": "Home"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "@id": "https://faceologie.com/oncology/life-coaching-and-resources/#listItem",
+            "position": 3,
+            "name": "Life Coaching and Resources",
+            "previousItem": {
+              "@type": "ListItem",
+              "@id": "https://faceologie.com/oncology/#listItem",
+              "name": "Oncology"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://faceologie.com/oncology/life-coaching-and-resources/#faq",
+        "url": "https://faceologie.com/oncology/life-coaching-and-resources/",
+        "isPartOf": {
+          "@id": "https://faceologie.com/oncology/life-coaching-and-resources/#webpage"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does Faceologie provide life coaching services?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No, we do not offer life coaching as part of our core services, but we can connect you with experienced life coaches in Dallas who work with cancer patients."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I choose the right life coach?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Our team can provide a list of recommended coaches and discuss your needs to help you find the right match."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are these coaches experienced with cancer patients?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, the coaches we refer to specialize in working with cancer patients and have a compassionate, supportive approach."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "MedicalBusiness",
+        "@id": "https://faceologie.com/#localbusiness",
+        "name": "Faceologie",
+        "alternateName": "Faceologie Dallas Medical Spa & Skin Spa",
+        "description": "Dallas medical spa and skin spa supported by two board-certified plastic surgeons, offering injectables, PRP microneedling, dermaplaning, medical-grade skin care and oncology beauty care.",
+        "url": "https://faceologie.com/",
+        "telephone": "+14699494293",
+        "image": "https://faceologie.com/wp-content/uploads/2022/05/Natura-Beautiful-Results-Faceologie-Dallas-Cosmetic-Medical-Spa.jpg",
+        "logo": {
+          "@id": "https://faceologie.com/#organizationLogo"
+        },
+        "brand": {
+          "@id": "https://faceologie.com/#organization"
+        },
+        "parentOrganization": {
+          "@id": "https://faceologie.com/#organization"
+        },
+        "priceRange": "$$",
+        "currenciesAccepted": "USD",
+        "medicalSpecialty": "PlasticSurgery",
+        "isAcceptingNewPatients": true,
+        "address": {
+          "@type": "PostalAddress",
+          "@id": "https://faceologie.com/#postaladdress",
+          "streetAddress": "8220 Walnut Hill Ln #206",
+          "addressLocality": "Dallas",
+          "addressRegion": "TX",
+          "postalCode": "75231",
+          "addressCountry": "US"
+        },
+        "hasMap": "https://www.google.com/maps?cid=4432649330904554674",
+        "areaServed": {
+          "@type": "City",
+          "name": "Dallas",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Texas"
+          }
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday"
+            ],
+            "opens": "08:00",
+            "closes": "16:00"
+          }
+        ],
+        "availableService": [
+          {
+            "@type": "MedicalProcedure",
+            "@id": "https://faceologie.com/botox-dysport/#procedure",
+            "name": "Botox and Dysport Injections",
+            "url": "https://faceologie.com/botox-dysport/"
+          },
+          {
+            "@type": "MedicalProcedure",
+            "@id": "https://faceologie.com/juvederm/#procedure",
+            "name": "Juvéderm Dermal Filler",
+            "url": "https://faceologie.com/juvederm/"
+          },
+          {
+            "@type": "MedicalProcedure",
+            "@id": "https://faceologie.com/prp-microneedling/#procedure",
+            "name": "PRP Microneedling",
+            "url": "https://faceologie.com/prp-microneedling/"
+          },
+          {
+            "@type": "MedicalProcedure",
+            "@id": "https://faceologie.com/dermaplaning/#procedure",
+            "name": "Dermaplaning",
+            "url": "https://faceologie.com/dermaplaning/"
+          },
+          {
+            "@type": "Service",
+            "@id": "https://faceologie.com/oncology/#service",
+            "name": "Oncology beauty and wellness care",
+            "url": "https://faceologie.com/oncology/"
+          }
+        ]
+      },
+      {
+        "@type": "MedicalWebPage",
+        "@id": "https://faceologie.com/oncology/life-coaching-and-resources/#webpage",
+        "url": "https://faceologie.com/oncology/life-coaching-and-resources/",
+        "name": "Life Coaching & Support Resources | Faceologie Dallas",
+        "description": "Faceologie in Dallas points cancer patients to trusted Texas life coaching, therapy and support resources for the emotional side of treatment.",
+        "inLanguage": "en-US",
+        "isPartOf": {
+          "@id": "https://faceologie.com/#website"
+        },
+        "breadcrumb": {
+          "@id": "https://faceologie.com/oncology/life-coaching-and-resources/#breadcrumblist"
+        },
+        "datePublished": "2024-11-24T03:54:20+00:00",
+        "dateModified": "2026-10-27T14:03:53+00:00",
+        "about": {
+          "@id": "https://faceologie.com/oncology/life-coaching-and-resources/#service"
+        },
+        "audience": {
+          "@type": "Patient"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://faceologie.com/#organization",
+        "name": "Faceologie",
+        "description": "Dallas medical spa and skin spa supported by board-certified plastic surgeons.",
+        "url": "https://faceologie.com/",
+        "telephone": "+14699494293",
+        "logo": {
+          "@type": "ImageObject",
+          "@id": "https://faceologie.com/#organizationLogo",
+          "url": "https://faceologie.com/wp-content/uploads/2022/04/Logo.png",
+          "width": 272,
+          "height": 41,
+          "caption": "Faceologie"
+        },
+        "image": {
+          "@id": "https://faceologie.com/#organizationLogo"
+        },
+        "sameAs": [
+          "https://www.facebook.com/profile.php?id=100066870125031"
+        ],
+        "address": {
+          "@id": "https://faceologie.com/#postaladdress"
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://faceologie.com/oncology/life-coaching-and-resources/#service",
+        "name": "Life coaching and support resources for cancer patients",
+        "serviceType": "Oncology aesthetics and supportive beauty care",
+        "url": "https://faceologie.com/oncology/life-coaching-and-resources/",
+        "provider": {
+          "@id": "https://faceologie.com/#localbusiness"
+        },
+        "areaServed": {
+          "@type": "City",
+          "name": "Dallas"
+        },
+        "audience": {
+          "@type": "PeopleAudience",
+          "audienceType": "Chemotherapy and cancer patients"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://faceologie.com/#website",
+        "url": "https://faceologie.com/",
+        "name": "Faceologie",
+        "description": "Dallas Medical Spa & Skin Spa",
+        "inLanguage": "en-US",
+        "publisher": {
+          "@id": "https://faceologie.com/#organization"
+        }
+      }
+    ]
+  }
+]

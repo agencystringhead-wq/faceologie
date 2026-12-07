@@ -1,0 +1,302 @@
+---
+/**
+ * Treatment page template (one template, data-driven). Copy and FAQs come from the live page via the
+ * content collection; src/data/treatment-pages.ts says which live question fills which slot.
+ * Slots: hero (+ booking chip) → what it is → what it treats → how it works → what to expect (before /
+ * during / after) → who performs it → FAQ (remaining questions) → related treatments → booking (layout).
+ * No pricing block: none of the live treatment pages show prices.
+ */
+import { Picture } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import PageHero from './PageHero.astro';
+import Prose from './Prose.astro';
+import FaqSection from './FaqSection.astro';
+import WhoPerforms from './WhoPerforms.astro';
+import RelatedTreatments from './RelatedTreatments.astro';
+import Eyebrow from '../ui/Eyebrow.astro';
+import { loadPage } from '@/lib/pages';
+import { cleanAnswer } from '@/lib/clean-content.mjs';
+import { toBlocks } from '@/lib/prose';
+import { wpImageOrThrow } from '@/lib/images';
+import { ALT } from '@/data/alt-text';
+import { treatmentPages } from '@/data/treatment-pages';
+import { treatments } from '@/data/treatments';
+
+interface Props {
+  id: keyof typeof treatmentPages;
+}
+const cfg = treatmentPages[Astro.props.id]!;
+const { data, body } = await loadPage(cfg.id);
+const card = treatments.find((t) => t.slug === cfg.slug)!;
+
+const norm = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[®™’'"?.,:*()]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+const faqs = data.faqs.map((f) => ({ q: f.q.replace(/®®/g, '®'), a: cleanAnswer(f.a) }));
+const faq = (q: string) => {
+  const f = faqs.find((x) => norm(x.q) === norm(q));
+  if (!f) throw new Error(`${cfg.id}: question not found: ${q}`);
+  return f;
+};
+
+// Intro: body text before the first question heading. First heading (if any) is the tagline.
+const lines = body.split('\n');
+const qSet = new Set(faqs.map((f) => norm(f.q)));
+const firstQ = lines.findIndex((l) => /^#{1,6} /.test(l) && qSet.has(norm(l.replace(/^#+\s*/, ''))));
+const introLines = lines.slice(0, firstQ < 0 ? lines.length : firstQ);
+const taglineIdx = introLines.findIndex((l) => /^#{1,6} /.test(l));
+const tagline = taglineIdx >= 0 ? introLines[taglineIdx]!.replace(/^#+\s*/, '') : undefined;
+const introMd = introLines
+  .filter((_, i) => i !== taglineIdx)
+  .join('\n')
+  .trim();
+
+// "What it treats": list items under a body heading, or inside an FAQ answer.
+let treatsIntro = '';
+let treatsItems: string[];
+if (cfg.treats.from === 'body') {
+  const start = lines.findIndex((l) => norm(l.replace(/^#+\s*/, '')) === norm(cfg.treats.heading));
+  const rest = lines.slice(start + 1);
+  const stop = rest.findIndex((l) => /^#{1,6} /.test(l) || /^!\[/.test(l));
+  treatsItems = rest
+    .slice(0, stop < 0 ? undefined : stop)
+    .filter((l) => /^\s*(\d+\.|[-*])\s+/.test(l))
+    .map((l) => l.replace(/^\s*(\d+\.|[-*])\s+/, '').trim());
+} else {
+  const a = faq(cfg.treats.heading).a.split('\n');
+  treatsItems = a
+    .filter((l) => /^\s*(\d+\.|[-*])\s+/.test(l))
+    .map((l) => l.replace(/^\s*(\d+\.|[-*])\s+/, '').trim());
+  treatsIntro = a
+    .filter((l) => !/^\s*(\d+\.|[-*])\s+/.test(l))
+    .join('\n')
+    .trim();
+}
+
+const used = [cfg.whatIs, cfg.howItWorks, cfg.expect.before, cfg.expect.during, cfg.expect.after];
+if (cfg.treats.from === 'faq') used.push(cfg.treats.heading);
+const usedSet = new Set(used.map(norm));
+const remaining = faqs.filter((f) => !usedSet.has(norm(f.q)));
+
+const whatIs = faq(cfg.whatIs);
+const how = faq(cfg.howItWorks);
+const expect = [
+  { label: 'Before', icon: 'lucide:clipboard-list', ...faq(cfg.expect.before) },
+  { label: 'During', icon: 'lucide:sparkles', ...faq(cfg.expect.during) },
+  { label: 'After', icon: 'lucide:calendar-heart', ...faq(cfg.expect.after) },
+];
+const md = (s: string) => toBlocks(s, { topLevel: 3 }).blocks;
+const crumbLabel = card.title;
+---
+
+<SiteLayout
+  title={data.metaTitle}
+  description={data.metaDescription}
+  crumbs={[{ label: 'Treatments', href: '/#treatments-title' }, { label: crumbLabel }]}
+  faqs={faqs}
+>
+  <PageHero
+    title={data.h1}
+    eyebrow={tagline ?? 'Treatment'}
+    crumbs={[{ label: 'Treatments', href: '/#treatments-title' }, { label: crumbLabel }]}
+    image={wpImageOrThrow(cfg.heroImage)}
+    imageAlt={ALT[cfg.heroImage] ?? ''}
+    transitionName={`t-${cfg.slug}`}
+  >
+    <Prose blocks={md(introMd)} class="!max-w-none" />
+  </PageHero>
+
+  <!-- What it is -->
+  <section class="section-y !pt-0" aria-labelledby="what-title">
+    <div class:list={['container-x', cfg.sideImage ? 't-split t-split--media' : 't-single']}>
+      <div>
+        <Eyebrow>What it is</Eyebrow>
+        <h2 id="what-title" class="h2 mt-5" data-split>
+          {whatIs.q}
+        </h2>
+        <Prose blocks={md(whatIs.a)} class="mt-6" />
+      </div>
+      {cfg.sideImage && (
+        <figure class="t-split__media" data-clip>
+          <Picture
+            src={wpImageOrThrow(cfg.sideImage)}
+            alt={ALT[cfg.sideImage] ?? ''}
+            widths={[400, 600, 800]}
+            sizes="(min-width: 1024px) 36vw, 92vw"
+            formats={['avif', 'webp']}
+            loading="lazy"
+          />
+        </figure>
+      )}
+    </div>
+  </section>
+
+  <!-- What it treats -->
+  <section class="section-y surface-sand rounded-[var(--radius-2xl)]" aria-labelledby="treats-title">
+    <div class="container-x">
+      <Eyebrow>What it treats</Eyebrow>
+      <h2 id="treats-title" class="h2 mt-5 max-w-3xl" data-split>
+        {cfg.treats.title}
+      </h2>
+      {treatsIntro && <Prose blocks={md(treatsIntro)} class="mt-6" />}
+      <ul class="treats mt-10" data-reveal-group>
+        {treatsItems.map((t) => (
+          <li class="treats__item" data-reveal="stagger">
+            <Icon name="lucide:check" aria-hidden="true" />
+            <span>{t}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section-y" aria-labelledby="how-title">
+    <div class="container-x t-split">
+      <div>
+        <Eyebrow>How it works</Eyebrow>
+        <h2 id="how-title" class="h2 mt-5" data-split>
+          {how.q}
+        </h2>
+      </div>
+      <Prose blocks={md(how.a)} />
+    </div>
+  </section>
+
+  <!-- What to expect -->
+  <section
+    class="section-y surface-dark cursor-light rounded-[var(--radius-2xl)]"
+    aria-labelledby="expect-title"
+  >
+    <div class="container-x">
+      <Eyebrow>What to expect</Eyebrow>
+      <h2 id="expect-title" class="h2 mt-5" data-split>
+        Before, during and after
+      </h2>
+      <ol class="expect mt-10" data-reveal-group>
+        {expect.map((e) => (
+          <li class="glass glass--dark expect__card" data-reveal="stagger">
+            <p class="expect__label">
+              <Icon name={e.icon} aria-hidden="true" />
+              {e.label}
+            </p>
+            <h3 class="expect__q">{e.q}</h3>
+            <Prose blocks={md(e.a)} class="expect__a" />
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <WhoPerforms injectable={cfg.slug !== 'dermaplaning' && cfg.slug !== 'prp-microneedling'} />
+
+  <FaqSection items={remaining} title={`${crumbLabel} questions`} />
+
+  <RelatedTreatments exclude={cfg.slug} />
+</SiteLayout>
+
+<style>
+  .t-split {
+    display: grid;
+    gap: 2rem;
+  }
+  @media (min-width: 1024px) {
+    .t-split {
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .t-split--media {
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+    }
+  }
+  .t-single > div {
+    max-width: 50rem;
+  }
+  .t-split__media {
+    overflow: hidden;
+    border-radius: var(--radius-2xl);
+  }
+  .t-split__media :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+  .treats {
+    display: grid;
+    gap: 0.75rem;
+  }
+  @media (min-width: 640px) {
+    .treats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .treats {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .treats__item {
+    display: flex;
+    gap: 0.875rem;
+    align-items: flex-start;
+    padding: 1.25rem 1.375rem;
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    border: 1px solid var(--rule);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .treats__item :global(svg) {
+    flex: none;
+    margin-top: 0.125rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: 0.25rem;
+    border-radius: 50%;
+    background: var(--gradient-brand);
+    color: var(--ink);
+  }
+  .expect {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 1024px) {
+    .expect {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .expect__card {
+    padding: 1.75rem;
+    border-radius: var(--radius-xl);
+  }
+  .expect__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--brand-gold);
+  }
+  .expect__q {
+    margin-top: 0.75rem;
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--white);
+  }
+  .expect__card :global(.expect__a) {
+    margin-top: 1rem;
+    font-size: 1rem;
+    color: #ddd8d1;
+  }
+  .expect__card :global(.expect__a a) {
+    color: var(--white);
+  }
+</style>
