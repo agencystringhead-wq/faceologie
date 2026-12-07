@@ -54,7 +54,15 @@ const related = posts
   .slice(0, 3);
 ---
 
-<SiteLayout title={d.metaTitle} description={d.metaDescription}>
+<SiteLayout
+  title={d.metaTitle}
+  description={d.metaDescription}
+  crumbs={[{ label: 'Blog', href: '/blog/' }, { label: cardTitle(d.h1) }]}
+  faqs={faqs}
+  ogType="article"
+  published={d.published}
+  modified={d.modified}
+>
   <article data-pagefind-body data-pagefind-filter={`topic:${topic}`}>
     <header class="container-x post-head">
       <Breadcrumbs items={[{ label: 'Blog', href: '/blog/' }, { label: cardTitle(d.h1) }]} />

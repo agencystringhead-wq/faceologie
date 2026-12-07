@@ -11,7 +11,7 @@ import site from '@/data/site.json';
 const { data } = await loadPage('testimonial');
 ---
 
-<SiteLayout title={data.metaTitle} description={data.metaDescription}>
+<SiteLayout title={data.metaTitle} description={data.metaDescription} crumbs={[{ label: 'Testimonials' }]}>
   <PageHero title={data.h1} eyebrow="Patient reviews" crumbs={[{ label: 'Testimonials' }]}>
     <p>What patients say about their care at Faceologie, in their own words.</p>
   </PageHero>

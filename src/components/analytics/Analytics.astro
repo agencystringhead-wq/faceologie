@@ -1,0 +1,184 @@
+---
+/**
+ * Consent + analytics.
+ * - Renders nothing unless PUBLIC_GTM_ID is set (TODO(client): GTM container ID; GA4 is configured inside GTM).
+ * - Google Consent Mode v2: everything denied by default. Nothing loads until the visitor accepts.
+ * - On accept, GTM is injected as a Partytown script (runs in a web worker, off the main thread).
+ * - Events: clicks on [data-track] (book_click, call_click, ...), JotForm opens and submissions are pushed to
+ *   dataLayer whether or not consent was given; GTM only reads them once it's loaded with consent.
+ */
+const gtmId = import.meta.env.PUBLIC_GTM_ID as string | undefined;
+---
+
+{gtmId && (
+  <>
+    <script is:inline define:vars={{ gtmId }}>
+      window.dataLayer = window.dataLayer || [];
+      // gtag must push the real Arguments object; GTM ignores plain arrays.
+      window.gtag = function () {
+        // eslint-disable-next-line prefer-rest-params
+        window.dataLayer.push(arguments);
+      };
+      window.gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        wait_for_update: 500,
+      });
+      window.__flGtmId = gtmId;
+    </script>
+    <div class="consent glass glass--dark" role="region" aria-label="Cookie consent" data-consent hidden>
+      <p>
+        We use analytics cookies to understand how visitors use this site. No data is collected unless you
+        accept. <a href="/privacy-policy/">Privacy policy</a>
+      </p>
+      <div class="consent__actions">
+        <button type="button" class="consent__btn" data-consent-choice="denied">
+          Decline
+        </button>
+        <button type="button" class="consent__btn consent__btn--accept" data-consent-choice="granted">
+          Accept
+        </button>
+      </div>
+    </div>
+  </>
+)}
+
+<script>
+  declare global {
+    interface Window {
+      dataLayer?: unknown[];
+      gtag?: (...args: unknown[]) => void;
+      __flGtmId?: string;
+      __flGtmLoaded?: boolean;
+    }
+  }
+  const KEY = 'fl-consent';
+  const read = () => {
+    try {
+      return localStorage.getItem(KEY);
+    } catch {
+      return null;
+    }
+  };
+  const write = (v: string) => {
+    try {
+      localStorage.setItem(KEY, v);
+    } catch {
+      /* private mode: choice lasts for this page only */
+    }
+  };
+  const push = (o: Record<string, unknown>) => (window.dataLayer ??= []).push(o);
+
+  function loadGtm() {
+    const id = window.__flGtmId;
+    if (!id || window.__flGtmLoaded) return;
+    window.__flGtmLoaded = true;
+    push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+    const s = document.createElement('script');
+    s.type = 'text/partytown';
+    s.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(id)}`;
+    document.head.appendChild(s);
+    window.dispatchEvent(new CustomEvent('ptupdate'));
+  }
+
+  function grant() {
+    window.gtag?.('consent', 'update', { analytics_storage: 'granted' });
+    loadGtm();
+  }
+
+  function initConsent() {
+    const banner = document.querySelector<HTMLElement>('[data-consent]');
+    if (!banner || !window.__flGtmId) return;
+    const choice = read();
+    if (choice === 'granted') grant();
+    else if (!choice) banner.hidden = false;
+    banner.querySelectorAll<HTMLButtonElement>('[data-consent-choice]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const v = b.dataset.consentChoice!;
+        write(v);
+        banner.hidden = true;
+        if (v === 'granted') grant();
+      }),
+    );
+  }
+
+  // Event tracking (delegated, so it survives View Transition swaps)
+  if (!(window as Window & { __flTrack?: boolean }).__flTrack) {
+    (window as Window & { __flTrack?: boolean }).__flTrack = true;
+    document.addEventListener('click', (e) => {
+      const el = (e.target as Element | null)?.closest<HTMLElement>('[data-track]');
+      if (!el) return;
+      push({
+        event: el.dataset.track,
+        link_url: el.getAttribute('href') ?? undefined,
+        page_path: location.pathname,
+      });
+    });
+    window.addEventListener('fl:track', (e) =>
+      push({ ...(e as CustomEvent).detail, page_path: location.pathname }),
+    );
+    // JotForm submissions. TODO: confirm the message JotForm sends for these forms in GTM preview.
+    window.addEventListener('message', (e) => {
+      if (!e.origin.includes('jotform')) return;
+      const d = typeof e.data === 'string' ? e.data : JSON.stringify(e.data ?? '');
+      if (/submission-completed|form-submit|submitted/i.test(d))
+        push({ event: 'form_submit', page_path: location.pathname });
+    });
+  }
+  document.addEventListener('astro:page-load', () => {
+    initConsent();
+    if (window.__flGtmLoaded)
+      push({ event: 'page_view', page_path: location.pathname, page_title: document.title });
+  });
+</script>
+
+<style>
+  .consent {
+    position: fixed;
+    left: 50%;
+    bottom: max(5.5rem, calc(env(safe-area-inset-bottom) + 5.5rem));
+    z-index: 60;
+    transform: translateX(-50%);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    width: min(calc(100% - 1.5rem), 44rem);
+    padding: 1.125rem 1.25rem;
+    border-radius: var(--radius-xl);
+  }
+  @media (min-width: 960px) {
+    .consent {
+      bottom: 1.5rem;
+    }
+  }
+  .consent[hidden] {
+    display: none;
+  }
+  .consent p {
+    flex: 1 1 18rem;
+    color: #ddd8d1;
+  }
+  .consent a {
+    color: var(--white);
+  }
+  .consent__actions {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .consent__btn {
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgb(255 255 255 / 0.3);
+    color: var(--white);
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .consent__btn--accept {
+    border-color: transparent;
+    background: var(--gradient-cta);
+  }
+</style>

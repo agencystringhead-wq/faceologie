@@ -1,9 +1,9 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
-import sitemap from '@astrojs/sitemap';
 import icon from 'astro-icon';
 import tailwindcss from '@tailwindcss/vite';
+import partytown from '@astrojs/partytown';
 
 export default defineConfig({
   site: 'https://faceologie.com',
@@ -14,7 +14,8 @@ export default defineConfig({
   integrations: [
     mdx(),
     icon({ include: { lucide: ['*'] } }),
-    sitemap({ filter: (page) => !page.includes('/styleguide/') }),
+    // GTM/GA4 run in a web worker after consent (src/components/analytics/Analytics.astro)
+    partytown({ config: { forward: ['dataLayer.push'] } }),
   ],
   vite: { plugins: [tailwindcss()] },
 });

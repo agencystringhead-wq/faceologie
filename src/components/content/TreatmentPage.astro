@@ -93,7 +93,12 @@ const md = (s: string) => toBlocks(s, { topLevel: 3 }).blocks;
 const crumbLabel = card.title;
 ---
 
-<SiteLayout title={data.metaTitle} description={data.metaDescription}>
+<SiteLayout
+  title={data.metaTitle}
+  description={data.metaDescription}
+  crumbs={[{ label: 'Treatments', href: '/#treatments-title' }, { label: crumbLabel }]}
+  faqs={faqs}
+>
   <PageHero
     title={data.h1}
     eyebrow={tagline ?? 'Treatment'}

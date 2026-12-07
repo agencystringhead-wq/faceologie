@@ -12,7 +12,12 @@ import site from '@/data/site.json';
 const { data } = await loadPage('new-patient');
 ---
 
-<SiteLayout title={data.metaTitle} description={data.metaDescription} booking={false}>
+<SiteLayout
+  title={data.metaTitle}
+  description={data.metaDescription}
+  booking={false}
+  crumbs={[{ label: 'New Patient' }]}
+>
   <PageHero
     title="New Patient Information"
     eyebrow="New patients"

@@ -57,7 +57,7 @@ const bios = members.map((m, i) => {
 const [tagline, ...introRest] = intro.split('\n');
 ---
 
-<SiteLayout title={data.metaTitle} description={data.metaDescription}>
+<SiteLayout title={data.metaTitle} description={data.metaDescription} crumbs={[{ label: 'Team' }]}>
   <PageHero title={data.h1} eyebrow={tagline} crumbs={[{ label: 'Team' }]}>
     <p>{introRest.join(' ').replace(/\s+/g, ' ').trim()}</p>
   </PageHero>
