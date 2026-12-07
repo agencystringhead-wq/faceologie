@@ -1,0 +1,94 @@
+---
+/**
+ * "How a visit works": 3 steps. The parent carries data-pin-steps so heading + steps pin together (GSAP);
+ * a plain stacked list everywhere else and for reduced motion.
+ * Copy is assembled from facts already on the live site (home FAQs, about copy, products FAQ).
+ */
+import site from '@/data/site.json';
+
+const steps = [
+  {
+    n: '01',
+    title: 'Consultation',
+    body: 'Following Texas Medical Board guidelines, new patients having neurotoxin or dermal filler treatments meet with one of our board-certified plastic surgeons first.',
+  },
+  {
+    n: '02',
+    title: 'Your treatment plan',
+    body: 'Your plan fits your face and your goals. Treatments are carried out by Lisa Bauer, RMA, our clinical injector and skin care specialist. Her goal is balance, never the over-injected look.',
+  },
+  {
+    n: '03',
+    title: 'Aftercare and follow-up',
+    body: `We help you choose medical-grade skin care that suits your skin and your treatments. Questions after your visit? Call ${site.phone.display} and our team will get back to you.`,
+  },
+];
+---
+
+<div class="steps">
+  <ol class="steps__list">
+    {steps.map((s) => (
+      <li class="steps__item" data-step>
+        <span class="steps__n" aria-hidden="true">
+          {s.n}
+        </span>
+        <div>
+          <h3 class="steps__title">{s.title}</h3>
+          <p class="steps__body">{s.body}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .steps__list {
+    display: grid;
+    gap: 1rem;
+    counter-reset: step;
+  }
+  .steps__item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.25rem 1.75rem;
+    padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+    border-radius: var(--radius-2xl);
+    background: var(--surface-raised);
+    border: 1px solid var(--rule);
+  }
+  .steps__n {
+    font-family: var(--font-serif);
+    font-size: clamp(2.5rem, 1.8rem + 2.5vw, 4.5rem);
+    line-height: 0.9;
+    background: var(--gradient-brand);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .steps__title {
+    font-family: var(--font-serif);
+    font-size: var(--step-h3);
+    font-weight: 400;
+    color: var(--text);
+  }
+  .steps__body {
+    margin-top: 0.75rem;
+    max-width: 40rem;
+    color: var(--text-muted);
+  }
+  /* When pinned (desktop + motion), the three steps stack in one spot and cross-fade. */
+  @media (min-width: 1024px) and (min-height: 640px) {
+    :global(.motion-ok) .steps__list {
+      display: grid;
+      grid-template-areas: 'stack';
+    }
+    :global(.motion-ok) .steps__item {
+      grid-area: stack;
+      transform-origin: top center;
+    }
+    :global(.motion-ok) .steps__item:not(:first-child) {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+</style>

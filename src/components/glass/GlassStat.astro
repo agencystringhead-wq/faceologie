@@ -1,0 +1,84 @@
+---
+/**
+ * Glass stat chip. Only for real, verified numbers: pass `value` + `label`.
+ * `count` animates the number (motion/counter.ts) when it is a plain number.
+ * Omit `value` to render a label-only credential chip (e.g. "Board-certified plastic surgeons").
+ */
+import { Icon } from 'astro-icon/components';
+import GlassPanel from './GlassPanel.astro';
+
+interface Props {
+  value?: string;
+  label: string;
+  icon?: string;
+  variant?: 'auto' | 'light' | 'dark';
+  count?: boolean;
+  class?: string;
+}
+const { value, label, icon, variant = 'dark', count = false, class: className } = Astro.props;
+const numeric = value?.match(/^([^\d]*)([\d.]+)(.*)$/);
+---
+
+<GlassPanel variant={variant} radius="lg" padding="none" class:list={['glass-stat', className]}>
+  {icon && (
+    <span class="glass-stat__icon" aria-hidden="true">
+      <Icon name={icon} />
+    </span>
+  )}
+  <div>
+    {value && (
+      <p class="glass-stat__value">
+        {count && numeric ? (
+          <>
+            {numeric[1]}
+            <span data-counter={numeric[2]}>{numeric[2]}</span>
+            {numeric[3]}
+          </>
+        ) : (
+          value
+        )}
+      </p>
+    )}
+    <p class:list={['glass-stat__label', !value && 'glass-stat__label--solo']}>{label}</p>
+  </div>
+</GlassPanel>
+
+<style>
+  .glass-stat {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 0.875rem 1.25rem 0.875rem 0.875rem;
+    --glass-blur: 18px;
+  }
+  .glass-stat__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--gradient-brand);
+    color: var(--ink);
+    font-size: 1.25rem;
+  }
+  .glass-stat__value {
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--glass-text);
+    font-variant-numeric: tabular-nums;
+  }
+  .glass-stat__label {
+    margin-top: 0.25rem;
+    font-size: 1rem;
+    line-height: 1.3;
+    color: var(--glass-muted);
+  }
+  .glass-stat__label--solo {
+    margin-top: 0;
+    color: var(--glass-text);
+    font-weight: 500;
+  }
+</style>

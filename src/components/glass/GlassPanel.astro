@@ -1,0 +1,49 @@
+---
+/**
+ * Base liquid-glass surface. Every other Glass* component builds on the same .glass recipe
+ * (see src/styles/global.css). `refract` adds the Chromium-only SVG displacement edge.
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'div'> {
+  as?: 'div' | 'section' | 'aside' | 'article' | 'li' | 'nav' | 'header';
+  variant?: 'auto' | 'light' | 'dark';
+  radius?: 'md' | 'lg' | 'xl' | '2xl' | 'pill';
+  padding?: 'none' | 'sm' | 'md' | 'lg';
+  refract?: boolean;
+  tinted?: boolean;
+}
+const {
+  as: Tag = 'div',
+  variant = 'auto',
+  radius = 'xl',
+  padding = 'md',
+  refract = false,
+  tinted = false,
+  class: className,
+  ...rest
+} = Astro.props;
+const radii = {
+  md: 'rounded-md',
+  lg: 'rounded-lg',
+  xl: 'rounded-xl',
+  '2xl': 'rounded-2xl',
+  pill: 'rounded-full',
+};
+const pads = { none: '', sm: 'p-4', md: 'p-6 sm:p-7', lg: 'p-8 sm:p-10' };
+---
+
+<Tag
+  {...rest}
+  class:list={[
+    'glass',
+    `glass--${variant}`,
+    refract && 'glass--refract',
+    tinted && 'glass--tinted',
+    radii[radius],
+    pads[padding],
+    className,
+  ]}
+>
+  <slot />
+</Tag>

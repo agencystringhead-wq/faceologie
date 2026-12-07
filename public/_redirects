@@ -1,0 +1,41 @@
+# Cloudflare Pages redirects. Old WordPress URLs -> new URLs, all 301. Goal: zero 404s from old URLs.
+# Every live page and post keeps its exact URL, so only non-content WordPress URLs need rules.
+
+# Carried over from the live site (WordPress redirect)
+/botox-benefits-results-and-questions-to-ask-from-your-doctors/   /botox-questions-to-ask-your-plastic-surgeon/   301
+/botox-benefits-results-and-questions-to-ask-from-your-doctors    /botox-questions-to-ask-your-plastic-surgeon/   301
+
+# WordPress guessed this one on the live site; send it to Lisa's bio instead of the article
+/team/lisa-bauer/    /team/#lisa-bauer    301
+/team/lisa-bauer     /team/#lisa-bauer    301
+
+# Archives (DECISION PENDING: keep /category/blogs/ as its own page, or redirect? Default: redirect to /blog/)
+/category/blogs/           /blog/    301
+/category/blogs/*          /blog/    301
+/category/uncategorized/   /blog/    301
+/category/uncategorized/*  /blog/    301
+/tag/botox-treatments/     /blog/    301
+/tag/*                     /blog/    301
+/blog/page/*               /blog/    301
+/author/*                  /team/    301
+
+# Feeds and old sitemaps
+/feed/                 /rss.xml          301
+/feed                  /rss.xml          301
+/*/feed/               /rss.xml          301
+/comments/feed/        /rss.xml          301
+/sitemap.rss           /rss.xml          301
+/wp-sitemap.xml        /sitemap.xml      301
+/sitemap_index.xml     /sitemap.xml      301
+/page-sitemap.xml      /sitemap.xml      301
+/post-sitemap.xml      /sitemap.xml      301
+/category-sitemap.xml  /sitemap.xml      301
+/post_tag-sitemap.xml  /sitemap.xml      301
+/news-sitemap.xml      /sitemap.xml      301
+/video-sitemap.xml     /sitemap.xml      301
+
+# WordPress system URLs
+/wp-admin/*        /    301
+/wp-login.php      /    301
+/xmlrpc.php        /    301
+/wp-json/*         /    301

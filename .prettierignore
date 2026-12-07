@@ -1,0 +1,8 @@
+dist
+.astro
+.scrape
+.playwright-mcp
+src/content
+docs/schema-snapshot
+package-lock.json
+public/fonts

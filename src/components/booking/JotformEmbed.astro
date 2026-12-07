@@ -1,0 +1,59 @@
+---
+/** Any JotForm, loaded only when the visitor asks for it (button). Resizes to the form's reported height. */
+import Button from '../ui/Button.astro';
+import GlassPanel from '../glass/GlassPanel.astro';
+
+interface Props {
+  formId: string;
+  title: string;
+  label: string;
+  note?: string;
+  track: string;
+}
+const { formId, title, label, note, track } = Astro.props;
+---
+
+<div class="jf" data-jf={formId} data-jf-title={title} data-jf-track={track}>
+  <GlassPanel variant="auto" class="jf__placeholder">
+    <p class="h4">{title}</p>
+    {note && <p class="muted mt-2">{note}</p>}
+    <Button type="button" class="mt-6" data-jf-load track={track}>
+      {label}
+    </Button>
+  </GlassPanel>
+</div>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLElement>('[data-jf]').forEach((wrap) => {
+      wrap.querySelector('[data-jf-load]')?.addEventListener(
+        'click',
+        () => {
+          const f = document.createElement('iframe');
+          f.src = `https://form.jotform.com/${wrap.dataset.jf}`;
+          f.title = wrap.dataset.jfTitle ?? 'Form';
+          f.className = 'jf__frame';
+          f.setAttribute('allow', 'geolocation; microphone; camera; fullscreen');
+          window.addEventListener('message', (e) => {
+            if (typeof e.data !== 'string' || !e.origin.includes('jotform')) return;
+            const [cmd, val] = e.data.split(':');
+            if (cmd === 'setHeight' && val) f.style.height = `${parseInt(val, 10) + 20}px`;
+          });
+          wrap.replaceChildren(f);
+          f.focus();
+        },
+        { once: true },
+      );
+    });
+  });
+</script>
+
+<style>
+  .jf :global(.jf__frame) {
+    width: 100%;
+    min-height: 48rem;
+    border: 0;
+    border-radius: var(--radius-xl);
+    background: var(--white);
+  }
+</style>

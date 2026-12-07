@@ -1,0 +1,64 @@
+---
+/** Styleguide helper: renders the same markup on a light (cream) and a dark (ink) surface. */
+interface Props {
+  title: string;
+  note?: string;
+  stack?: boolean;
+}
+const { title, note, stack = false } = Astro.props;
+const html = await Astro.slots.render('default');
+---
+
+<section class="sg-block" aria-labelledby={`sg-${title.toLowerCase().replace(/\W+/g, '-')}`}>
+  <div class="sg-block__head">
+    <h3 id={`sg-${title.toLowerCase().replace(/\W+/g, '-')}`} class="h4">
+      {title}
+    </h3>
+    {note && <p class="text-fg-muted">{note}</p>}
+  </div>
+  <div class:list={['sg-block__grid', stack && 'sg-block__grid--stack']}>
+    <div class="surface-cream sg-pane">
+      <p class="sg-pane__label">Light</p>
+      <Fragment set:html={html} />
+    </div>
+    <div class="surface-dark sg-pane cursor-light">
+      <p class="sg-pane__label">Dark</p>
+      <Fragment set:html={html} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .sg-block {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .sg-block__head {
+    display: grid;
+    gap: 0.25rem;
+  }
+  .sg-block__grid {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 1024px) {
+    .sg-block__grid:not(.sg-block__grid--stack) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .sg-pane {
+    position: relative;
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--rule);
+    overflow: hidden;
+  }
+  .sg-pane__label {
+    margin-bottom: 1.25rem;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+</style>

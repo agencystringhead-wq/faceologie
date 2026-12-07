@@ -1,0 +1,80 @@
+---
+/**
+ * Interactive glass card (testimonials, hours card, FAQ items, hover labels).
+ * When href is set the whole card is one link; the title is the accessible name.
+ */
+import GlassPanel from './GlassPanel.astro';
+
+interface Props {
+  variant?: 'auto' | 'light' | 'dark';
+  href?: string;
+  eyebrow?: string;
+  title?: string;
+  headingLevel?: 'h2' | 'h3' | 'h4';
+  class?: string;
+  refract?: boolean;
+}
+const {
+  variant = 'auto',
+  href,
+  eyebrow,
+  title,
+  headingLevel: H = 'h3',
+  class: className,
+  refract = false,
+} = Astro.props;
+---
+
+<GlassPanel
+  variant={variant}
+  refract={refract}
+  class:list={['glass-card', href && 'glass-card--link', className]}
+>
+  {eyebrow && <p class="eyebrow-text mb-3">{eyebrow}</p>}
+  {title && (
+    <H class="h4 mb-2">
+      {href ? (
+        <a href={href} class="glass-card__link">
+          {title}
+        </a>
+      ) : (
+        title
+      )}
+    </H>
+  )}
+  <div class="muted">
+    <slot />
+  </div>
+  <slot name="footer" />
+</GlassPanel>
+
+<style>
+  .glass-card {
+    transition:
+      transform var(--dur) var(--ease-out),
+      box-shadow var(--dur) var(--ease-out);
+  }
+  .glass-card--link:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      var(--shadow-lift),
+      inset 0 1px 0 0 var(--glass-highlight);
+  }
+  .glass-card__link {
+    text-decoration: none;
+  }
+  /* Stretch the link over the whole card */
+  .glass-card__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .glass-card__link:focus-visible {
+    outline: none;
+  }
+  .glass-card:has(.glass-card__link:focus-visible) {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+</style>

@@ -1,0 +1,194 @@
+---
+/**
+ * Shared booking block, id="contact-us" (same anchor every live "Book Now" uses).
+ * JotForm 221523844965058 loads only on interaction: clicking any #contact-us link, the
+ * "Open the booking form" button, or focusing into the section. Nothing loads on page view.
+ */
+import { Icon } from 'astro-icon/components';
+import Button from '../ui/Button.astro';
+import Eyebrow from '../ui/Eyebrow.astro';
+import GlassPanel from '../glass/GlassPanel.astro';
+import MapEmbed from './MapEmbed.astro';
+import site from '@/data/site.json';
+
+interface Props {
+  formId?: string;
+  heading?: string;
+}
+const { formId = site.booking.onPageFormId, heading = 'Book your consultation' } = Astro.props;
+---
+
+<section id="contact-us" class="booking surface-dark cursor-light section-y" aria-labelledby="booking-title">
+  <div class="booking__glow" aria-hidden="true"></div>
+  <div class="container-x booking__grid">
+    <div class="booking__copy">
+      <Eyebrow>Visit Faceologie</Eyebrow>
+      <h2 id="booking-title" class="h2 mt-5">
+        {heading}
+      </h2>
+      <p class="lead mt-5 max-w-lg">
+        Call{' '}
+        <a class="text-link" href={`tel:${site.phone.tel}`} data-track="call_click">
+          {site.phone.display}
+        </a>{' '}
+        or send us a message and our team will get back to you to schedule your visit. New patients can fill
+        out the{' '}
+        <a class="text-link" href="/new-patient/">
+          patient information form
+        </a>{' '}
+        before their first visit.
+      </p>
+
+      <div class="booking__form" data-jotform data-form-id={formId}>
+        <GlassPanel variant="dark" class="booking__form-placeholder">
+          <p class="h4">Request an appointment</p>
+          <p class="muted mt-2">The secure booking form opens right here.</p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <Button type="button" data-jotform-load track="book_form_open">
+              Open the booking form
+            </Button>
+            <Button
+              href={`tel:${site.phone.tel}`}
+              variant="secondary"
+              iconLeft="lucide:phone"
+              track="call_click"
+            >
+              Call instead
+            </Button>
+          </div>
+        </GlassPanel>
+      </div>
+    </div>
+
+    <div class="booking__aside">
+      <GlassPanel variant="dark" class="booking__hours">
+        <ul class="booking__facts">
+          <li>
+            <Icon name="lucide:map-pin" aria-hidden="true" />
+            <span>
+              <strong>Address</strong>
+              <br />
+              {site.address.street}
+              <br />
+              {site.address.city}, {site.address.region} {site.address.postalCode}
+            </span>
+          </li>
+          <li>
+            <Icon name="lucide:clock-3" aria-hidden="true" />
+            <span>
+              <strong>Hours</strong>
+              <br />
+              {site.hours.display}
+            </span>
+          </li>
+          <li>
+            <Icon name="lucide:phone" aria-hidden="true" />
+            <span>
+              <strong>Phone</strong>
+              <br />
+              <a href={`tel:${site.phone.tel}`} data-track="call_click">
+                {site.phone.display}
+              </a>
+            </span>
+          </li>
+        </ul>
+      </GlassPanel>
+      <MapEmbed class="mt-4" />
+    </div>
+  </div>
+</section>
+
+<script>
+  function loadJotform(wrap: HTMLElement) {
+    if (wrap.dataset.loaded) return;
+    wrap.dataset.loaded = '1';
+    const id = wrap.dataset.formId;
+    const f = document.createElement('iframe');
+    f.src = `https://form.jotform.com/${id}`;
+    f.title = 'Faceologie appointment request form';
+    f.className = 'booking__iframe';
+    f.setAttribute('allow', 'geolocation; microphone; camera; fullscreen');
+    f.loading = 'eager';
+    // JotForm posts its height; resize to fit so there's no inner scrollbar.
+    window.addEventListener('message', (e) => {
+      if (typeof e.data !== 'string' || !e.origin.includes('jotform')) return;
+      const [cmd, val] = e.data.split(':');
+      if (cmd === 'setHeight' && val) f.style.height = `${parseInt(val, 10) + 20}px`;
+    });
+    wrap.replaceChildren(f);
+    window.dispatchEvent(new CustomEvent('fl:track', { detail: { event: 'book_form_loaded', formId: id } }));
+  }
+
+  function init() {
+    const wrap = document.querySelector<HTMLElement>('[data-jotform]');
+    if (!wrap) return;
+    wrap.querySelector('[data-jotform-load]')?.addEventListener('click', () => loadJotform(wrap));
+    // Any Book link to #contact-us loads the form as it scrolls there.
+    document
+      .querySelectorAll<HTMLAnchorElement>('a[href="#contact-us"]')
+      .forEach((a) => a.addEventListener('click', () => loadJotform(wrap)));
+    if (location.hash === '#contact-us') loadJotform(wrap);
+  }
+  document.addEventListener('astro:page-load', init);
+</script>
+
+<style>
+  .booking {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+    scroll-margin-top: 5rem;
+  }
+  .booking__glow {
+    position: absolute;
+    width: 42rem;
+    height: 42rem;
+    left: -12rem;
+    top: -16rem;
+    background: var(--gradient-glow);
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  .booking__grid {
+    position: relative;
+    display: grid;
+    gap: 3rem;
+  }
+  @media (min-width: 1024px) {
+    .booking__grid {
+      grid-template-columns: 1.25fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+  }
+  .booking__form {
+    margin-top: 2.5rem;
+  }
+  .booking :global(.booking__iframe) {
+    width: 100%;
+    min-height: 40rem;
+    border: 0;
+    border-radius: var(--radius-xl);
+    background: var(--white);
+  }
+  .booking__facts {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .booking__facts li {
+    display: flex;
+    gap: 0.875rem;
+  }
+  .booking__facts :global(svg) {
+    flex: none;
+    margin-top: 0.25rem;
+    font-size: 1.25rem;
+    color: var(--brand-gold);
+  }
+  .booking__facts strong {
+    color: var(--white);
+  }
+  .booking__facts a {
+    color: var(--white);
+  }
+</style>

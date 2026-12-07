@@ -1,0 +1,55 @@
+---
+/** FAQ block: heading + accordion. Items are the page's own visible Q&As (FAQPage schema reads the same list). */
+import SectionHeading from '../ui/SectionHeading.astro';
+import Accordion from '../ui/Accordion.astro';
+import site from '@/data/site.json';
+
+interface Props {
+  items: { q: string; a: string }[];
+  title?: string;
+  surface?: 'sand' | 'cream';
+  name?: string;
+}
+const { items, title = 'Frequently asked questions', surface = 'sand', name = 'faq' } = Astro.props;
+---
+
+{items.length > 0 && (
+  <section class:list={['section-y', `surface-${surface}`, 'faq-section']} aria-labelledby={`${name}-title`}>
+    <div class="container-x faq-section__grid">
+      <div class="faq-section__head">
+        <SectionHeading eyebrow="FAQ">
+          <span id={`${name}-title`}>{title}</span>
+        </SectionHeading>
+        <p class="mt-6">
+          Still wondering? Call{' '}
+          <a class="text-link" href={`tel:${site.phone.tel}`} data-track="call_click">
+            {site.phone.display}
+          </a>
+          .
+        </p>
+      </div>
+      <Accordion items={items} variant="light" name={name} />
+    </div>
+  </section>
+)}
+
+<style>
+  .faq-section {
+    border-radius: var(--radius-2xl);
+  }
+  .faq-section__grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+  @media (min-width: 1024px) {
+    .faq-section__grid {
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .faq-section__head {
+      position: sticky;
+      top: 7rem;
+    }
+  }
+</style>

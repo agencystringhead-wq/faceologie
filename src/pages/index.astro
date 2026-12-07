@@ -1,0 +1,920 @@
+---
+/**
+ * Home. Section rhythm follows the brief: hero, credentials, about, treatments, concerns, oncology,
+ * why Faceologie, how a visit works, results (flagged), testimonials, team, FAQ, journal, booking.
+ * Copy is the live home page's unless noted; new connective lines are marked "new copy" in comments.
+ */
+import { getEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import Hero from '@/components/home/Hero.astro';
+import ConcernChooser from '@/components/home/ConcernChooser.astro';
+import VisitSteps from '@/components/home/VisitSteps.astro';
+import BeforeAfter from '@/components/home/BeforeAfter.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import Eyebrow from '@/components/ui/Eyebrow.astro';
+import Button from '@/components/ui/Button.astro';
+import TreatmentCard from '@/components/ui/TreatmentCard.astro';
+import Accordion from '@/components/ui/Accordion.astro';
+import Marquee from '@/components/ui/Marquee.astro';
+import { treatments, oncologyPages } from '@/data/treatments';
+import { testimonials } from '@/data/testimonials';
+import site from '@/data/site.json';
+import { FEATURES } from '@/config/features';
+import { wpImageOrThrow } from '@/lib/images';
+import { latestPosts, postCover, postUrl, formatDate, cardTitle } from '@/lib/blog';
+
+import logoAsps from '@/assets/wp/2022/05/ASPS.png';
+import logoAsaps from '@/assets/wp/2022/06/Member-Of-American-Society-For-Aesthetic-Plastic-Surgery.png';
+import logoAbps from '@/assets/wp/2022/06/American-Board-Plastic-Surgery.png';
+import logoUtsw from '@/assets/wp/2022/05/South-Western.png';
+import logoVandy from '@/assets/wp/2022/05/Vanderbilt-University.png';
+import logoUtmb from '@/assets/wp/2022/05/UTMB.png';
+import logoMeeth from '@/assets/wp/2022/05/North-ShoreLIJ.png';
+import aboutImg from '@/assets/wp/2022/05/Natura-Beautiful-Results-Faceologie-Dallas-Cosmetic-Medical-Spa.jpg';
+import whyImg from '@/assets/wp/2022/04/Beautiful-Solution-Ever-Skin-Type.jpg';
+import oncologyImg from '@/assets/wp/2024/12/oncology.jpg';
+import drConstantine from '@/assets/wp/2022/05/Dr-Fadi-Constantine-Faceologie-Team.jpg';
+import drKrueger from '@/assets/wp/2022/10/Dr-Jeff-Krueger-Faceology-Black-White.jpg';
+import lisaBauer from '@/assets/wp/2023/09/Lisa-Bauer-RMA-Faceologie.jpg';
+
+const home = await getEntry('pages', 'home');
+if (!home) throw new Error('home content missing');
+const { metaTitle, metaDescription, faqs } = home.data;
+const posts = await latestPosts(3);
+
+const logos = [
+  { src: logoAsps, alt: 'American Society of Plastic Surgeons', href: 'https://www.plasticsurgery.org/' },
+  {
+    src: logoAsaps,
+    alt: 'Member of the American Society for Aesthetic Plastic Surgery',
+    href: 'https://www.theaestheticsociety.org/',
+  },
+  { src: logoAbps, alt: 'American Board of Plastic Surgery', href: 'https://www.abplasticsurgery.org/' },
+  { src: logoUtsw, alt: 'UT Southwestern Medical Center', href: 'https://www.utsouthwestern.edu/' },
+  { src: logoVandy, alt: 'Vanderbilt University', href: 'https://www.vanderbilt.edu/' },
+  { src: logoUtmb, alt: 'University of Texas Medical Branch', href: 'https://www.utmb.edu/' },
+  {
+    src: logoMeeth,
+    alt: 'Manhattan Eye, Ear and Throat Hospital, Northwell Health',
+    href: 'https://meeth.northwell.edu/',
+  },
+];
+
+const team = [
+  {
+    name: 'Dr. Fadi Constantine',
+    role: 'Board-certified plastic surgeon',
+    href: '/team/dr-fadi-constantine/',
+    img: drConstantine,
+    alt: 'Portrait of Dr. Fadi Constantine in a suit and tie',
+  },
+  {
+    name: 'Dr. Jeff Krueger',
+    role: 'Board-certified plastic surgeon',
+    href: '/team/dr-jeff-krueger/',
+    img: drKrueger,
+    alt: 'Black and white portrait of Dr. Jeff Krueger in a suit and tie',
+  },
+  {
+    name: 'Lisa Bauer, RMA',
+    role: 'Clinical injector and skin care specialist',
+    href: '/team/#lisa-bauer',
+    img: lisaBauer,
+    alt: 'Portrait of Lisa Bauer, RMA, in a white jacket',
+  },
+];
+
+const oncologyServices = [
+  ['Soothing Skincare', 'Oncology-safe products for sensitive skin.'],
+  ['Redness Coverage', 'Expert makeup to balance and conceal.'],
+  ['Brow & Lash Restoration', 'Personalized lessons to recreate natural looks.'],
+  ['Relaxing Facials & Scalp Treatments', 'Restorative and rejuvenating.'],
+  ['Speciality Wigs', 'Great TX Wig resources.'],
+  ['Life Coaching', 'Connect with therapy and resources in TX.'],
+];
+---
+
+<SiteLayout title={metaTitle} description={metaDescription} faqs={faqs}>
+  <!-- 1. Hero -->
+  <Hero />
+
+  <!-- 2. Credentials marquee -->
+  <section class="section-y !pb-0" aria-labelledby="creds-title">
+    <div class="container-x">
+      <p id="creds-title" class="mb-8 text-center text-fg-muted">
+        Training and affiliations of our board-certified plastic surgeons
+      </p>
+    </div>
+    <Marquee logos={logos} label="Training and professional affiliations" duration={50} />
+  </section>
+
+  <!-- 3. About split -->
+  <section class="section-y" aria-labelledby="about-title">
+    <div class="container-x about">
+      <figure class="about__media" data-clip>
+        <Picture
+          src={aboutImg}
+          alt="Black and white portrait of a smiling woman with shoulder-length hair"
+          widths={[400, 565]}
+          sizes="(min-width: 1024px) 34vw, 90vw"
+          formats={['avif', 'webp']}
+          loading="lazy"
+          class="about__img"
+        />
+        <figcaption class="glass glass--light about__badge">
+          <Icon name="lucide:shield-check" aria-hidden="true" />
+          <span>Backed by two board-certified plastic surgeons</span>
+        </figcaption>
+      </figure>
+      <div class="about__copy">
+        <Eyebrow>About Faceologie</Eyebrow>
+        <h2 id="about-title" class="h2 mt-5" data-split>
+          A Dallas Medical Spa Backed by <em>Board-Certified</em> Plastic Surgeons
+        </h2>
+        <div class="mt-6 grid gap-4" data-reveal>
+          <p>
+            Faceologie is a medical spa and skin spa on Walnut Hill Lane in Dallas, supported by two
+            board-certified plastic surgeons,{' '}
+            <a class="text-link" href="/team/dr-fadi-constantine/">
+              Dr. Fadi Constantine
+            </a>{' '}
+            and{' '}
+            <a class="text-link" href="/team/dr-jeff-krueger/">
+              Dr. Jeff Krueger
+            </a>
+            . Following Texas Medical Board guidelines, they meet with new patients who are having neurotoxin
+            and dermal filler treatments, so your plan starts with a surgeon’s understanding of facial
+            anatomy.
+          </p>
+          <p>
+            Your treatments are carried out by our clinical injector and skin care specialist,{' '}
+            <a class="text-link" href="/team/#lisa-bauer">
+              Lisa Bauer, RMA
+            </a>
+            , who has more than 31 years of experience working with dermatologists and plastic surgeons. Her
+            goal is balance, never the over-injected look.
+          </p>
+        </div>
+        <div class="mt-8 flex flex-wrap gap-3" data-reveal>
+          <Button href="/team/" variant="dark">
+            Meet the team
+          </Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Treatments grid -->
+  <section class="section-y surface-sand rounded-[var(--radius-2xl)]" aria-labelledby="treatments-title">
+    <div class="container-x">
+      <SectionHeading eyebrow="Our treatments" split>
+        <span id="treatments-title">
+          A Reputation For <em>Natural</em> &amp; Beautiful Results
+        </span>
+        <Fragment slot="intro">
+          We are known for delicate treatments with dramatic results. Whatever treatment you desire, trust our
+          team of scientists and artists to give you the results you deserve.
+        </Fragment>
+      </SectionHeading>
+      <ul class="treat-grid mt-12" data-reveal-group>
+        {treatments.map((t) => (
+          <li data-reveal="stagger">
+            <TreatmentCard
+              title={t.title}
+              href={t.href}
+              image={wpImageOrThrow(t.image)}
+              alt={t.imageAlt}
+              description={t.blurb}
+              transitionName={t.noPage ? undefined : `t-${t.slug}`}
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. Concerns chooser -->
+  <section class="section-y" aria-labelledby="concerns-title">
+    <div class="container-x">
+      <SectionHeading eyebrow="Start with your concern" split>
+        <span id="concerns-title">
+          What would you like to <em>change</em>?
+        </span>
+        <Fragment slot="intro">
+          Pick a concern to see the treatment our team usually starts with. Your consultation confirms the
+          right plan for you.
+        </Fragment>
+      </SectionHeading>
+      <div class="mt-12">
+        <ConcernChooser />
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Oncology feature band -->
+  <section class="onc section-y" aria-labelledby="onc-title">
+    <div class="container-x">
+      <div class="onc__card">
+        <div class="onc__grid">
+          <div>
+            <Eyebrow>Oncology care</Eyebrow>
+            <h2 id="onc-title" class="h2 mt-5" data-split>
+              Beauty &amp; Wellness for <em>Chemotherapy</em> and Cancer Patients
+            </h2>
+            <p class="lead mt-6" data-reveal>
+              At Faceologie, we’re dedicated to helping you look and feel your best during your treatment
+              journey. Our local experts specialize in beauty and wellness solutions tailored for chemotherapy
+              and cancer patients, an underserved community that deserves compassionate, expert care.
+            </p>
+            <ul class="onc__services" data-reveal>
+              {oncologyServices.map(([t, d]) => (
+                <li>
+                  <Icon name="lucide:heart-handshake" aria-hidden="true" />
+                  <span>
+                    <strong>{t}</strong> {d}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <Button href="/oncology/">Explore oncology care</Button>
+              <Button href="#contact-us" variant="secondary" track="book_click">
+                Book your consultation today
+              </Button>
+            </div>
+          </div>
+          <figure class="onc__media" data-clip>
+            <Picture
+              src={oncologyImg}
+              alt="Smiling woman wearing a soft head wrap"
+              widths={[480, 720, 938]}
+              sizes="(min-width: 1024px) 36vw, 90vw"
+              formats={['avif', 'webp']}
+              loading="lazy"
+              class="onc__img"
+            />
+          </figure>
+        </div>
+        <nav aria-label="Oncology pages" class="onc__nav">
+          <ul>
+            {oncologyPages.slice(1).map((p) => (
+              <li>
+                <a href={p.href} class="onc__link">
+                  <span class="onc__link-title">{p.title}</span>
+                  <span class="onc__link-blurb">{p.blurb}</span>
+                  <Icon name="lucide:arrow-up-right" aria-hidden="true" class="onc__arrow" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Why Faceologie -->
+  <section class="section-y surface-dark cursor-light why" aria-labelledby="why-title">
+    <div class="container-x">
+      <SectionHeading eyebrow="Why Faceologie" split>
+        <span id="why-title">
+          A Beautiful Solution For <em>Every</em> Skin Type
+        </span>
+        <Fragment slot="intro">
+          A deep understanding of skin is what sets the Faceologie team apart. From injectables to PRP skin
+          care, we have the tools and training to transform your skin today.
+        </Fragment>
+      </SectionHeading>
+      <ul class="why__grid mt-12" data-reveal-group>
+        <li class="glass glass--dark why__item" data-reveal="stagger">
+          <p class="why__num">
+            <span data-counter="2">2</span>
+          </p>
+          <p class="why__label">Board-certified plastic surgeons</p>
+          <p class="muted mt-2">
+            Dr. Fadi Constantine and Dr. Jeff Krueger meet new neurotoxin and filler patients.
+          </p>
+        </li>
+        <li class="glass glass--dark why__item" data-reveal="stagger">
+          <p class="why__num">
+            <span data-counter="31">31</span>+
+          </p>
+          <p class="why__label">Years of experience</p>
+          <p class="muted mt-2">
+            Lisa Bauer, RMA, has worked with dermatologists and plastic surgeons for more than 31 years.
+          </p>
+        </li>
+        <li class="glass glass--dark why__item" data-reveal="stagger">
+          <p class="why__num why__num--icon">
+            <Icon name="lucide:flask-conical" aria-hidden="true" />
+          </p>
+          <p class="why__label">Medical-grade skin care</p>
+          <p class="muted mt-2">Including ZO Skin Health, chosen to suit your skin and your treatments.</p>
+        </li>
+        <li class="glass glass--dark why__item" data-reveal="stagger">
+          <p class="why__num why__num--icon">
+            <Icon name="lucide:heart-handshake" aria-hidden="true" />
+          </p>
+          <p class="why__label">Oncology-trained team</p>
+          <p class="muted mt-2">
+            Gentle skin care, makeup and brow help, and wig resources during and after cancer treatment.
+          </p>
+        </li>
+      </ul>
+      <figure class="why__media mt-12" data-clip>
+        <Picture
+          src={whyImg}
+          alt="Profiles of four women with different skin tones, side by side"
+          widths={[640, 960, 1280, 1920]}
+          sizes="(min-width: 1360px) 1320px, 92vw"
+          formats={['avif', 'webp']}
+          loading="lazy"
+          class="why__img"
+          data-parallax="0.08"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <!-- 8. How a visit works -->
+  <section class="section-y" aria-labelledby="visit-title">
+    <div class="container-x visit" data-pin-steps>
+      <div class="visit__intro">
+        <SectionHeading eyebrow="How a visit works">
+          <span id="visit-title">
+            From first <em>consultation</em> to follow-up
+          </span>
+        </SectionHeading>
+        <p class="mt-6" data-reveal>
+          New patients can fill out the{' '}
+          <a class="text-link" href="/new-patient/">
+            patient information form
+          </a>{' '}
+          before their first visit.
+        </p>
+      </div>
+      <VisitSteps />
+    </div>
+  </section>
+
+  <!-- 9. Results (hidden until consented photos are supplied) -->
+  {FEATURES.results && (
+    <section class="section-y" aria-labelledby="results-title">
+      <div class="container-x">
+        <SectionHeading eyebrow="Results">
+          <span id="results-title">Real results</span>
+        </SectionHeading>
+        <div class="mt-12 grid gap-6 lg:grid-cols-2">
+          <BeforeAfter before={aboutImg} after={aboutImg} beforeAlt="TODO(client)" afterAlt="TODO(client)" />
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- 10. Testimonials -->
+  <section class="section-y surface-sand testi" aria-labelledby="testi-title">
+    <div class="container-x">
+      <SectionHeading eyebrow="Patient testimonials" split>
+        <span id="testi-title">
+          In our patients’ <em>words</em>
+        </span>
+        <Fragment slot="intro">Reviews left by Faceologie patients on Google.</Fragment>
+      </SectionHeading>
+      <ul class="testi__grid mt-12" data-reveal-group>
+        {testimonials.map((t) => (
+          <li class="glass glass--light testi__card" data-reveal="stagger">
+            <Icon name="lucide:quote" class="testi__mark" aria-hidden="true" />
+            <blockquote class="testi__quote">
+              <p>{t.quote}</p>
+            </blockquote>
+            <p class="testi__by">
+              <strong>{t.name}</strong>
+              <span>Review on {t.source}</span>
+            </p>
+          </li>
+        ))}
+      </ul>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <Button href="/testimonial/" variant="dark">
+          Read all testimonials
+        </Button>
+        <Button
+          href={site.google.mapsUrl}
+          variant="secondary"
+          target="_blank"
+          rel="noopener"
+          track="reviews_click"
+        >
+          See our Google reviews
+        </Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. Team -->
+  <section class="section-y" aria-labelledby="team-title">
+    <div class="container-x">
+      <SectionHeading eyebrow="Meet the team" split>
+        <span id="team-title">
+          Meet The <em>Faceologie</em> Team
+        </span>
+        <Fragment slot="intro">
+          We know that you deserve only the very best care available. That’s why our team is supported by two
+          board-certified plastic surgeons.
+        </Fragment>
+      </SectionHeading>
+      <ul class="team mt-12" data-reveal-group>
+        {team.map((m) => (
+          <li class="team__card" data-reveal="stagger" data-tilt="4">
+            <Picture
+              src={m.img}
+              alt={m.alt}
+              widths={[360, 585]}
+              sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
+              formats={['avif', 'webp']}
+              loading="lazy"
+              class="team__img"
+            />
+            <div class="glass glass--dark team__label">
+              <h3 class="team__name">
+                <a href={m.href}>{m.name}</a>
+              </h3>
+              <p class="team__role">{m.role}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 12. FAQ -->
+  <section class="section-y surface-sand" aria-labelledby="faq-title">
+    <div class="container-x faq">
+      <div class="faq__head">
+        <SectionHeading eyebrow="FAQ">
+          <span id="faq-title">
+            Frequently Asked <em>Questions</em>
+          </span>
+        </SectionHeading>
+        <p class="mt-6">
+          Still wondering? Call{' '}
+          <a class="text-link" href={`tel:${site.phone.tel}`} data-track="call_click">
+            {site.phone.display}
+          </a>
+          .
+        </p>
+      </div>
+      <Accordion items={faqs} variant="light" name="home-faq" />
+    </div>
+  </section>
+
+  <!-- 13. Journal -->
+  <section class="section-y" aria-labelledby="journal-title">
+    <div class="container-x">
+      <SectionHeading eyebrow="The journal" split>
+        <span id="journal-title">
+          From the <em>Faceologie</em> blog
+        </span>
+        <Fragment slot="intro">
+          <a class="text-link" href="/blog/">
+            See all posts
+          </a>
+        </Fragment>
+      </SectionHeading>
+      <ul class="journal mt-12" data-reveal-group>
+        {posts.map((p) => {
+          const cover = postCover(p);
+          return (
+            <li class="journal__card" data-reveal="stagger">
+              {cover && (
+                <Picture
+                  src={cover}
+                  alt=""
+                  widths={[400, 640]}
+                  sizes="(min-width: 1024px) 30vw, 90vw"
+                  formats={['avif', 'webp']}
+                  loading="lazy"
+                  class="journal__img"
+                />
+              )}
+              <div class="journal__body">
+                <p class="journal__date">
+                  <time datetime={p.data.published ?? undefined}>{formatDate(p.data.published)}</time>
+                </p>
+                <h3 class="journal__title">
+                  <a href={postUrl(p)}>{cardTitle(p.data.h1)}</a>
+                </h3>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+  <!-- 14. Final CTA + booking + map/hours: the shared #contact-us block from SiteLayout -->
+</SiteLayout>
+
+<style>
+  /* About */
+  .about {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+  @media (min-width: 1024px) {
+    .about {
+      grid-template-columns: 0.85fr 1fr;
+      gap: 6rem;
+    }
+  }
+  .about__media {
+    position: relative;
+    border-radius: var(--radius-2xl);
+    overflow: hidden;
+    max-width: 34rem;
+  }
+  .about__media :global(img) {
+    width: 100%;
+    aspect-ratio: 565 / 628;
+    object-fit: cover;
+  }
+  .about__badge {
+    position: absolute;
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.875rem 1.125rem;
+    border-radius: var(--radius-lg);
+    font-weight: 500;
+  }
+  .about__badge :global(svg) {
+    flex: none;
+    font-size: 1.375rem;
+    color: var(--brand-orange-ink);
+  }
+
+  /* Treatments */
+  .treat-grid {
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .treat-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .treat-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* Oncology band: softer weighting, more cream, less orange */
+  .onc__card {
+    padding: clamp(1.5rem, 1rem + 3vw, 4rem);
+    border-radius: var(--radius-2xl);
+    background:
+      radial-gradient(70% 90% at 100% 0%, rgb(224 162 29 / 0.14), transparent 60%),
+      linear-gradient(180deg, #fffdf9, var(--cream));
+    border: 1px solid var(--rule);
+  }
+  .onc__grid {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+  @media (min-width: 1024px) {
+    .onc__grid {
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 5rem;
+    }
+  }
+  .onc__services {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+  @media (min-width: 640px) {
+    .onc__services {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.875rem 2rem;
+    }
+  }
+  .onc__services li {
+    display: flex;
+    gap: 0.75rem;
+    line-height: 1.5;
+  }
+  .onc__services :global(svg) {
+    flex: none;
+    margin-top: 0.2rem;
+    color: var(--brand-orange-ink);
+    font-size: 1.125rem;
+  }
+  .onc__media {
+    border-radius: var(--radius-2xl);
+    overflow: hidden;
+  }
+  .onc__media :global(img) {
+    width: 100%;
+    aspect-ratio: 938 / 1132;
+    object-fit: cover;
+  }
+  .onc__nav {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--rule);
+  }
+  .onc__nav ul {
+    display: grid;
+    gap: 0.75rem;
+  }
+  @media (min-width: 768px) {
+    .onc__nav ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1200px) {
+    .onc__nav ul {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+  .onc__link {
+    position: relative;
+    display: grid;
+    gap: 0.25rem;
+    height: 100%;
+    padding: 1.125rem 3rem 1.125rem 1.25rem;
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    border: 1px solid var(--rule);
+    text-decoration: none;
+    transition:
+      transform var(--dur) var(--ease-out),
+      box-shadow var(--dur) var(--ease-out);
+  }
+  .onc__link:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-soft);
+  }
+  .onc__link-title {
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .onc__link-blurb {
+    line-height: 1.45;
+  }
+  .onc__link :global(.onc__arrow) {
+    position: absolute;
+    top: 1.125rem;
+    right: 1rem;
+    color: var(--brand-orange-ink);
+  }
+
+  /* Why */
+  .why {
+    border-radius: var(--radius-2xl);
+    overflow: hidden;
+  }
+  .why__grid {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 640px) {
+    .why__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1100px) {
+    .why__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .why__item {
+    padding: 1.75rem;
+    border-radius: var(--radius-xl);
+  }
+  .why__num {
+    font-family: var(--font-serif);
+    font-size: clamp(3rem, 2.4rem + 2vw, 4.5rem);
+    line-height: 1;
+    background: var(--gradient-brand);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-variant-numeric: tabular-nums;
+  }
+  .why__num--icon {
+    font-size: 3rem;
+    color: var(--brand-gold);
+    background: none;
+  }
+  .why__label {
+    margin-top: 1rem;
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: var(--white);
+  }
+  .why__media {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-2xl);
+    aspect-ratio: 16 / 7;
+  }
+  .why__media :global(img) {
+    position: absolute;
+    inset: -8% 0;
+    width: 100%;
+    height: 116%;
+    object-fit: cover;
+  }
+
+  /* Visit */
+  .visit {
+    display: grid;
+    gap: 2.5rem;
+  }
+  @media (min-width: 1024px) {
+    .visit {
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 5rem;
+      align-items: center;
+    }
+  }
+  @media (min-width: 1024px) and (min-height: 640px) {
+    :global(.motion-ok) .visit {
+      min-height: 100vh;
+    }
+  }
+
+  /* Testimonials */
+  .testi {
+    border-radius: var(--radius-2xl);
+  }
+  .testi__grid {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 900px) {
+    .testi__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .testi__card {
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+    border-radius: var(--radius-xl);
+  }
+  .testi__card :global(.testi__mark) {
+    font-size: 1.75rem;
+    color: var(--brand-orange);
+  }
+  .testi__quote {
+    flex: 1;
+    margin-top: 1rem;
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .testi__by {
+    display: grid;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  /* Team */
+  .team {
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .team {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .team__card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-2xl);
+    background: var(--sand);
+    transition: transform 0.6s var(--ease-out);
+  }
+  .team__card :global(img) {
+    width: 100%;
+    aspect-ratio: 585 / 800;
+    object-fit: cover;
+    transition: transform 1.1s var(--ease-out);
+  }
+  .team__card:hover :global(img) {
+    transform: scale(1.04);
+  }
+  .team__label {
+    position: absolute;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-lg);
+  }
+  .team__name {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1.15;
+  }
+  .team__name a {
+    text-decoration: none;
+  }
+  .team__name a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .team__card:has(a:focus-visible) {
+    outline: 3px solid var(--brand-orange);
+    outline-offset: 4px;
+  }
+  .team__role {
+    margin-top: 0.25rem;
+    color: #ddd8d1;
+  }
+
+  /* FAQ */
+  .faq {
+    display: grid;
+    gap: 2.5rem;
+  }
+  @media (min-width: 1024px) {
+    .faq {
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .faq__head {
+      position: sticky;
+      top: 7rem;
+    }
+  }
+
+  /* Journal */
+  .journal {
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 900px) {
+    .journal {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .journal__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    background: var(--white);
+    border: 1px solid var(--rule);
+    transition:
+      transform var(--dur) var(--ease-out),
+      box-shadow var(--dur) var(--ease-out);
+  }
+  .journal__card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
+  }
+  .journal__card :global(img) {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+  .journal__body {
+    padding: 1.5rem;
+  }
+  .journal__title {
+    margin-top: 0.5rem;
+    font-family: var(--font-serif);
+    font-size: 1.375rem;
+    font-weight: 400;
+    line-height: 1.25;
+  }
+  .journal__title a {
+    text-decoration: none;
+  }
+  .journal__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .journal__card:has(a:focus-visible) {
+    outline: 3px solid var(--brand-orange);
+    outline-offset: 3px;
+  }
+</style>

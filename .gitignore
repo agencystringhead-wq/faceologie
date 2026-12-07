@@ -6,3 +6,9 @@ dist/
 .env
 .env.*
 .DS_Store
+.playwright-mcp/
+.claude/
+dist-gtm/
+docs/qa/playwright-report/
+test-results/
+.wrangler/

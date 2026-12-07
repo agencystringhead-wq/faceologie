@@ -1,0 +1,21 @@
+---
+/** /team/dr-fadi-constantine/ and /team/dr-jeff-krueger/ : editorial profile pages, live copy. */
+import LongformPage from '@/components/content/LongformPage.astro';
+
+export function getStaticPaths() {
+  return [
+    { params: { doctor: 'dr-fadi-constantine' }, props: { name: 'Dr. Fadi Constantine' } },
+    { params: { doctor: 'dr-jeff-krueger' }, props: { name: 'Dr. Jeff Krueger' } },
+  ];
+}
+const { doctor } = Astro.params;
+const { name } = Astro.props;
+---
+
+<LongformPage
+  id={`team/${doctor}`}
+  crumbs={[{ label: 'Team', href: '/team/' }, { label: name }]}
+  eyebrowFromFirstHeading
+  heroBadge={false}
+  faqTitle={`About ${name}`}
+/>

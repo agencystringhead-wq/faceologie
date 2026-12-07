@@ -1,0 +1,38 @@
+---
+/** Quiet tag pill for "what it treats" lists and blog categories. */
+interface Props {
+  href?: string;
+  class?: string;
+}
+const { href, class: className } = Astro.props;
+const T = href ? 'a' : 'span';
+---
+
+<T href={href} class:list={['tag', href && 'tag--link', className]}>
+  <slot />
+</T>
+
+<style>
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: 0.375rem 1rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--rule);
+    background: color-mix(in oklab, var(--surface-raised) 80%, transparent);
+    color: var(--text);
+    font-size: 1rem;
+    line-height: 1.2;
+    text-decoration: none;
+  }
+  .tag--link {
+    min-height: 2.75rem;
+    transition:
+      border-color var(--dur-fast),
+      background-color var(--dur-fast);
+  }
+  .tag--link:hover {
+    border-color: var(--accent-text);
+  }
+</style>

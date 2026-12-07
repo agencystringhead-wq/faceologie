@@ -1,0 +1,70 @@
+---
+/**
+ * Logo/credential marquee. Pure CSS: pauses on hover/focus, becomes a static wrapped row for
+ * reduced motion. The duplicate track is aria-hidden so screen readers hear the list once.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Logo {
+  src: ImageMetadata;
+  alt: string;
+  href?: string;
+}
+interface Props {
+  logos: Logo[];
+  label: string;
+  height?: number;
+  duration?: number;
+  class?: string;
+}
+const { logos, label, height = 56, duration = 45, class: className } = Astro.props;
+---
+
+<div
+  class:list={['marquee', className]}
+  style={`--marquee-duration:${duration}s`}
+  role="region"
+  aria-label={label}
+>
+  {[false, true].map((dupe) => (
+    <ul class="marquee__track" aria-hidden={dupe ? 'true' : undefined}>
+      {logos.map((l) => (
+        <li class="marquee__item">
+          {l.href && !dupe ? (
+            <a href={l.href} target="_blank" rel="noopener" class="marquee__link">
+              <Image src={l.src} alt={l.alt} height={height} densities={[1, 2]} loading="lazy" />
+            </a>
+          ) : (
+            <Image src={l.src} alt={dupe ? '' : l.alt} height={height} densities={[1, 2]} loading="lazy" />
+          )}
+        </li>
+      ))}
+    </ul>
+  ))}
+</div>
+
+<style>
+  .marquee__item :global(img) {
+    width: auto;
+    max-width: none;
+    height: var(--logo-h, 3.5rem);
+    object-fit: contain;
+    filter: grayscale(1) contrast(1.05);
+    opacity: 0.72;
+    mix-blend-mode: multiply;
+    transition:
+      filter var(--dur),
+      opacity var(--dur);
+  }
+  .marquee__item :global(a:hover img),
+  .marquee__item :global(a:focus-visible img) {
+    filter: none;
+    opacity: 1;
+  }
+  .marquee__link {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+  }
+</style>
