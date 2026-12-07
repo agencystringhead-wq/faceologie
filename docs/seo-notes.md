@@ -25,7 +25,7 @@ Every live page and post keeps its exact URL, so redirects only cover non-conten
 
 - `/botox-benefits-results-and-questions-to-ask-from-your-doctors/` → `/botox-questions-to-ask-your-plastic-surgeon/` (carried over)
 - `/team/lisa-bauer/` → `/team/#lisa-bauer`
-- `/category/*`, `/tag/*`, `/blog/page/*` → `/blog/` (**decision pending** on `/category/blogs/`)
+- `/category/*` (including `/category/blogs/`, decided 2026-12-07), `/tag/*`, `/blog/page/*` → `/blog/`
 - `/author/*` → `/team/`
 - `/feed/`, `/sitemap.rss` → `/rss.xml`; old sitemap index/child URLs → `/sitemap.xml`
 - `/wp-admin/*`, `/wp-login.php`, `/xmlrpc.php`, `/wp-json/*` → `/`
