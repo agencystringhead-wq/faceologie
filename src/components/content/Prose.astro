@@ -1,0 +1,101 @@
+---
+/** Renders cleaned page/post Markdown: text via marked, standalone images as optimised <Picture>. */
+import { Picture } from 'astro:assets';
+import type { Block } from '@/lib/prose';
+
+interface Props {
+  blocks: Block[];
+  large?: boolean;
+  class?: string;
+}
+const { blocks, large = false, class: className } = Astro.props;
+---
+
+<div class:list={['prose-fl', large && 'prose-fl--large', 'prose-body', className]}>
+  {blocks.map((b) =>
+    b.type === 'html' ? (
+      <Fragment set:html={b.html} />
+    ) : (
+      <figure class="prose-body__fig" data-clip>
+        <Picture
+          src={b.image}
+          alt={b.alt}
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 1024px) 48rem, 92vw"
+          formats={['avif', 'webp']}
+          loading="lazy"
+        />
+      </figure>
+    ),
+  )}
+</div>
+
+<style>
+  .prose-body {
+    color: var(--text-muted);
+  }
+  .prose-body :global(h2) {
+    font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem);
+    margin-top: 2.25em;
+  }
+  .prose-body :global(h3) {
+    font-size: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+    margin-top: 1.75em;
+  }
+  .prose-body :global(h4) {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-top: 1.5em;
+  }
+  .prose-body :global(:is(h2, h3, h4)) {
+    scroll-margin-top: 7rem;
+  }
+  .prose-body :global(> :first-child) {
+    margin-top: 0;
+  }
+  .prose-body :global(strong) {
+    color: var(--text);
+  }
+  .prose-body__fig {
+    margin-block: 2rem;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+  }
+  .prose-body__fig :global(img) {
+    width: 100%;
+    max-height: 32rem;
+    object-fit: cover;
+  }
+  /* Tables (oncology pages): content and structure kept exactly; only restyled */
+  .prose-body :global(table) {
+    width: 100%;
+    margin-block: 2rem;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    font-size: 1rem;
+  }
+  .prose-body :global(td),
+  .prose-body :global(th) {
+    text-align: left;
+    padding: 0.875rem 1rem;
+    vertical-align: top;
+    border-top: 1px solid var(--rule);
+    color: var(--ink);
+  }
+  .prose-body :global(tr:first-child th),
+  .prose-body :global(tr:first-child td) {
+    border-top: 0;
+    background: var(--sand);
+    font-weight: 500;
+  }
+  .prose-body :global(td p) {
+    margin: 0;
+  }
+  .prose-body :global(.table-scroll) {
+    overflow-x: auto;
+  }
+</style>

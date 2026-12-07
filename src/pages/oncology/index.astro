@@ -1,0 +1,112 @@
+---
+/** /oncology/ hub. Live copy via LongformPage, plus cards to the five sub-pages. */
+import { Picture } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import LongformPage from '@/components/content/LongformPage.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import { oncologyPages } from '@/data/treatments';
+import { wpImageOrThrow } from '@/lib/images';
+---
+
+<LongformPage
+  id="oncology"
+  eyebrow="Oncology care"
+  crumbs={[{ label: 'Oncology' }]}
+  soft
+  oncologyNav
+  heroImage="2024/12/oncology.jpg"
+>
+  <section class="section-y surface-cream" aria-labelledby="onc-pages-title">
+    <div class="container-x">
+      <SectionHeading eyebrow="Explore oncology care">
+        <span id="onc-pages-title">
+          Gentle care for every <em>stage</em> of treatment
+        </span>
+      </SectionHeading>
+      <ul class="onc-cards mt-10" data-reveal-group>
+        {oncologyPages.slice(1).map((p) => (
+          <li class="onc-card" data-reveal="stagger">
+            <Picture
+              src={wpImageOrThrow(p.image)}
+              alt=""
+              widths={[400, 640]}
+              sizes="(min-width: 1024px) 30vw, 90vw"
+              formats={['avif', 'webp']}
+              loading="lazy"
+            />
+            <div class="onc-card__body">
+              <h3 class="onc-card__title">
+                <a href={p.href}>{p.title}</a>
+              </h3>
+              <p>{p.blurb}</p>
+            </div>
+            <Icon name="lucide:arrow-up-right" class="onc-card__arrow" aria-hidden="true" />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</LongformPage>
+
+<style>
+  .onc-cards {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 640px) {
+    .onc-cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1100px) {
+    .onc-cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .onc-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    background: var(--white);
+    border: 1px solid var(--rule);
+    transition:
+      transform var(--dur) var(--ease-out),
+      box-shadow var(--dur) var(--ease-out);
+  }
+  .onc-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
+  }
+  .onc-card :global(img) {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .onc-card__body {
+    padding: 1.25rem 3.5rem 1.5rem 1.5rem;
+  }
+  .onc-card__title {
+    font-family: var(--font-serif);
+    font-size: 1.375rem;
+    font-weight: 400;
+    color: var(--ink);
+  }
+  .onc-card__title a {
+    text-decoration: none;
+  }
+  .onc-card__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .onc-card:has(a:focus-visible) {
+    outline: 3px solid var(--brand-orange);
+    outline-offset: 3px;
+  }
+  .onc-card :global(.onc-card__arrow) {
+    position: absolute;
+    right: 1.25rem;
+    bottom: 1.5rem;
+    color: #8a4a0f;
+  }
+</style>

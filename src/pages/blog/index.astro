@@ -1,0 +1,274 @@
+---
+/**
+ * /blog/ : all posts, topic filters (client-side, no reload) and full-text search (Pagefind, built after
+ * `astro build` by `npm run build`; the index and UI code load only when someone types in the search box).
+ */
+import { Picture } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import PageHero from '@/components/content/PageHero.astro';
+import { loadPage, allPosts } from '@/lib/pages';
+import { postCover, formatDate, cardTitle } from '@/lib/blog';
+import { TOPICS, postTopic } from '@/data/blog-topics';
+
+const { data } = await loadPage('blog');
+const posts = await allPosts();
+---
+
+<SiteLayout title={data.metaTitle} description={data.metaDescription}>
+  <PageHero title={data.h1} eyebrow="The journal" crumbs={[{ label: 'Blog' }]} bookingChip={false}>
+    <p>Treatment guides, answers to common questions and news from the Faceologie team.</p>
+  </PageHero>
+
+  <section class="section-y !pt-0" aria-label="Posts">
+    <div class="container-x">
+      <div class="blog-tools">
+        <div role="group" aria-label="Filter by topic" class="blog-filters" data-filters>
+          <button type="button" class="blog-filter" aria-pressed="true" data-topic="all">
+            All
+          </button>
+          {TOPICS.map((t) => (
+            <button type="button" class="blog-filter" aria-pressed="false" data-topic={t}>
+              {t}
+            </button>
+          ))}
+        </div>
+        <form class="blog-search" role="search" data-search onsubmit="return false">
+          <label for="blog-q" class="sr-only">
+            Search the blog
+          </label>
+          <Icon name="lucide:search" aria-hidden="true" />
+          <input id="blog-q" type="search" placeholder="Search the blog" autocomplete="off" />
+        </form>
+      </div>
+      <p class="sr-only" aria-live="polite" data-status></p>
+
+      <ul class="blog-grid mt-10" data-posts>
+        {posts.map((p) => {
+          const c = postCover(p);
+          return (
+            <li class="blog-card" data-topic={postTopic[p.id]} data-url={p.data.path}>
+              {c && (
+                <Picture
+                  src={c}
+                  alt=""
+                  widths={[400, 640]}
+                  sizes="(min-width: 1100px) 30vw, (min-width: 640px) 45vw, 90vw"
+                  formats={['avif', 'webp']}
+                  loading="lazy"
+                />
+              )}
+              <div class="blog-card__body">
+                <p class="blog-card__meta">
+                  <span>{postTopic[p.id]}</span>
+                  {p.data.published && (
+                    <time datetime={p.data.published}>{formatDate(p.data.published)}</time>
+                  )}
+                </p>
+                <h2 class="blog-card__title">
+                  <a href={p.data.path}>{cardTitle(p.data.h1)}</a>
+                </h2>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+      <p class="mt-8 hidden" data-empty>
+        No posts match. Try another word or topic.
+      </p>
+    </div>
+  </section>
+</SiteLayout>
+
+<script>
+  type PagefindResult = { data: () => Promise<{ url: string }> };
+  type Pagefind = { search: (q: string) => Promise<{ results: PagefindResult[] }> };
+
+  function initBlog() {
+    const list = document.querySelector<HTMLElement>('[data-posts]');
+    if (!list) return;
+    const cards = [...list.querySelectorAll<HTMLElement>('.blog-card')];
+    const status = document.querySelector<HTMLElement>('[data-status]')!;
+    const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+    const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-filters] button')];
+    let topic = 'all';
+    let matches: Set<string> | null = null;
+
+    const apply = () => {
+      let shown = 0;
+      for (const c of cards) {
+        const ok =
+          (topic === 'all' || c.dataset.topic === topic) && (!matches || matches.has(c.dataset.url!));
+        c.hidden = !ok;
+        if (ok) shown++;
+      }
+      empty.classList.toggle('hidden', shown > 0);
+      status.textContent = `${shown} post${shown === 1 ? '' : 's'} shown`;
+    };
+
+    buttons.forEach((b) =>
+      b.addEventListener('click', () => {
+        topic = b.dataset.topic!;
+        buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        apply();
+      }),
+    );
+
+    let pagefind: Pagefind | null = null;
+    let t = 0;
+    const input = document.querySelector<HTMLInputElement>('#blog-q')!;
+    input.addEventListener('input', () => {
+      clearTimeout(t);
+      t = window.setTimeout(async () => {
+        const q = input.value.trim();
+        if (!q) {
+          matches = null;
+          return apply();
+        }
+        try {
+          pagefind ??= (await import(
+            /* @vite-ignore */ `${location.origin}/pagefind/pagefind.js`
+          )) as Pagefind;
+          const res = await pagefind.search(q);
+          const urls = await Promise.all(
+            res.results.map((r) => r.data().then((d) => new URL(d.url, location.origin).pathname)),
+          );
+          matches = new Set(urls);
+        } catch {
+          // Index not built (dev server): fall back to matching card titles.
+          const ql = q.toLowerCase();
+          matches = new Set(
+            cards.filter((c) => c.textContent!.toLowerCase().includes(ql)).map((c) => c.dataset.url!),
+          );
+        }
+        apply();
+      }, 180);
+    });
+  }
+  document.addEventListener('astro:page-load', initBlog);
+</script>
+
+<style>
+  .blog-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .blog-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .blog-filter {
+    min-height: 2.75rem;
+    padding: 0.5rem 1.125rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--rule);
+    background: var(--white);
+    color: var(--ink);
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .blog-filter[aria-pressed='true'] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--white);
+  }
+  .blog-search {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding-inline: 1.125rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid color-mix(in oklab, var(--ink) 25%, transparent);
+    background: var(--white);
+    width: min(100%, 22rem);
+  }
+  .blog-search:focus-within {
+    outline: 2px solid var(--brand-orange);
+    outline-offset: 2px;
+  }
+  .blog-search input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    color: var(--ink);
+    outline: none;
+  }
+  .blog-search input::placeholder {
+    color: #5e5e5e;
+  }
+  .blog-grid {
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .blog-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1100px) {
+    .blog-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .blog-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    background: var(--white);
+    border: 1px solid var(--rule);
+    transition:
+      transform var(--dur) var(--ease-out),
+      box-shadow var(--dur) var(--ease-out);
+  }
+  .blog-card[hidden] {
+    display: none;
+  }
+  .blog-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
+  }
+  .blog-card :global(img) {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+  .blog-card__body {
+    padding: 1.5rem;
+  }
+  .blog-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    color: var(--text-muted);
+  }
+  .blog-card__meta span {
+    color: var(--brand-orange-ink);
+    font-weight: 500;
+  }
+  .blog-card__title {
+    margin-top: 0.5rem;
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1.25;
+  }
+  .blog-card__title a {
+    text-decoration: none;
+  }
+  .blog-card__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .blog-card:has(a:focus-visible) {
+    outline: 3px solid var(--brand-orange);
+    outline-offset: 3px;
+  }
+</style>

@@ -1,0 +1,140 @@
+---
+/**
+ * /team/ : the three team members, live bios. Anchors match the live page (#dr-fadi-constantine,
+ * #lisa-bauer) and the fixed #dr-jeff-krueger, with the legacy #dr-rueger kept so old links still land.
+ */
+import { Picture } from 'astro:assets';
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import PageHero from '@/components/content/PageHero.astro';
+import Prose from '@/components/content/Prose.astro';
+import Button from '@/components/ui/Button.astro';
+import { loadPage } from '@/lib/pages';
+import { toBlocks } from '@/lib/prose';
+import { wpImageOrThrow } from '@/lib/images';
+import { ALT } from '@/data/alt-text';
+
+const { data, body } = await loadPage('team');
+const members = [
+  {
+    heading: 'Dr. Fadi Constantine',
+    id: 'dr-fadi-constantine',
+    legacy: undefined,
+    img: '2022/05/Dr-Fadi-Constantine-Faceologie-Team.jpg',
+    role: 'Board-certified plastic surgeon',
+    profile: '/team/dr-fadi-constantine/',
+  },
+  {
+    heading: 'Dr. Jeff Krueger',
+    id: 'dr-jeff-krueger',
+    legacy: 'dr-rueger',
+    img: '2022/10/Dr-Jeff-Krueger-Faceology-Black-White.jpg',
+    role: 'Board-certified plastic surgeon',
+    profile: '/team/dr-jeff-krueger/',
+  },
+  {
+    heading: 'Lisa Bauer RMA',
+    id: 'lisa-bauer',
+    legacy: undefined,
+    img: '2023/09/Lisa-Bauer-RMA-Faceologie.jpg',
+    role: 'Clinical injector and skin care specialist',
+    profile: undefined,
+  },
+];
+const lines = body.split('\n').filter((l) => !/^!\[/.test(l.trim()));
+const starts = members.map((m) => lines.findIndex((l) => l.replace(/^#+\s*/, '').trim() === m.heading));
+const intro = lines
+  .slice(0, starts[0])
+  .map((l) => l.replace(/^#{1,6}\s+/, ''))
+  .join('\n')
+  .trim();
+const bios = members.map((m, i) => {
+  const md = lines
+    .slice(starts[i]! + 1, starts[i + 1] ?? lines.length)
+    .filter((l) => !/^\[Read Dr\. .*full profile\]/.test(l.trim()))
+    .join('\n');
+  return { ...m, blocks: toBlocks(md, { topLevel: 3 }).blocks };
+});
+const [tagline, ...introRest] = intro.split('\n');
+---
+
+<SiteLayout title={data.metaTitle} description={data.metaDescription}>
+  <PageHero title={data.h1} eyebrow={tagline} crumbs={[{ label: 'Team' }]}>
+    <p>{introRest.join(' ').replace(/\s+/g, ' ').trim()}</p>
+  </PageHero>
+
+  <div class="container-x team-list">
+    {bios.map((m, i) => (
+      <section
+        id={m.id}
+        class:list={['member', i % 2 === 1 && 'member--flip']}
+        aria-labelledby={`${m.id}-name`}
+      >
+        {m.legacy && <span id={m.legacy} class="member__legacy-anchor" aria-hidden="true" />}
+        <figure class="member__media" data-clip>
+          <Picture
+            src={wpImageOrThrow(m.img)}
+            alt={ALT[m.img] ?? m.heading}
+            widths={[400, 585]}
+            sizes="(min-width: 1024px) 30vw, 90vw"
+            formats={['avif', 'webp']}
+            loading={i === 0 ? 'eager' : 'lazy'}
+          />
+        </figure>
+        <div class="member__copy">
+          <p class="eyebrow-text">{m.role}</p>
+          <h2 id={`${m.id}-name`} class="h2 mt-3">
+            {m.heading.replace('Lisa Bauer RMA', 'Lisa Bauer, RMA')}
+          </h2>
+          <Prose blocks={m.blocks} class="mt-6" />
+          {m.profile && (
+            <Button href={m.profile} variant="dark" class="mt-8">
+              Read {m.heading.replace('Dr. Fadi ', 'Dr. ').replace('Dr. Jeff ', 'Dr. ')}’s full profile
+            </Button>
+          )}
+        </div>
+      </section>
+    ))}
+  </div>
+</SiteLayout>
+
+<style>
+  .team-list {
+    display: grid;
+    gap: clamp(4rem, 3rem + 4vw, 8rem);
+    padding-bottom: var(--section-y);
+  }
+  .member {
+    position: relative;
+    display: grid;
+    gap: 2.5rem;
+    scroll-margin-top: 6rem;
+  }
+  @media (min-width: 1024px) {
+    .member {
+      grid-template-columns: 0.75fr 1.25fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .member--flip .member__media {
+      order: 2;
+    }
+    .member__media {
+      position: sticky;
+      top: 7rem;
+    }
+  }
+  .member__legacy-anchor {
+    position: absolute;
+    top: -6rem;
+  }
+  .member__media {
+    overflow: hidden;
+    border-radius: var(--radius-2xl);
+    max-width: 30rem;
+  }
+  .member__media :global(img) {
+    width: 100%;
+    aspect-ratio: 585 / 800;
+    object-fit: cover;
+  }
+</style>

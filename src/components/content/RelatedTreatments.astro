@@ -1,0 +1,48 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+import TreatmentCard from '../ui/TreatmentCard.astro';
+import { treatments } from '@/data/treatments';
+import { wpImageOrThrow } from '@/lib/images';
+
+interface Props {
+  exclude: string;
+}
+const { exclude } = Astro.props;
+const list = treatments.filter((t) => t.slug !== exclude).slice(0, 3);
+---
+
+<section class="section-y" aria-labelledby="related-title">
+  <div class="container-x">
+    <SectionHeading eyebrow="Related treatments">
+      <span id="related-title">
+        You might also <em>consider</em>
+      </span>
+    </SectionHeading>
+    <ul class="related mt-10" data-reveal-group>
+      {list.map((t) => (
+        <li data-reveal="stagger">
+          <TreatmentCard
+            title={t.title}
+            href={t.href}
+            image={wpImageOrThrow(t.image)}
+            alt={t.imageAlt}
+            description={t.blurb}
+            transitionName={t.noPage ? undefined : `t-${t.slug}`}
+          />
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .related {
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .related {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

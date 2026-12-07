@@ -1,0 +1,42 @@
+---
+/**
+ * /new-patient/ : the live page is only JotForm 220771622481049 and has no H1. Adds a proper H1 (per the brief)
+ * and the form's own intro line (from the live meta description). Form loads on request.
+ */
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import PageHero from '@/components/content/PageHero.astro';
+import JotformEmbed from '@/components/booking/JotformEmbed.astro';
+import { loadPage } from '@/lib/pages';
+import site from '@/data/site.json';
+
+const { data } = await loadPage('new-patient');
+---
+
+<SiteLayout title={data.metaTitle} description={data.metaDescription} booking={false}>
+  <PageHero
+    title="New Patient Information"
+    eyebrow="New patients"
+    crumbs={[{ label: 'New Patient' }]}
+    bookingChip={false}
+  >
+    <p>
+      This is our complete new patient intake paperwork. Please fill out all sections (Basic Info, HIPAA,
+      Medical Info, Responsible Party) and submit the form to our team. Questions? Call{' '}
+      <a class="text-link" href={`tel:${site.phone.tel}`} data-track="call_click">
+        {site.phone.display}
+      </a>
+      .
+    </p>
+  </PageHero>
+  <section class="section-y !pt-0">
+    <div class="container-x max-w-4xl">
+      <JotformEmbed
+        formId={site.booking.newPatientFormId}
+        title="New patient intake form"
+        label="Start the form"
+        note="The secure form opens right here and takes a few minutes to complete."
+        track="new_patient_form_open"
+      />
+    </div>
+  </section>
+</SiteLayout>

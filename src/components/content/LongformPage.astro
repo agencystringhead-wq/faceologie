@@ -1,0 +1,151 @@
+---
+/**
+ * Long-form page template (oncology family, products, privacy, etc.).
+ * Live copy in order; intro paragraphs go to the hero, the first body image becomes the hero image,
+ * on-page Q&As move into the FAQ accordion (still visible, so FAQPage stays accurate), optional table of
+ * contents and oncology sub-navigation. `soft` = oncology weighting: more cream, less orange, 19px body.
+ */
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import PageHero from './PageHero.astro';
+import Prose from './Prose.astro';
+import FaqSection from './FaqSection.astro';
+import OncologyNav from './OncologyNav.astro';
+import Toc from './Toc.astro';
+import { loadPage, removeQuestions } from '@/lib/pages';
+import { cleanAnswer } from '@/lib/clean-content.mjs';
+import { toBlocks } from '@/lib/prose';
+import { wpImage } from '@/lib/images';
+import { ALT } from '@/data/alt-text';
+
+interface Props {
+  id: string;
+  eyebrow?: string;
+  crumbs: { label: string; href?: string }[];
+  soft?: boolean;
+  toc?: boolean;
+  oncologyNav?: boolean;
+  heroImage?: string | false;
+  bookingChip?: boolean;
+  /** Override the H1 (only where the live page has none, e.g. /new-patient/) */
+  h1?: string;
+  faqTitle?: string;
+  /** Use the body's first heading (a tagline on the doctor pages) as the hero eyebrow */
+  eyebrowFromFirstHeading?: boolean;
+  heroBadge?: boolean;
+}
+const {
+  id,
+  eyebrow,
+  crumbs,
+  soft = false,
+  toc = false,
+  oncologyNav = false,
+  heroImage,
+  bookingChip = true,
+  h1,
+  faqTitle,
+  eyebrowFromFirstHeading = false,
+  heroBadge = true,
+} = Astro.props;
+const { data, body } = await loadPage(id);
+
+const faqs = data.faqs.map((f) => ({ q: f.q, a: cleanAnswer(f.a) }));
+let md = removeQuestions(
+  body,
+  faqs.map((f) => f.q),
+);
+md = md.replace(/^#{1,6}\s+Frequently Asked Questions\s*$/im, '').trim();
+
+let eyebrowText = eyebrow;
+if (eyebrowFromFirstHeading) {
+  const m = md.match(/^#{1,6}\s+(.+)$/m);
+  if (m && md.trimStart().startsWith(m[0])) {
+    eyebrowText = m[1]!.trim();
+    md = md.replace(m[0], '').trim();
+  }
+}
+
+// Hero image: explicit, or the first standalone image in the body (removed from the body).
+let heroKey: string | undefined;
+if (heroImage) heroKey = heroImage;
+else if (heroImage !== false) {
+  const m = md.match(/^!\[[^\]]*\]\(\/wp-content\/uploads\/([^)]+)\)\s*$/m);
+  if (m?.[1] && wpImage(m[1])) {
+    heroKey = m[1];
+    md = md.replace(m[0], '').trim();
+  }
+}
+
+// Intro: paragraphs before the first heading.
+const lines = md.split('\n');
+const firstH = lines.findIndex((l) => /^#{1,6} |^\*\*[^*]+\*\*$/.test(l.trim()));
+const intro = firstH > 0 ? lines.slice(0, firstH).join('\n').trim() : '';
+const rest = firstH > 0 ? lines.slice(firstH).join('\n') : firstH === 0 ? md : '';
+const introOnly = firstH < 0 ? md : '';
+
+const { blocks, headings } = toBlocks(rest, { topLevel: 2 });
+const introBlocks = toBlocks(intro || introOnly, { topLevel: 3 }).blocks;
+const tocItems = headings.filter((h) => h.depth === 2);
+---
+
+<SiteLayout title={data.metaTitle} description={data.metaDescription}>
+  <div class:list={[soft && 'tone-soft']}>
+    <PageHero
+      title={h1 ?? data.h1}
+      eyebrow={eyebrowText}
+      crumbs={crumbs}
+      image={heroKey ? wpImage(heroKey) : undefined}
+      imageAlt={heroKey ? (ALT[heroKey] ?? '') : ''}
+      bookingChip={bookingChip}
+      badge={heroBadge}
+    >
+      {introBlocks.length > 0 && <Prose blocks={introBlocks} large={soft} class="!max-w-none" />}
+    </PageHero>
+
+    {oncologyNav && <OncologyNav />}
+
+    <slot name="before-body" />
+
+    {blocks.length > 0 && (
+      <section class="section-y !pt-8">
+        <div class:list={['container-x', toc && tocItems.length > 2 ? 'lf-grid' : 'lf-single']}>
+          {toc && tocItems.length > 2 && <Toc items={tocItems} />}
+          <Prose blocks={blocks} large={soft} />
+        </div>
+      </section>
+    )}
+
+    <slot />
+
+    <FaqSection
+      items={faqs}
+      title={faqTitle ?? 'Frequently asked questions'}
+      surface={soft ? 'cream' : 'sand'}
+    />
+  </div>
+</SiteLayout>
+
+<style>
+  .lf-grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+  @media (min-width: 1100px) {
+    .lf-grid {
+      grid-template-columns: 16rem minmax(0, 1fr);
+      gap: 5rem;
+      align-items: start;
+    }
+  }
+  .lf-single {
+    max-width: calc(52rem + var(--gutter) * 2);
+  }
+  /* Oncology weighting: warmer, quieter, larger type */
+  .tone-soft {
+    --accent-text: #8a5a14;
+    --link: #8a4a0f;
+  }
+  .tone-soft :global(.faq-section) {
+    background: linear-gradient(180deg, var(--cream), #f6efe5);
+  }
+</style>
