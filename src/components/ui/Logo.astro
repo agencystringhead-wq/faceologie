@@ -1,0 +1,33 @@
+---
+/**
+ * Faceologie wordmark. Only a 460px raster exists on the live site.
+ * TODO(client): supply the vector (SVG) logo so it stays sharp on all screens.
+ */
+import { Image } from 'astro:assets';
+import logo from '@/assets/wp/2022/04/Footer-Logo.png';
+
+interface Props {
+  href?: string | false;
+  width?: number;
+  class?: string;
+  eager?: boolean;
+}
+const { href = '/', width = 168, class: className, eager = true } = Astro.props;
+const Tag = href ? 'a' : 'span';
+---
+
+<Tag
+  href={href || undefined}
+  class:list={['inline-block rounded-sm', className]}
+  aria-label={href ? 'Faceologie home' : undefined}
+>
+  <Image
+    src={logo}
+    alt={href ? '' : 'Faceologie'}
+    width={width}
+    densities={[1, 2]}
+    loading={eager ? 'eager' : 'lazy'}
+    class="block h-auto"
+    style={`width:${width}px`}
+  />
+</Tag>

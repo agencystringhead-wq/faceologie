@@ -1,0 +1,141 @@
+---
+/**
+ * Sticky glass pill header. Shrinks on scroll (data-glass-nav, handled in motion/nav.ts).
+ * Phase 3 adds the Treatments and Oncology mega-menus inside the same shell.
+ */
+import Logo from '../ui/Logo.astro';
+import Button from '../ui/Button.astro';
+import site from '@/data/site.json';
+import { Icon } from 'astro-icon/components';
+
+interface Item {
+  label: string;
+  href: string;
+}
+interface Props {
+  items?: Item[];
+  current?: string;
+  variant?: 'auto' | 'light' | 'dark';
+  sticky?: boolean;
+}
+const {
+  items = [
+    { label: 'Treatments', href: '/botox-dysport/' },
+    { label: 'Oncology', href: '/oncology/' },
+    { label: 'Team', href: '/team/' },
+    { label: 'Blog', href: '/blog/' },
+    { label: 'Products', href: '/products/' },
+    { label: 'Contact', href: '/contact-us/' },
+  ],
+  current = Astro.url.pathname,
+  variant = 'auto',
+  sticky = true,
+} = Astro.props;
+---
+
+<header class:list={['glass-nav-wrap', sticky && 'is-sticky']} data-glass-nav>
+  <div class:list={['glass', `glass--${variant}`, 'glass--refract glass-nav rounded-full']}>
+    <Logo width={150} class="glass-nav__logo" />
+    <nav aria-label="Main" class="glass-nav__links">
+      <ul>
+        {items.map((item) => (
+          <li>
+            <a href={item.href} aria-current={current === item.href ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="glass-nav__actions">
+      <a class="glass-nav__phone" href={`tel:${site.phone.tel}`} data-track="call_click">
+        <Icon name="lucide:phone" aria-hidden="true" />
+        <span>{site.phone.display}</span>
+      </a>
+      <Button href="#contact-us" size="md" magnetic track="book_click">
+        Book Now
+      </Button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .glass-nav-wrap {
+    z-index: 50;
+    padding: 1rem var(--gutter) 0;
+    transition: padding var(--dur) var(--ease-out);
+  }
+  .glass-nav-wrap.is-sticky {
+    position: sticky;
+    top: 0;
+  }
+  .glass-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding: 0.5rem 0.5rem 0.5rem 1.5rem;
+    transition:
+      padding var(--dur) var(--ease-out),
+      max-width var(--dur) var(--ease-out),
+      box-shadow var(--dur) var(--ease-out);
+  }
+  .glass-nav-wrap.is-scrolled {
+    padding-top: 0.5rem;
+  }
+  .glass-nav-wrap.is-scrolled .glass-nav {
+    max-width: 68rem;
+    padding-block: 0.3125rem;
+  }
+  .glass-nav__links ul {
+    display: flex;
+    gap: 0.25rem;
+  }
+  .glass-nav__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    border-radius: var(--radius-pill);
+    font-weight: 500;
+    color: var(--glass-text);
+    text-decoration: none;
+    transition: background-color var(--dur-fast);
+  }
+  .glass-nav__links a:hover,
+  .glass-nav__links a[aria-current='page'] {
+    background: color-mix(in oklab, var(--glass-text) 8%, transparent);
+  }
+  .glass-nav__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .glass-nav__phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding-inline: 0.5rem;
+    font-weight: 500;
+    color: var(--glass-text);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  @media (max-width: 1100px) {
+    .glass-nav__phone span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+  }
+  @media (max-width: 960px) {
+    .glass-nav__links {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,85 @@
+---
+/**
+ * Document shell: head, fonts, skip link, SVG filter defs, motion bootstrap, View Transitions.
+ * SEO, JSON-LD and OG tags get their full treatment in Phase 5; this keeps the essentials.
+ */
+import '@/styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+  bodyClass?: string;
+}
+const { title, description, noindex = false, bodyClass } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+---
+
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#FBF8F3" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <!-- Only the two files the hero needs -->
+    <link rel="preload" href="/fonts/jost-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      // Decide motion before first paint so reveal states never flash.
+      (function () {
+        const d = document.documentElement;
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion-ok');
+        // Safety net: if the motion bundle never runs, show everything.
+        setTimeout(function () {
+          if (!window.__flMotion) d.classList.add('motion-fallback');
+        }, 3500);
+      })();
+    </script>
+    <ClientRouter fallback="swap" />
+    <slot name="head" />
+  </head>
+  <body class={bodyClass}>
+    <a href="#main" class="skip-link">
+      Skip to content
+    </a>
+    <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+      <filter id="fl-refract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feTurbulence
+          type="fractalNoise"
+          baseFrequency="0.008 0.012"
+          numOctaves="2"
+          seed="7"
+          result="noise"
+        ></feTurbulence>
+        <feGaussianBlur in="noise" stdDeviation="2" result="soft"></feGaussianBlur>
+        <feDisplacementMap
+          in="SourceGraphic"
+          in2="soft"
+          scale="38"
+          xChannelSelector="R"
+          yChannelSelector="G"
+        ></feDisplacementMap>
+      </filter>
+    </svg>
+    <slot />
+    <script>
+      import { initMotion, destroyMotion } from '@/scripts/motion';
+      declare global {
+        interface Window {
+          __flMotion?: boolean;
+        }
+      }
+      document.addEventListener('astro:page-load', () => {
+        window.__flMotion = true;
+        void initMotion();
+      });
+      document.addEventListener('astro:before-swap', destroyMotion);
+    </script>
+  </body>
+</html>

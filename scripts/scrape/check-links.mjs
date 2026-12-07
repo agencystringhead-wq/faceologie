@@ -16,17 +16,35 @@ async function check(l) {
   const noHash = u.split('#')[0];
   try {
     const ctl = AbortSignal.timeout(20000);
-    let r = await fetch(noHash, { method: 'GET', redirect: 'manual', headers: { 'User-Agent': UA }, signal: ctl });
-    let final = noHash, hops = [];
+    let r = await fetch(noHash, {
+      method: 'GET',
+      redirect: 'manual',
+      headers: { 'User-Agent': UA },
+      signal: ctl,
+    });
+    let final = noHash,
+      hops = [];
     while ([301, 302, 303, 307, 308].includes(r.status) && hops.length < 6) {
       const loc = new URL(r.headers.get('location'), final).href;
-      hops.push(`${r.status} -> ${loc}`); final = loc;
-      r = await fetch(final, { redirect: 'manual', headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(20000) });
+      hops.push(`${r.status} -> ${loc}`);
+      final = loc;
+      r = await fetch(final, {
+        redirect: 'manual',
+        headers: { 'User-Agent': UA },
+        signal: AbortSignal.timeout(20000),
+      });
     }
     out.push({ ...l, status: r.status, hops, final });
-  } catch (e) { out.push({ ...l, status: 'error: ' + (e.cause?.code || e.message) }); }
+  } catch (e) {
+    out.push({ ...l, status: 'error: ' + (e.cause?.code || e.message) });
+  }
 }
 const q = [...targets];
-await Promise.all(Array.from({ length: 8 }, async () => { while (q.length) await check(q.shift()); }));
+await Promise.all(
+  Array.from({ length: 8 }, async () => {
+    while (q.length) await check(q.shift());
+  }),
+);
 fs.writeFileSync(path.join(ROOT, '.scrape/data/link-status.json'), JSON.stringify(out, null, 2));
-for (const r of out.filter((r) => r.status !== 200 || r.hops?.length)) console.log(r.status, r.href, r.hops?.join(' | ') || '', '| on', r.pages.length, 'pages');
+for (const r of out.filter((r) => r.status !== 200 || r.hops?.length))
+  console.log(r.status, r.href, r.hops?.join(' | ') || '', '| on', r.pages.length, 'pages');

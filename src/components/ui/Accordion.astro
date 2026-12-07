@@ -1,0 +1,120 @@
+---
+/**
+ * FAQ accordion built on native <details>/<summary> (keyboard and screen reader support for free).
+ * Answers are Markdown strings (from the scraped `faqs` frontmatter) or HTML.
+ * Height animates where ::details-content + interpolate-size are supported; elsewhere it just opens.
+ */
+import { Icon } from 'astro-icon/components';
+import { marked } from 'marked';
+
+interface Item {
+  q: string;
+  a: string;
+}
+interface Props {
+  items: Item[];
+  variant?: 'auto' | 'light' | 'dark';
+  name?: string;
+  headingLevel?: 'h3' | 'h4';
+  openFirst?: boolean;
+  class?: string;
+}
+const {
+  items,
+  variant = 'auto',
+  name,
+  headingLevel: H = 'h3',
+  openFirst = false,
+  class: className,
+} = Astro.props;
+const render = (md: string) => marked.parse(md, { async: false }) as string;
+---
+
+<div class:list={['accordion', className]}>
+  {items.map((item, i) => (
+    <details
+      class:list={['glass', `glass--${variant}`, 'accordion__item']}
+      name={name}
+      open={openFirst && i === 0}
+    >
+      <summary class="accordion__summary">
+        <H class="accordion__q">{item.q}</H>
+        <span class="accordion__icon" aria-hidden="true">
+          <Icon name="lucide:plus" />
+        </span>
+      </summary>
+      <div class="accordion__a prose-fl" set:html={render(item.a)} />
+    </details>
+  ))}
+</div>
+
+<style>
+  .accordion {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .accordion__item {
+    border-radius: var(--radius-lg);
+    --glass-blur: 16px;
+    interpolate-size: allow-keywords;
+  }
+  .accordion__item::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size var(--dur) var(--ease-out),
+      content-visibility var(--dur) allow-discrete;
+  }
+  .accordion__item[open]::details-content {
+    block-size: auto;
+  }
+  .accordion__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    min-height: 3.5rem;
+    padding: 1.125rem 1.25rem 1.125rem 1.5rem;
+    cursor: pointer;
+    list-style: none;
+    border-radius: inherit;
+  }
+  .accordion__summary::-webkit-details-marker {
+    display: none;
+  }
+  .accordion__q {
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--glass-text);
+  }
+  .accordion__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    border: 1px solid color-mix(in oklab, var(--glass-text) 18%, transparent);
+    color: var(--glass-text);
+    transition:
+      transform var(--dur) var(--ease-out),
+      background var(--dur);
+  }
+  .accordion__item[open] .accordion__icon {
+    transform: rotate(45deg);
+    background: var(--gradient-brand);
+    border-color: transparent;
+    color: var(--ink);
+  }
+  .accordion__a {
+    padding: 0 1.5rem 1.5rem;
+    color: var(--glass-muted);
+    max-width: none;
+  }
+  .accordion__summary:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+</style>

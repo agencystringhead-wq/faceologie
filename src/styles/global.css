@@ -1,0 +1,682 @@
+@import 'tailwindcss';
+
+/* ==========================================================================
+   Faceologie design system: tokens, type, surfaces, glass, motion helpers.
+   Tokens live as CSS custom properties on :root (source of truth) and are
+   mapped into Tailwind via @theme inline so utilities like bg-cream work.
+   ========================================================================== */
+
+/* ---------- Fonts (self-hosted, latin subset, variable) ---------- */
+@font-face {
+  font-family: 'Jost';
+  src: url('/fonts/jost-var.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Jost';
+  src: url('/fonts/jost-var-italic.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Fraunces';
+  src: url('/fonts/fraunces-var.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Fraunces';
+  src: url('/fonts/fraunces-var-italic.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+/* Metric-matched fallbacks (from @capsizecss/metrics, see scripts/font-fallbacks.mjs) */
+@font-face {
+  font-family: 'Jost Fallback';
+  src: local('Arial'), local('ArialMT');
+  ascent-override: 111.4502%;
+  descent-override: 39.0596%;
+  line-gap-override: 0%;
+  size-adjust: 96.007%;
+}
+@font-face {
+  font-family: 'Fraunces Fallback';
+  src: local('Georgia');
+  ascent-override: 92.9623%;
+  descent-override: 24.2386%;
+  line-gap-override: 0%;
+  size-adjust: 105.2039%;
+}
+
+/* ---------- Tokens ---------- */
+:root {
+  /* Brand (from the current faceologie.com CSS) */
+  --brand-orange: #cf540d;
+  --brand-orange-bright: #e56e00;
+  --brand-orange-deep: #be5619;
+  --brand-orange-ink: #a8440a; /* added: small orange text on cream/sand (5:1) */
+  --brand-gold: #e0a21d;
+  --ink: #2a2b2d;
+  --ink-soft: #3a3b3e;
+  --body: #5e5e5e; /* darkened from #707070, which fails 4.5:1 on sand */
+  --white: #ffffff;
+  --cream: #fbf8f3;
+  --sand: #f1e9de;
+  --sand-deep: #e6dacb;
+  --on-dark-muted: #c9c4bc;
+
+  --gradient-brand: linear-gradient(120deg, var(--brand-orange) 0%, var(--brand-gold) 100%);
+  --gradient-cta: linear-gradient(120deg, var(--brand-orange-ink) 0%, var(--brand-orange-deep) 100%);
+  --gradient-glow: radial-gradient(
+    closest-side,
+    rgb(229 110 0 / 0.55),
+    rgb(224 162 29 / 0.25) 55%,
+    transparent
+  );
+
+  /* Semantic surface tokens (flip inside .surface-dark) */
+  --surface: var(--cream);
+  --surface-raised: var(--white);
+  --surface-alt: var(--sand);
+  --text: var(--ink);
+  --text-muted: var(--body);
+  --link: var(--brand-orange-ink);
+  --accent-text: var(--brand-orange-ink);
+  --rule: color-mix(in oklab, var(--ink) 12%, transparent);
+  --focus: var(--brand-orange);
+
+  /* Type */
+  --font-sans: 'Jost', 'Jost Fallback', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Fraunces', 'Fraunces Fallback', ui-serif, Georgia, serif;
+  --step-display: clamp(3.25rem, 1.55rem + 5.4vw, 6rem); /* 52 to 96px */
+  --step-h1: clamp(2.75rem, 1.6rem + 3.8vw, 5rem); /* 44 to 80px */
+  --step-h2: clamp(2.125rem, 1.45rem + 2.3vw, 3.5rem); /* 34 to 56px */
+  --step-h3: clamp(1.5rem, 1.25rem + 0.9vw, 2rem); /* 24 to 32px */
+  --step-h4: clamp(1.25rem, 1.15rem + 0.35vw, 1.4375rem); /* 20 to 23px */
+  --step-lead: clamp(1.125rem, 1.03rem + 0.35vw, 1.3125rem); /* 18 to 21px */
+  --step-body: 1.0625rem; /* 17px */
+  --step-small: 1rem; /* floor: nothing below 16px */
+
+  /* Space and shape */
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --container: 82.5rem; /* 1320px */
+  --section-y: clamp(4.5rem, 2.5rem + 6vw, 9rem);
+  --radius-sm: 0.75rem;
+  --radius-md: 1.125rem;
+  --radius-lg: 1.5rem;
+  --radius-xl: 2rem;
+  --radius-2xl: 2.25rem;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 1px 2px rgb(42 43 45 / 0.04), 0 8px 24px -8px rgb(42 43 45 / 0.1);
+  --shadow-lift: 0 2px 4px rgb(42 43 45 / 0.05), 0 18px 48px -16px rgb(42 43 45 / 0.22);
+  --shadow-glass:
+    0 1px 1px rgb(0 0 0 / 0.04), 0 10px 30px -10px rgb(42 43 45 / 0.25), 0 30px 60px -30px rgb(42 43 45 / 0.2);
+  --shadow-cta: 0 10px 30px -10px rgb(207 84 13 / 0.6);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 180ms;
+  --dur: 420ms;
+  --dur-slow: 900ms;
+
+  /* Glass noise (tiny inline SVG, ~300 bytes) */
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  color-scheme: light;
+}
+
+.surface-dark {
+  --surface: var(--ink);
+  --surface-raised: var(--ink-soft);
+  --surface-alt: #232426;
+  --text: var(--white);
+  --text-muted: var(--on-dark-muted);
+  --link: var(--brand-gold);
+  --accent-text: var(--brand-gold);
+  --rule: rgb(255 255 255 / 0.14);
+  --focus: var(--brand-orange-bright);
+  color-scheme: dark;
+  background-color: var(--surface);
+  color: var(--text);
+}
+.surface-sand {
+  --surface: var(--sand);
+  background-color: var(--surface);
+}
+.surface-cream {
+  --surface: var(--cream);
+  background-color: var(--surface);
+}
+
+@theme inline {
+  --color-brand-orange: var(--brand-orange);
+  --color-brand-orange-bright: var(--brand-orange-bright);
+  --color-brand-orange-deep: var(--brand-orange-deep);
+  --color-brand-orange-ink: var(--brand-orange-ink);
+  --color-brand-gold: var(--brand-gold);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-body: var(--body);
+  --color-cream: var(--cream);
+  --color-sand: var(--sand);
+  --color-sand-deep: var(--sand-deep);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-alt: var(--surface-alt);
+  --color-fg: var(--text);
+  --color-fg-muted: var(--text-muted);
+  --color-link: var(--link);
+  --color-accent: var(--accent-text);
+  --color-rule: var(--rule);
+
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+
+  --text-display: var(--step-display);
+  --text-h1: var(--step-h1);
+  --text-h2: var(--step-h2);
+  --text-h3: var(--step-h3);
+  --text-h4: var(--step-h4);
+  --text-lead: var(--step-lead);
+  --text-body: var(--step-body);
+  --text-small: var(--step-small);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-2xl: var(--radius-2xl);
+
+  --shadow-soft: var(--shadow-soft);
+  --shadow-lift: var(--shadow-lift);
+  --shadow-glass: var(--shadow-glass);
+
+  --ease-out: var(--ease-out);
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    background-color: var(--surface);
+    color: var(--text-muted);
+    font-family: var(--font-sans);
+    font-size: var(--step-body);
+    line-height: 1.7;
+    font-weight: 400;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  .h-display,
+  .h1,
+  .h2,
+  .h3,
+  .h4 {
+    color: var(--text);
+    text-wrap: balance;
+  }
+  h1,
+  h2,
+  .h-display,
+  .h1,
+  .h2 {
+    font-family: var(--font-serif);
+    font-weight: 380;
+    letter-spacing: -0.02em;
+    line-height: 1.04;
+    font-optical-sizing: auto;
+  }
+  h1,
+  .h1 {
+    font-size: var(--step-h1);
+  }
+  .h-display {
+    font-size: var(--step-display);
+    line-height: 0.98;
+    letter-spacing: -0.028em;
+  }
+  h2,
+  .h2 {
+    font-size: var(--step-h2);
+    line-height: 1.08;
+  }
+  h3,
+  .h3 {
+    font-family: var(--font-sans);
+    font-size: var(--step-h3);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  h4,
+  .h4 {
+    font-family: var(--font-sans);
+    font-size: var(--step-h4);
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  /* Serif italic accent word inside a heading: <h2>Art and <em>science</em></h2> */
+  :is(h1, h2, .h-display, .h1, .h2) em {
+    font-style: italic;
+    font-weight: 340;
+    color: var(--accent-text);
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a {
+    color: inherit;
+  }
+  strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+  ::selection {
+    background: rgb(224 162 29 / 0.35);
+    color: var(--ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  img,
+  video,
+  canvas {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* ---------- Layout and text utilities ---------- */
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: calc(var(--container) + var(--gutter) * 2);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .section-y {
+    padding-block: var(--section-y);
+  }
+  .lead {
+    font-size: var(--step-lead);
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+  .text-link {
+    color: var(--link);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    transition: text-decoration-thickness var(--dur-fast);
+  }
+  .text-link:hover {
+    text-decoration-thickness: 2px;
+  }
+  .eyebrow-text {
+    font-family: var(--font-sans);
+    font-size: var(--step-small);
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+    line-height: 1.3;
+  }
+  .rule-brand {
+    display: block;
+    height: 2px;
+    width: 3rem;
+    border-radius: 2px;
+    background: var(--gradient-brand);
+  }
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--radius-pill);
+    background: var(--ink);
+    color: var(--white);
+    font-weight: 500;
+    transition: top var(--dur-fast) var(--ease-out);
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+  /* Readable long-form copy (blog, oncology pages) */
+  .prose-fl {
+    max-width: 68ch;
+    font-size: var(--step-body);
+  }
+  .prose-fl > * + * {
+    margin-top: 1.1em;
+  }
+  .prose-fl :is(h2, h3, h4) {
+    margin-top: 1.8em;
+  }
+  .prose-fl a {
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .prose-fl ul {
+    list-style: disc;
+    padding-left: 1.25em;
+  }
+  .prose-fl ol {
+    list-style: decimal;
+    padding-left: 1.25em;
+  }
+  .prose-fl li + li {
+    margin-top: 0.4em;
+  }
+  .prose-fl--large {
+    font-size: 1.1875rem; /* 19px for the oncology family */
+    line-height: 1.75;
+  }
+}
+
+/* ==========================================================================
+   Liquid glass
+   One recipe, two variants. Components: GlassPanel, GlassCard, GlassPill,
+   GlassNav, GlassStat all use .glass + .glass--light|dark.
+   ========================================================================== */
+@layer components {
+  .glass {
+    --glass-fill: rgb(255 255 255 / 0.62);
+    --glass-border: rgb(255 255 255 / 0.7);
+    --glass-highlight: rgb(255 255 255 / 0.95);
+    --glass-blur: 20px;
+    --glass-text: var(--ink);
+    --glass-muted: var(--body);
+    position: relative;
+    isolation: isolate;
+    color: var(--glass-text);
+    background-color: var(--glass-fill);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+    backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+    box-shadow:
+      var(--shadow-glass),
+      inset 0 1px 0 0 var(--glass-highlight);
+  }
+  /* 1px border with a top-left highlight, done as a masked gradient ring */
+  .glass::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      var(--glass-highlight) 0%,
+      var(--glass-border) 30%,
+      rgb(255 255 255 / 0.12) 60%,
+      rgb(255 255 255 / 0.35) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  /* Grain + soft glossy sheen so the panel doesn't look flat */
+  .glass::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(120% 60% at 0% 0%, rgb(255 255 255 / 0.35), transparent 55%), var(--noise);
+    background-size:
+      100% 100%,
+      120px 120px;
+    opacity: 0.55;
+    mix-blend-mode: soft-light;
+    pointer-events: none;
+  }
+  /* Light glass: fill >= 70% white keeps ink text AA even over a dark backdrop.
+     Use dark glass (not light) directly on photos. */
+  .glass--light,
+  .glass--auto {
+    --glass-fill: rgb(255 255 255 / 0.7);
+    --glass-text: var(--ink);
+    --glass-muted: #444444;
+    --text: var(--ink);
+    --text-muted: #444444;
+    /* On glass, accents fall back to the text colour: orange/gold can't guarantee AA over an unknown backdrop.
+       The eyebrow keeps its gradient mark and links keep their underline. */
+    --link: var(--ink);
+    --accent-text: var(--ink);
+    --rule: rgb(42 43 45 / 0.12);
+    --focus: var(--brand-orange);
+    color-scheme: light;
+  }
+  /* Dark glass: 78% ink keeps white and muted text AA even over pure white behind it (see docs/contrast.md). */
+  .glass--dark,
+  .surface-dark .glass--auto {
+    --glass-fill: rgb(42 43 45 / 0.78);
+    --glass-border: rgb(255 255 255 / 0.22);
+    --glass-highlight: rgb(255 255 255 / 0.4);
+    --glass-text: var(--white);
+    --glass-muted: #ddd8d1;
+    --text: var(--white);
+    --text-muted: #ddd8d1;
+    --rule: rgb(255 255 255 / 0.16);
+    --link: var(--white);
+    --accent-text: var(--white);
+    --focus: var(--brand-orange-bright);
+    color-scheme: dark;
+  }
+  .glass--dark::after,
+  .surface-dark .glass--auto::after {
+    opacity: 0.35;
+  }
+  /* Tinted: see-through dark glass, only over a scrimmed photo (.scrim-photo) */
+  .glass--tinted {
+    --glass-fill: rgb(42 43 45 / 0.45);
+  }
+  .glass .muted {
+    color: var(--glass-muted);
+  }
+
+  /* Glass sitting on a photo needs a scrim behind it so contrast never depends on the image */
+  .scrim-photo::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgb(42 43 45 / 0.5) 0%,
+      rgb(42 43 45 / 0.72) 55%,
+      rgb(42 43 45 / 0.88) 100%
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+  @media (min-width: 1024px) {
+    /* Desktop: text sits left, so darken left-to-right and keep the right side of the photo open */
+    .scrim-photo::before {
+      background:
+        linear-gradient(90deg, rgb(42 43 45 / 0.82) 0%, rgb(42 43 45 / 0.5) 50%, rgb(42 43 45 / 0.1) 100%),
+        linear-gradient(180deg, transparent 50%, rgb(42 43 45 / 0.6) 100%);
+    }
+  }
+
+  /* Refraction edge: Chromium only, opt-in via .glass--refract and added by JS (.has-refraction on <html>) */
+  .has-refraction .glass--refract {
+    -webkit-backdrop-filter: url(#fl-refract) blur(var(--glass-blur)) saturate(160%);
+    backdrop-filter: url(#fl-refract) blur(var(--glass-blur)) saturate(160%);
+  }
+}
+
+/* No backdrop-filter: solid, semi-opaque fill. Text contrast never depends on blur. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass--light,
+  .glass--auto {
+    --glass-fill: rgb(255 255 255 / 0.94);
+  }
+  .glass--dark,
+  .surface-dark .glass--auto {
+    --glass-fill: rgb(42 43 45 / 0.92);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass--light,
+  .glass--auto {
+    --glass-fill: rgb(255 255 255 / 0.96);
+  }
+  .glass--dark,
+  .surface-dark .glass--auto {
+    --glass-fill: rgb(42 43 45 / 0.95);
+  }
+}
+
+/* ==========================================================================
+   Motion helpers (JS in src/scripts/motion adds/removes these states)
+   ========================================================================== */
+@layer components {
+  /* Elements start hidden only when JS is running and motion is allowed */
+  .motion-ok [data-reveal]:not(.is-revealed) {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  .motion-ok [data-reveal] {
+    transition:
+      opacity var(--dur-slow) var(--ease-out),
+      transform var(--dur-slow) var(--ease-out);
+    transition-delay: calc(var(--reveal-i, 0) * 90ms);
+  }
+  .motion-ok [data-clip]:not(.is-revealed) {
+    clip-path: inset(18% 8% 18% 8% round var(--radius-xl));
+  }
+  .motion-ok [data-clip] {
+    transition: clip-path 1.2s var(--ease-out);
+  }
+  .motion-ok [data-clip] img {
+    transition: transform 1.4s var(--ease-out);
+  }
+  .motion-ok [data-clip]:not(.is-revealed) img {
+    transform: scale(1.12);
+  }
+  .split-line {
+    display: block;
+    overflow: clip;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+
+  /* Marquee: pure CSS */
+  .marquee {
+    --marquee-gap: clamp(2rem, 5vw, 4.5rem);
+    --marquee-duration: 40s;
+    display: flex;
+    overflow: hidden;
+    contain: inline-size; /* never let the long track widen its grid/flex parent */
+    gap: var(--marquee-gap);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  }
+  .marquee__track {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--marquee-gap);
+    min-width: 100%;
+    justify-content: space-around;
+    animation: marquee var(--marquee-duration) linear infinite;
+  }
+  .marquee:hover .marquee__track,
+  .marquee:focus-within .marquee__track {
+    animation-play-state: paused;
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(calc(-100% - var(--marquee-gap)));
+    }
+  }
+
+  /* Cursor-follow light for dark sections (JS sets --mx/--my) */
+  .cursor-light {
+    position: relative;
+    isolation: isolate;
+  }
+  .cursor-light::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(
+      600px circle at var(--mx, 70%) var(--my, 30%),
+      rgb(229 110 0 / 0.16),
+      rgb(224 162 29 / 0.06) 40%,
+      transparent 70%
+    );
+    transition: background 0.2s linear;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .marquee__track {
+    animation: none !important;
+  }
+  .marquee {
+    flex-wrap: wrap;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .marquee__track[aria-hidden='true'] {
+    display: none;
+  }
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* SplitText headings stay hidden until GSAP has split them (below-the-fold use only;
+   the hero H1 uses a CSS-only reveal so it never delays LCP). */
+.motion-ok [data-split]:not([data-split-ready]) {
+  opacity: 0;
+}
+.motion-fallback [data-split],
+.motion-fallback [data-reveal],
+.motion-fallback [data-clip] {
+  opacity: 1 !important;
+  transform: none !important;
+  clip-path: none !important;
+}
