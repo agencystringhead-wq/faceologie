@@ -1,6 +1,6 @@
 ---
 /**
- * Sticky glass pill header with Treatments + Oncology mega-menus (disclosure pattern:
+ * Sticky header (transparent at the top, full-width glass bar once scrolled) with Treatments + Oncology mega-menus (disclosure pattern:
  * button[aria-expanded] + panel) and a full-screen glass menu on mobile (<dialog>, so focus
  * trapping and Esc come from the browser).
  */
@@ -41,7 +41,7 @@ const menus = [
 ---
 
 <header class="site-header" data-glass-nav data-site-header>
-  <div class="glass glass--light glass--refract site-header__bar rounded-full">
+  <div class="site-header__bar">
     <Logo width={150} />
 
     <nav aria-label="Main" class="site-header__nav">
@@ -235,8 +235,19 @@ const menus = [
     position: sticky;
     top: 0;
     z-index: 50;
-    padding: 0.875rem var(--gutter) 0;
-    transition: padding var(--dur) var(--ease-out);
+    padding: 0.875rem var(--gutter);
+    transition:
+      padding var(--dur) var(--ease-out),
+      background-color var(--dur) var(--ease-out),
+      box-shadow var(--dur) var(--ease-out);
+  }
+  /* Scrolled: plain full-width bar, same light-glass recipe as before (fill, blur, glass shadow). */
+  :global(.is-scrolled).site-header {
+    padding-block: 0.5rem;
+    background-color: rgb(251 248 243 / 0.84); /* headings scroll under the nav; keep its labels calm */
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    backdrop-filter: blur(20px) saturate(160%);
+    box-shadow: var(--shadow-glass);
   }
   .site-header__bar {
     position: relative;
@@ -246,18 +257,6 @@ const menus = [
     gap: 1rem;
     max-width: var(--container);
     margin-inline: auto;
-    padding: 0.4375rem 0.4375rem 0.4375rem 1.375rem;
-    --glass-fill: rgb(251 248 243 / 0.84); /* headings scroll under the nav; keep its labels calm */
-    transition:
-      max-width var(--dur) var(--ease-out),
-      padding var(--dur) var(--ease-out);
-  }
-  :global(.is-scrolled).site-header {
-    padding-top: 0.5rem;
-  }
-  :global(.is-scrolled).site-header .site-header__bar {
-    max-width: 72rem;
-    padding-block: 0.3125rem;
   }
   .site-header__list {
     display: flex;
